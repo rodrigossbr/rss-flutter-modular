@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8" />
-  <title>lib&#47;shared&#47;widgets&#47;status_badge.dart — Cobertura</title>
+  <title>lib&#47;shared&#47;widgets&#47;section_header.dart — Cobertura</title>
   <style>
     body { font-family: system-ui, -apple-system, sans-serif; background:#090f1d; color:#e2e8f0; margin:0; padding:20px; }
     a { color:#38bdf8; text-decoration:none; }
@@ -18,68 +18,70 @@
 </head>
 <body>
   <a href="../index.html">← Voltar ao resumo</a>
-  <h2>lib&#47;shared&#47;widgets&#47;status_badge.dart</h2>
+  <h2>lib&#47;shared&#47;widgets&#47;section_header.dart</h2>
   <div class="meta">100.0% (21/21 linhas)</div>
   <table><tr class=""><td class="ln">1</td><td class="hits"></td><td class="code"><pre>import &#39;package:material_ui&#47;material_ui.dart&#39;;</pre></td></tr>
 <tr class=""><td class="ln">2</td><td class="hits"></td><td class="code"><pre></pre></td></tr>
-<tr class=""><td class="ln">3</td><td class="hits"></td><td class="code"><pre>enum BadgeTone { info, success, warning, danger }</pre></td></tr>
-<tr class=""><td class="ln">4</td><td class="hits"></td><td class="code"><pre></pre></td></tr>
-<tr class=""><td class="ln">5</td><td class="hits"></td><td class="code"><pre>class StatusBadge extends StatelessWidget {</pre></td></tr>
-<tr class="hit"><td class="ln">6</td><td class="hits">2</td><td class="code"><pre>  const StatusBadge({</pre></td></tr>
-<tr class=""><td class="ln">7</td><td class="hits"></td><td class="code"><pre>    super.key,</pre></td></tr>
-<tr class=""><td class="ln">8</td><td class="hits"></td><td class="code"><pre>    required this.label,</pre></td></tr>
-<tr class=""><td class="ln">9</td><td class="hits"></td><td class="code"><pre>    this.tone = BadgeTone.info,</pre></td></tr>
-<tr class=""><td class="ln">10</td><td class="hits"></td><td class="code"><pre>    this.icon,</pre></td></tr>
-<tr class=""><td class="ln">11</td><td class="hits"></td><td class="code"><pre>  });</pre></td></tr>
-<tr class=""><td class="ln">12</td><td class="hits"></td><td class="code"><pre></pre></td></tr>
-<tr class=""><td class="ln">13</td><td class="hits"></td><td class="code"><pre>  final String label;</pre></td></tr>
-<tr class=""><td class="ln">14</td><td class="hits"></td><td class="code"><pre>  final BadgeTone tone;</pre></td></tr>
-<tr class=""><td class="ln">15</td><td class="hits"></td><td class="code"><pre>  final IconData? icon;</pre></td></tr>
-<tr class=""><td class="ln">16</td><td class="hits"></td><td class="code"><pre></pre></td></tr>
-<tr class="hit"><td class="ln">17</td><td class="hits">1</td><td class="code"><pre>  @override</pre></td></tr>
-<tr class=""><td class="ln">18</td><td class="hits"></td><td class="code"><pre>  Widget build(BuildContext context) {</pre></td></tr>
-<tr class="hit"><td class="ln">19</td><td class="hits">3</td><td class="code"><pre>    final isDark = Theme.of(context).brightness == Brightness.dark;</pre></td></tr>
-<tr class="hit"><td class="ln">20</td><td class="hits">1</td><td class="code"><pre>    final Color accent = switch (tone) {</pre></td></tr>
-<tr class="hit"><td class="ln">21</td><td class="hits">1</td><td class="code"><pre>      BadgeTone.info =&gt;</pre></td></tr>
-<tr class=""><td class="ln">22</td><td class="hits"></td><td class="code"><pre>        isDark ? const Color(0xFF38BDF8) : const Color(0xFF0284C7),</pre></td></tr>
-<tr class="hit"><td class="ln">23</td><td class="hits">1</td><td class="code"><pre>      BadgeTone.success =&gt;</pre></td></tr>
-<tr class=""><td class="ln">24</td><td class="hits"></td><td class="code"><pre>        isDark ? const Color(0xFF34D399) : const Color(0xFF059669),</pre></td></tr>
-<tr class="hit"><td class="ln">25</td><td class="hits">1</td><td class="code"><pre>      BadgeTone.warning =&gt;</pre></td></tr>
-<tr class=""><td class="ln">26</td><td class="hits"></td><td class="code"><pre>        isDark ? const Color(0xFFFBBF24) : const Color(0xFFD97706),</pre></td></tr>
-<tr class="hit"><td class="ln">27</td><td class="hits">1</td><td class="code"><pre>      BadgeTone.danger =&gt;</pre></td></tr>
-<tr class=""><td class="ln">28</td><td class="hits"></td><td class="code"><pre>        isDark ? const Color(0xFFF87171) : const Color(0xFFDC2626),</pre></td></tr>
-<tr class=""><td class="ln">29</td><td class="hits"></td><td class="code"><pre>    };</pre></td></tr>
-<tr class=""><td class="ln">30</td><td class="hits"></td><td class="code"><pre></pre></td></tr>
-<tr class="hit"><td class="ln">31</td><td class="hits">1</td><td class="code"><pre>    return Container(</pre></td></tr>
-<tr class=""><td class="ln">32</td><td class="hits"></td><td class="code"><pre>      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),</pre></td></tr>
-<tr class="hit"><td class="ln">33</td><td class="hits">1</td><td class="code"><pre>      decoration: BoxDecoration(</pre></td></tr>
-<tr class="hit"><td class="ln">34</td><td class="hits">1</td><td class="code"><pre>        color: accent.withValues(alpha: isDark ? 0.14 : 0.11),</pre></td></tr>
-<tr class="hit"><td class="ln">35</td><td class="hits">1</td><td class="code"><pre>        borderRadius: BorderRadius.circular(999),</pre></td></tr>
-<tr class="hit"><td class="ln">36</td><td class="hits">2</td><td class="code"><pre>        border: Border.all(color: accent.withValues(alpha: 0.35)),</pre></td></tr>
-<tr class=""><td class="ln">37</td><td class="hits"></td><td class="code"><pre>      ),</pre></td></tr>
-<tr class="hit"><td class="ln">38</td><td class="hits">1</td><td class="code"><pre>      child: Row(</pre></td></tr>
-<tr class=""><td class="ln">39</td><td class="hits"></td><td class="code"><pre>        mainAxisSize: MainAxisSize.min,</pre></td></tr>
-<tr class="hit"><td class="ln">40</td><td class="hits">1</td><td class="code"><pre>        children: [</pre></td></tr>
-<tr class="hit"><td class="ln">41</td><td class="hits">2</td><td class="code"><pre>          if (icon != null) ...[</pre></td></tr>
-<tr class="hit"><td class="ln">42</td><td class="hits">2</td><td class="code"><pre>            Icon(icon, size: 14, color: accent),</pre></td></tr>
-<tr class=""><td class="ln">43</td><td class="hits"></td><td class="code"><pre>            const SizedBox(width: 5),</pre></td></tr>
-<tr class=""><td class="ln">44</td><td class="hits"></td><td class="code"><pre>          ],</pre></td></tr>
-<tr class="hit"><td class="ln">45</td><td class="hits">1</td><td class="code"><pre>          Flexible(</pre></td></tr>
-<tr class="hit"><td class="ln">46</td><td class="hits">1</td><td class="code"><pre>            child: Text(</pre></td></tr>
-<tr class="hit"><td class="ln">47</td><td class="hits">1</td><td class="code"><pre>              label,</pre></td></tr>
-<tr class=""><td class="ln">48</td><td class="hits"></td><td class="code"><pre>              overflow: TextOverflow.ellipsis,</pre></td></tr>
-<tr class="hit"><td class="ln">49</td><td class="hits">1</td><td class="code"><pre>              style: TextStyle(</pre></td></tr>
-<tr class=""><td class="ln">50</td><td class="hits"></td><td class="code"><pre>                fontSize: 12,</pre></td></tr>
-<tr class=""><td class="ln">51</td><td class="hits"></td><td class="code"><pre>                fontWeight: FontWeight.w600,</pre></td></tr>
-<tr class=""><td class="ln">52</td><td class="hits"></td><td class="code"><pre>                color: accent,</pre></td></tr>
+<tr class=""><td class="ln">3</td><td class="hits"></td><td class="code"><pre>import &#39;..&#47;..&#47;core&#47;theme&#47;app_theme.dart&#39;;</pre></td></tr>
+<tr class=""><td class="ln">4</td><td class="hits"></td><td class="code"><pre>import &#39;status_badge.dart&#39;;</pre></td></tr>
+<tr class=""><td class="ln">5</td><td class="hits"></td><td class="code"><pre></pre></td></tr>
+<tr class=""><td class="ln">6</td><td class="hits"></td><td class="code"><pre>class SectionHeader extends StatelessWidget {</pre></td></tr>
+<tr class="hit"><td class="ln">7</td><td class="hits">1</td><td class="code"><pre>  const SectionHeader({</pre></td></tr>
+<tr class=""><td class="ln">8</td><td class="hits"></td><td class="code"><pre>    super.key,</pre></td></tr>
+<tr class=""><td class="ln">9</td><td class="hits"></td><td class="code"><pre>    required this.title,</pre></td></tr>
+<tr class=""><td class="ln">10</td><td class="hits"></td><td class="code"><pre>    required this.subtitle,</pre></td></tr>
+<tr class=""><td class="ln">11</td><td class="hits"></td><td class="code"><pre>    this.badgeLabel,</pre></td></tr>
+<tr class=""><td class="ln">12</td><td class="hits"></td><td class="code"><pre>    this.badgeTone = BadgeTone.info,</pre></td></tr>
+<tr class=""><td class="ln">13</td><td class="hits"></td><td class="code"><pre>  });</pre></td></tr>
+<tr class=""><td class="ln">14</td><td class="hits"></td><td class="code"><pre></pre></td></tr>
+<tr class=""><td class="ln">15</td><td class="hits"></td><td class="code"><pre>  final String title;</pre></td></tr>
+<tr class=""><td class="ln">16</td><td class="hits"></td><td class="code"><pre>  final String subtitle;</pre></td></tr>
+<tr class=""><td class="ln">17</td><td class="hits"></td><td class="code"><pre>  final String? badgeLabel;</pre></td></tr>
+<tr class=""><td class="ln">18</td><td class="hits"></td><td class="code"><pre>  final BadgeTone badgeTone;</pre></td></tr>
+<tr class=""><td class="ln">19</td><td class="hits"></td><td class="code"><pre></pre></td></tr>
+<tr class="hit"><td class="ln">20</td><td class="hits">1</td><td class="code"><pre>  @override</pre></td></tr>
+<tr class=""><td class="ln">21</td><td class="hits"></td><td class="code"><pre>  Widget build(BuildContext context) {</pre></td></tr>
+<tr class="hit"><td class="ln">22</td><td class="hits">2</td><td class="code"><pre>    final scheme = Theme.of(context).colorScheme;</pre></td></tr>
+<tr class="hit"><td class="ln">23</td><td class="hits">1</td><td class="code"><pre>    return Wrap(</pre></td></tr>
+<tr class=""><td class="ln">24</td><td class="hits"></td><td class="code"><pre>      alignment: WrapAlignment.spaceBetween,</pre></td></tr>
+<tr class=""><td class="ln">25</td><td class="hits"></td><td class="code"><pre>      crossAxisAlignment: WrapCrossAlignment.start,</pre></td></tr>
+<tr class=""><td class="ln">26</td><td class="hits"></td><td class="code"><pre>      spacing: 12,</pre></td></tr>
+<tr class=""><td class="ln">27</td><td class="hits"></td><td class="code"><pre>      runSpacing: 10,</pre></td></tr>
+<tr class="hit"><td class="ln">28</td><td class="hits">1</td><td class="code"><pre>      children: [</pre></td></tr>
+<tr class="hit"><td class="ln">29</td><td class="hits">1</td><td class="code"><pre>        ConstrainedBox(</pre></td></tr>
+<tr class=""><td class="ln">30</td><td class="hits"></td><td class="code"><pre>          constraints: const BoxConstraints(maxWidth: 740),</pre></td></tr>
+<tr class="hit"><td class="ln">31</td><td class="hits">1</td><td class="code"><pre>          child: Column(</pre></td></tr>
+<tr class=""><td class="ln">32</td><td class="hits"></td><td class="code"><pre>            crossAxisAlignment: CrossAxisAlignment.start,</pre></td></tr>
+<tr class="hit"><td class="ln">33</td><td class="hits">1</td><td class="code"><pre>            children: [</pre></td></tr>
+<tr class="hit"><td class="ln">34</td><td class="hits">1</td><td class="code"><pre>              ShaderMask(</pre></td></tr>
+<tr class="hit"><td class="ln">35</td><td class="hits">1</td><td class="code"><pre>                shaderCallback: (bounds) =&gt;</pre></td></tr>
+<tr class="hit"><td class="ln">36</td><td class="hits">1</td><td class="code"><pre>                    AppBrand.brandGradientVivid.createShader(bounds),</pre></td></tr>
+<tr class="hit"><td class="ln">37</td><td class="hits">1</td><td class="code"><pre>                child: Text(</pre></td></tr>
+<tr class="hit"><td class="ln">38</td><td class="hits">1</td><td class="code"><pre>                  title,</pre></td></tr>
+<tr class="hit"><td class="ln">39</td><td class="hits">4</td><td class="code"><pre>                  style: Theme.of(context).textTheme.headlineSmall?.copyWith(</pre></td></tr>
+<tr class=""><td class="ln">40</td><td class="hits"></td><td class="code"><pre>                    fontWeight: FontWeight.w800,</pre></td></tr>
+<tr class=""><td class="ln">41</td><td class="hits"></td><td class="code"><pre>                    color: Colors.white,</pre></td></tr>
+<tr class="hit"><td class="ln">42</td><td class="hits">1</td><td class="code"><pre>                    letterSpacing: -0.4,</pre></td></tr>
+<tr class=""><td class="ln">43</td><td class="hits"></td><td class="code"><pre>                  ),</pre></td></tr>
+<tr class=""><td class="ln">44</td><td class="hits"></td><td class="code"><pre>                ),</pre></td></tr>
+<tr class=""><td class="ln">45</td><td class="hits"></td><td class="code"><pre>              ),</pre></td></tr>
+<tr class=""><td class="ln">46</td><td class="hits"></td><td class="code"><pre>              const SizedBox(height: 6),</pre></td></tr>
+<tr class="hit"><td class="ln">47</td><td class="hits">1</td><td class="code"><pre>              Text(</pre></td></tr>
+<tr class="hit"><td class="ln">48</td><td class="hits">1</td><td class="code"><pre>                subtitle,</pre></td></tr>
+<tr class="hit"><td class="ln">49</td><td class="hits">4</td><td class="code"><pre>                style: Theme.of(context).textTheme.bodyMedium?.copyWith(</pre></td></tr>
+<tr class="hit"><td class="ln">50</td><td class="hits">2</td><td class="code"><pre>                  color: scheme.onSurface.withValues(alpha: 0.74),</pre></td></tr>
+<tr class=""><td class="ln">51</td><td class="hits"></td><td class="code"><pre>                  height: 1.5,</pre></td></tr>
+<tr class=""><td class="ln">52</td><td class="hits"></td><td class="code"><pre>                ),</pre></td></tr>
 <tr class=""><td class="ln">53</td><td class="hits"></td><td class="code"><pre>              ),</pre></td></tr>
-<tr class=""><td class="ln">54</td><td class="hits"></td><td class="code"><pre>            ),</pre></td></tr>
+<tr class=""><td class="ln">54</td><td class="hits"></td><td class="code"><pre>            ],</pre></td></tr>
 <tr class=""><td class="ln">55</td><td class="hits"></td><td class="code"><pre>          ),</pre></td></tr>
-<tr class=""><td class="ln">56</td><td class="hits"></td><td class="code"><pre>        ],</pre></td></tr>
-<tr class=""><td class="ln">57</td><td class="hits"></td><td class="code"><pre>      ),</pre></td></tr>
-<tr class=""><td class="ln">58</td><td class="hits"></td><td class="code"><pre>    );</pre></td></tr>
-<tr class=""><td class="ln">59</td><td class="hits"></td><td class="code"><pre>  }</pre></td></tr>
-<tr class=""><td class="ln">60</td><td class="hits"></td><td class="code"><pre>}</pre></td></tr>
+<tr class=""><td class="ln">56</td><td class="hits"></td><td class="code"><pre>        ),</pre></td></tr>
+<tr class="hit"><td class="ln">57</td><td class="hits">1</td><td class="code"><pre>        if (badgeLabel != null)</pre></td></tr>
+<tr class="hit"><td class="ln">58</td><td class="hits">3</td><td class="code"><pre>          StatusBadge(label: badgeLabel!, tone: badgeTone),</pre></td></tr>
+<tr class=""><td class="ln">59</td><td class="hits"></td><td class="code"><pre>      ],</pre></td></tr>
+<tr class=""><td class="ln">60</td><td class="hits"></td><td class="code"><pre>    );</pre></td></tr>
+<tr class=""><td class="ln">61</td><td class="hits"></td><td class="code"><pre>  }</pre></td></tr>
+<tr class=""><td class="ln">62</td><td class="hits"></td><td class="code"><pre>}</pre></td></tr>
 </table>
 </body>
 </html>

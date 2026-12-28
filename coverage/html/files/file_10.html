@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8" />
-  <title>lib&#47;app_module.dart — Cobertura</title>
+  <title>lib&#47;features&#47;guards&#47;vault_access_guard.dart — Cobertura</title>
   <style>
     body { font-family: system-ui, -apple-system, sans-serif; background:#090f1d; color:#e2e8f0; margin:0; padding:20px; }
     a { color:#38bdf8; text-decoration:none; }
@@ -18,107 +18,43 @@
 </head>
 <body>
   <a href="../index.html">← Voltar ao resumo</a>
-  <h2>lib&#47;app_module.dart</h2>
-  <div class="meta">97.4% (38/39 linhas)</div>
+  <h2>lib&#47;features&#47;guards&#47;vault_access_guard.dart</h2>
+  <div class="meta">100.0% (11/11 linhas)</div>
   <table><tr class=""><td class="ln">1</td><td class="hits"></td><td class="code"><pre>import &#39;package:flutter_modular&#47;flutter_modular.dart&#39;;</pre></td></tr>
 <tr class=""><td class="ln">2</td><td class="hits"></td><td class="code"><pre></pre></td></tr>
-<tr class=""><td class="ln">3</td><td class="hits"></td><td class="code"><pre>import &#39;core&#47;core_module.dart&#39;;</pre></td></tr>
-<tr class=""><td class="ln">4</td><td class="hits"></td><td class="code"><pre>import &#39;core&#47;utils&#47;modular_transitions.dart&#39;;</pre></td></tr>
-<tr class=""><td class="ln">5</td><td class="hits"></td><td class="code"><pre>import &#39;features&#47;catalog&#47;catalog_module.dart&#39;;</pre></td></tr>
-<tr class=""><td class="ln">6</td><td class="hits"></td><td class="code"><pre>import &#39;features&#47;di_lifecycle&#47;di_lifecycle_module.dart&#39;;</pre></td></tr>
-<tr class=""><td class="ln">7</td><td class="hits"></td><td class="code"><pre>import &#39;features&#47;guards&#47;guards_page.dart&#39;;</pre></td></tr>
-<tr class=""><td class="ln">8</td><td class="hits"></td><td class="code"><pre>import &#39;features&#47;guards&#47;protected_vault_page.dart&#39;;</pre></td></tr>
-<tr class=""><td class="ln">9</td><td class="hits"></td><td class="code"><pre>import &#39;features&#47;guards&#47;vault_access_guard.dart&#39;;</pre></td></tr>
-<tr class=""><td class="ln">10</td><td class="hits"></td><td class="code"><pre>import &#39;features&#47;navigation&#47;navigation_page.dart&#39;;</pre></td></tr>
-<tr class=""><td class="ln">11</td><td class="hits"></td><td class="code"><pre>import &#39;features&#47;navigation&#47;picker_modal_page.dart&#39;;</pre></td></tr>
-<tr class=""><td class="ln">12</td><td class="hits"></td><td class="code"><pre>import &#39;features&#47;not_found&#47;not_found_page.dart&#39;;</pre></td></tr>
-<tr class=""><td class="ln">13</td><td class="hits"></td><td class="code"><pre>import &#39;features&#47;overview&#47;overview_page.dart&#39;;</pre></td></tr>
-<tr class=""><td class="ln">14</td><td class="hits"></td><td class="code"><pre>import &#39;features&#47;scoped_state&#47;scoped_state_models.dart&#39;;</pre></td></tr>
-<tr class=""><td class="ln">15</td><td class="hits"></td><td class="code"><pre>import &#39;features&#47;scoped_state&#47;scoped_state_page.dart&#39;;</pre></td></tr>
-<tr class=""><td class="ln">16</td><td class="hits"></td><td class="code"><pre>import &#39;shared&#47;widgets&#47;app_shell.dart&#39;;</pre></td></tr>
-<tr class=""><td class="ln">17</td><td class="hits"></td><td class="code"><pre></pre></td></tr>
-<tr class=""><td class="ln">18</td><td class="hits"></td><td class="code"><pre>&#47;&#47;&#47; Root module of **RSS Flutter Modular**.</pre></td></tr>
-<tr class=""><td class="ln">19</td><td class="hits"></td><td class="code"><pre>&#47;&#47;&#47;</pre></td></tr>
-<tr class=""><td class="ln">20</td><td class="hits"></td><td class="code"><pre>&#47;&#47;&#47; Composes the path-less [coreModule] (root-owned singletons), the persistent</pre></td></tr>
-<tr class=""><td class="ln">21</td><td class="hits"></td><td class="code"><pre>&#47;&#47;&#47; `&#47;guide` [AppShell] with nested [RouterOutlet] routes and feature modules,</pre></td></tr>
-<tr class=""><td class="ln">22</td><td class="hits"></td><td class="code"><pre>&#47;&#47;&#47; guarded `&#47;vault`, and modal transition demonstrations.</pre></td></tr>
-<tr class="hit"><td class="ln">23</td><td class="hits">6</td><td class="code"><pre>final Module appModule = createModule(</pre></td></tr>
-<tr class="hit"><td class="ln">24</td><td class="hits">2</td><td class="code"><pre>  register: (c) {</pre></td></tr>
-<tr class=""><td class="ln">25</td><td class="hits"></td><td class="code"><pre>    c</pre></td></tr>
-<tr class="hit"><td class="ln">26</td><td class="hits">4</td><td class="code"><pre>      ..module(coreModule)</pre></td></tr>
-<tr class="hit"><td class="ln">27</td><td class="hits">2</td><td class="code"><pre>      ..route(</pre></td></tr>
-<tr class=""><td class="ln">28</td><td class="hits"></td><td class="code"><pre>        &#39;&#47;&#39;,</pre></td></tr>
-<tr class="hit"><td class="ln">29</td><td class="hits">3</td><td class="code"><pre>        guards: [(_) =&gt; &#39;&#47;guide&#47;overview&#39;],</pre></td></tr>
-<tr class="miss"><td class="ln">30</td><td class="hits">0</td><td class="code"><pre>        child: (_, _) =&gt; const OverviewPage(),</pre></td></tr>
-<tr class=""><td class="ln">31</td><td class="hits"></td><td class="code"><pre>      )</pre></td></tr>
-<tr class="hit"><td class="ln">32</td><td class="hits">2</td><td class="code"><pre>      ..route(</pre></td></tr>
-<tr class=""><td class="ln">33</td><td class="hits"></td><td class="code"><pre>        &#39;&#47;guide&#39;,</pre></td></tr>
-<tr class="hit"><td class="ln">34</td><td class="hits">1</td><td class="code"><pre>        child: (_, _) =&gt; const AppShell(),</pre></td></tr>
-<tr class="hit"><td class="ln">35</td><td class="hits">2</td><td class="code"><pre>        children: (c) {</pre></td></tr>
-<tr class=""><td class="ln">36</td><td class="hits"></td><td class="code"><pre>          c</pre></td></tr>
-<tr class="hit"><td class="ln">37</td><td class="hits">2</td><td class="code"><pre>            ..route(</pre></td></tr>
-<tr class=""><td class="ln">38</td><td class="hits"></td><td class="code"><pre>              &#39;&#47;overview&#39;,</pre></td></tr>
-<tr class=""><td class="ln">39</td><td class="hits"></td><td class="code"><pre>              transition: TransitionType.fade,</pre></td></tr>
-<tr class="hit"><td class="ln">40</td><td class="hits">1</td><td class="code"><pre>              child: (_, _) =&gt; const OverviewPage(),</pre></td></tr>
-<tr class=""><td class="ln">41</td><td class="hits"></td><td class="code"><pre>            )</pre></td></tr>
-<tr class="hit"><td class="ln">42</td><td class="hits">4</td><td class="code"><pre>            ..module(diLifecycleModule)</pre></td></tr>
-<tr class="hit"><td class="ln">43</td><td class="hits">2</td><td class="code"><pre>            ..route(</pre></td></tr>
-<tr class=""><td class="ln">44</td><td class="hits"></td><td class="code"><pre>              &#39;&#47;state&#39;,</pre></td></tr>
-<tr class=""><td class="ln">45</td><td class="hits"></td><td class="code"><pre>              transition: TransitionType.fade,</pre></td></tr>
-<tr class="hit"><td class="ln">46</td><td class="hits">1</td><td class="code"><pre>              provide: (s) =&gt; s</pre></td></tr>
-<tr class="hit"><td class="ln">47</td><td class="hits">1</td><td class="code"><pre>                ..addChangeNotifier&lt;ScopedCounterViewModel&gt;(</pre></td></tr>
-<tr class=""><td class="ln">48</td><td class="hits"></td><td class="code"><pre>                  ScopedCounterViewModel.new,</pre></td></tr>
-<tr class=""><td class="ln">49</td><td class="hits"></td><td class="code"><pre>                )</pre></td></tr>
-<tr class="hit"><td class="ln">50</td><td class="hits">1</td><td class="code"><pre>                ..addStream&lt;int&gt;(</pre></td></tr>
-<tr class="hit"><td class="ln">51</td><td class="hits">2</td><td class="code"><pre>                  () =&gt; Stream&lt;int&gt;.periodic(</pre></td></tr>
-<tr class=""><td class="ln">52</td><td class="hits"></td><td class="code"><pre>                    const Duration(seconds: 1),</pre></td></tr>
-<tr class="hit"><td class="ln">53</td><td class="hits">2</td><td class="code"><pre>                    (tick) =&gt; tick + 1,</pre></td></tr>
-<tr class=""><td class="ln">54</td><td class="hits"></td><td class="code"><pre>                  ),</pre></td></tr>
-<tr class=""><td class="ln">55</td><td class="hits"></td><td class="code"><pre>                )</pre></td></tr>
-<tr class="hit"><td class="ln">56</td><td class="hits">1</td><td class="code"><pre>                ..add&lt;PageResource&gt;(PageResource.new),</pre></td></tr>
-<tr class="hit"><td class="ln">57</td><td class="hits">1</td><td class="code"><pre>              child: (_, _) =&gt; const ScopedStatePage(),</pre></td></tr>
-<tr class=""><td class="ln">58</td><td class="hits"></td><td class="code"><pre>            )</pre></td></tr>
-<tr class="hit"><td class="ln">59</td><td class="hits">2</td><td class="code"><pre>            ..route(</pre></td></tr>
-<tr class=""><td class="ln">60</td><td class="hits"></td><td class="code"><pre>              &#39;&#47;navigation&#39;,</pre></td></tr>
-<tr class=""><td class="ln">61</td><td class="hits"></td><td class="code"><pre>              transition: TransitionType.fade,</pre></td></tr>
-<tr class="hit"><td class="ln">62</td><td class="hits">1</td><td class="code"><pre>              child: (_, _) =&gt; const NavigationPage(),</pre></td></tr>
-<tr class=""><td class="ln">63</td><td class="hits"></td><td class="code"><pre>            )</pre></td></tr>
-<tr class="hit"><td class="ln">64</td><td class="hits">4</td><td class="code"><pre>            ..module(catalogModule)</pre></td></tr>
-<tr class="hit"><td class="ln">65</td><td class="hits">2</td><td class="code"><pre>            ..route(</pre></td></tr>
-<tr class=""><td class="ln">66</td><td class="hits"></td><td class="code"><pre>              &#39;&#47;guards&#39;,</pre></td></tr>
-<tr class=""><td class="ln">67</td><td class="hits"></td><td class="code"><pre>              transition: TransitionType.fade,</pre></td></tr>
-<tr class="hit"><td class="ln">68</td><td class="hits">2</td><td class="code"><pre>              child: (_, state) =&gt; GuardsPage(routeState: state),</pre></td></tr>
-<tr class=""><td class="ln">69</td><td class="hits"></td><td class="code"><pre>            )</pre></td></tr>
-<tr class="hit"><td class="ln">70</td><td class="hits">2</td><td class="code"><pre>            ..route(</pre></td></tr>
-<tr class=""><td class="ln">71</td><td class="hits"></td><td class="code"><pre>              &#39;&#47;:unknown&#39;,</pre></td></tr>
-<tr class=""><td class="ln">72</td><td class="hits"></td><td class="code"><pre>              transition: TransitionType.fade,</pre></td></tr>
-<tr class="hit"><td class="ln">73</td><td class="hits">3</td><td class="code"><pre>              child: (_, state) =&gt; NotFoundPage(attemptedUri: state.uri),</pre></td></tr>
-<tr class=""><td class="ln">74</td><td class="hits"></td><td class="code"><pre>            );</pre></td></tr>
-<tr class=""><td class="ln">75</td><td class="hits"></td><td class="code"><pre>        },</pre></td></tr>
-<tr class=""><td class="ln">76</td><td class="hits"></td><td class="code"><pre>      )</pre></td></tr>
-<tr class="hit"><td class="ln">77</td><td class="hits">2</td><td class="code"><pre>      ..route(</pre></td></tr>
-<tr class=""><td class="ln">78</td><td class="hits"></td><td class="code"><pre>        &#39;&#47;vault&#39;,</pre></td></tr>
-<tr class="hit"><td class="ln">79</td><td class="hits">2</td><td class="code"><pre>        guards: [vaultAccessGuard],</pre></td></tr>
-<tr class="hit"><td class="ln">80</td><td class="hits">2</td><td class="code"><pre>        transition: ModularTransitions.scaleFade,</pre></td></tr>
-<tr class="hit"><td class="ln">81</td><td class="hits">1</td><td class="code"><pre>        child: (_, _) =&gt; const ProtectedVaultPage(),</pre></td></tr>
-<tr class=""><td class="ln">82</td><td class="hits"></td><td class="code"><pre>      )</pre></td></tr>
-<tr class="hit"><td class="ln">83</td><td class="hits">2</td><td class="code"><pre>      ..route(</pre></td></tr>
-<tr class=""><td class="ln">84</td><td class="hits"></td><td class="code"><pre>        &#39;&#47;picker&#39;,</pre></td></tr>
-<tr class="hit"><td class="ln">85</td><td class="hits">2</td><td class="code"><pre>        transition: ModularTransitions.slideFromRight,</pre></td></tr>
-<tr class="hit"><td class="ln">86</td><td class="hits">2</td><td class="code"><pre>        child: (_, state) =&gt; PickerModalPage(routeState: state),</pre></td></tr>
-<tr class=""><td class="ln">87</td><td class="hits"></td><td class="code"><pre>      )</pre></td></tr>
-<tr class="hit"><td class="ln">88</td><td class="hits">2</td><td class="code"><pre>      ..route(</pre></td></tr>
-<tr class=""><td class="ln">89</td><td class="hits"></td><td class="code"><pre>        &#39;&#47;picker-scale&#39;,</pre></td></tr>
-<tr class="hit"><td class="ln">90</td><td class="hits">2</td><td class="code"><pre>        transition: ModularTransitions.scaleFade,</pre></td></tr>
-<tr class="hit"><td class="ln">91</td><td class="hits">2</td><td class="code"><pre>        child: (_, state) =&gt; PickerModalPage(routeState: state),</pre></td></tr>
-<tr class=""><td class="ln">92</td><td class="hits"></td><td class="code"><pre>      )</pre></td></tr>
-<tr class="hit"><td class="ln">93</td><td class="hits">2</td><td class="code"><pre>      ..route(</pre></td></tr>
-<tr class=""><td class="ln">94</td><td class="hits"></td><td class="code"><pre>        &#39;&#47;picker-fade&#39;,</pre></td></tr>
-<tr class=""><td class="ln">95</td><td class="hits"></td><td class="code"><pre>        transition: TransitionType.fade,</pre></td></tr>
-<tr class="hit"><td class="ln">96</td><td class="hits">2</td><td class="code"><pre>        child: (_, state) =&gt; PickerModalPage(routeState: state),</pre></td></tr>
-<tr class=""><td class="ln">97</td><td class="hits"></td><td class="code"><pre>      );</pre></td></tr>
-<tr class=""><td class="ln">98</td><td class="hits"></td><td class="code"><pre>  },</pre></td></tr>
-<tr class=""><td class="ln">99</td><td class="hits"></td><td class="code"><pre>);</pre></td></tr>
+<tr class=""><td class="ln">3</td><td class="hits"></td><td class="code"><pre>import &#39;..&#47;..&#47;core&#47;models&#47;telemetry_event.dart&#39;;</pre></td></tr>
+<tr class=""><td class="ln">4</td><td class="hits"></td><td class="code"><pre>import &#39;..&#47;..&#47;core&#47;services&#47;sandbox_session_service.dart&#39;;</pre></td></tr>
+<tr class=""><td class="ln">5</td><td class="hits"></td><td class="code"><pre></pre></td></tr>
+<tr class=""><td class="ln">6</td><td class="hits"></td><td class="code"><pre>&#47;&#47;&#47; Functional [ModularGuard] protecting `&#47;vault`.</pre></td></tr>
+<tr class=""><td class="ln">7</td><td class="hits"></td><td class="code"><pre>&#47;&#47;&#47;</pre></td></tr>
+<tr class=""><td class="ln">8</td><td class="hits"></td><td class="code"><pre>&#47;&#47;&#47; Uses `inject&lt;SandboxSessionService&gt;()` directly from the live Modular graph.</pre></td></tr>
+<tr class=""><td class="ln">9</td><td class="hits"></td><td class="code"><pre>&#47;&#47;&#47; Returns `null` to allow navigation, or a redirect path with query metadata</pre></td></tr>
+<tr class=""><td class="ln">10</td><td class="hits"></td><td class="code"><pre>&#47;&#47;&#47; when access is denied.</pre></td></tr>
+<tr class="hit"><td class="ln">11</td><td class="hits">2</td><td class="code"><pre>String? vaultAccessGuard(RouteState state) {</pre></td></tr>
+<tr class="hit"><td class="ln">12</td><td class="hits">2</td><td class="code"><pre>  final session = inject&lt;SandboxSessionService&gt;();</pre></td></tr>
+<tr class="hit"><td class="ln">13</td><td class="hits">2</td><td class="code"><pre>  if (!session.hasVaultAccess) {</pre></td></tr>
+<tr class="hit"><td class="ln">14</td><td class="hits">2</td><td class="code"><pre>    session.record(</pre></td></tr>
+<tr class=""><td class="ln">15</td><td class="hits"></td><td class="code"><pre>      category: TelemetryCategory.guard,</pre></td></tr>
+<tr class="hit"><td class="ln">16</td><td class="hits">6</td><td class="code"><pre>      title: &#39;Guard bloqueou ${state.uri.path}&#39;,</pre></td></tr>
+<tr class=""><td class="ln">17</td><td class="hits"></td><td class="code"><pre>      detail: &#39;Motivo: sessão não autenticada -&gt; redirect &#47;guide&#47;guards&#39;,</pre></td></tr>
+<tr class=""><td class="ln">18</td><td class="hits"></td><td class="code"><pre>    );</pre></td></tr>
+<tr class=""><td class="ln">19</td><td class="hits"></td><td class="code"><pre>    return &#39;&#47;guide&#47;guards?blocked=true&amp;reason=auth&#39;;</pre></td></tr>
+<tr class=""><td class="ln">20</td><td class="hits"></td><td class="code"><pre>  }</pre></td></tr>
+<tr class="hit"><td class="ln">21</td><td class="hits">2</td><td class="code"><pre>  if (!session.isAdmin) {</pre></td></tr>
+<tr class="hit"><td class="ln">22</td><td class="hits">2</td><td class="code"><pre>    session.record(</pre></td></tr>
+<tr class=""><td class="ln">23</td><td class="hits"></td><td class="code"><pre>      category: TelemetryCategory.guard,</pre></td></tr>
+<tr class="hit"><td class="ln">24</td><td class="hits">6</td><td class="code"><pre>      title: &#39;Guard bloqueou ${state.uri.path} (RBAC)&#39;,</pre></td></tr>
+<tr class="hit"><td class="ln">25</td><td class="hits">4</td><td class="code"><pre>      detail: &#39;Role &quot;${session.activeRole}&quot; sem permissão admin -&gt; redirect&#39;,</pre></td></tr>
+<tr class=""><td class="ln">26</td><td class="hits"></td><td class="code"><pre>    );</pre></td></tr>
+<tr class=""><td class="ln">27</td><td class="hits"></td><td class="code"><pre>    return &#39;&#47;guide&#47;guards?blocked=true&amp;reason=role&#39;;</pre></td></tr>
+<tr class=""><td class="ln">28</td><td class="hits"></td><td class="code"><pre>  }</pre></td></tr>
+<tr class="hit"><td class="ln">29</td><td class="hits">2</td><td class="code"><pre>  session.record(</pre></td></tr>
+<tr class=""><td class="ln">30</td><td class="hits"></td><td class="code"><pre>    category: TelemetryCategory.guard,</pre></td></tr>
+<tr class="hit"><td class="ln">31</td><td class="hits">6</td><td class="code"><pre>    title: &#39;Guard liberou ${state.uri.path}&#39;,</pre></td></tr>
+<tr class=""><td class="ln">32</td><td class="hits"></td><td class="code"><pre>    detail: &#39;Sessão ativa + role admin verificados com sucesso&#39;,</pre></td></tr>
+<tr class=""><td class="ln">33</td><td class="hits"></td><td class="code"><pre>  );</pre></td></tr>
+<tr class=""><td class="ln">34</td><td class="hits"></td><td class="code"><pre>  return null;</pre></td></tr>
+<tr class=""><td class="ln">35</td><td class="hits"></td><td class="code"><pre>}</pre></td></tr>
 </table>
 </body>
 </html>

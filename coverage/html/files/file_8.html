@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8" />
-  <title>lib&#47;features&#47;di_lifecycle&#47;di_lifecycle_page.dart — Cobertura</title>
+  <title>lib&#47;core&#47;utils&#47;modular_transitions.dart — Cobertura</title>
   <style>
     body { font-family: system-ui, -apple-system, sans-serif; background:#090f1d; color:#e2e8f0; margin:0; padding:20px; }
     a { color:#38bdf8; text-decoration:none; }
@@ -18,340 +18,43 @@
 </head>
 <body>
   <a href="../index.html">← Voltar ao resumo</a>
-  <h2>lib&#47;features&#47;di_lifecycle&#47;di_lifecycle_page.dart</h2>
-  <div class="meta">95.8% (113/118 linhas)</div>
+  <h2>lib&#47;core&#47;utils&#47;modular_transitions.dart</h2>
+  <div class="meta">100.0% (13/13 linhas)</div>
   <table><tr class=""><td class="ln">1</td><td class="hits"></td><td class="code"><pre>import &#39;package:flutter_modular&#47;flutter_modular.dart&#39;;</pre></td></tr>
 <tr class=""><td class="ln">2</td><td class="hits"></td><td class="code"><pre>import &#39;package:material_ui&#47;material_ui.dart&#39;;</pre></td></tr>
 <tr class=""><td class="ln">3</td><td class="hits"></td><td class="code"><pre></pre></td></tr>
-<tr class=""><td class="ln">4</td><td class="hits"></td><td class="code"><pre>import &#39;..&#47;..&#47;core&#47;models&#47;telemetry_event.dart&#39;;</pre></td></tr>
-<tr class=""><td class="ln">5</td><td class="hits"></td><td class="code"><pre>import &#39;..&#47;..&#47;core&#47;services&#47;catalog_service.dart&#39;;</pre></td></tr>
-<tr class=""><td class="ln">6</td><td class="hits"></td><td class="code"><pre>import &#39;..&#47;..&#47;core&#47;services&#47;sandbox_session_service.dart&#39;;</pre></td></tr>
-<tr class=""><td class="ln">7</td><td class="hits"></td><td class="code"><pre>import &#39;..&#47;..&#47;shared&#47;widgets&#47;code_snippet_card.dart&#39;;</pre></td></tr>
-<tr class=""><td class="ln">8</td><td class="hits"></td><td class="code"><pre>import &#39;..&#47;..&#47;shared&#47;widgets&#47;section_header.dart&#39;;</pre></td></tr>
-<tr class=""><td class="ln">9</td><td class="hits"></td><td class="code"><pre>import &#39;..&#47;..&#47;shared&#47;widgets&#47;status_badge.dart&#39;;</pre></td></tr>
-<tr class=""><td class="ln">10</td><td class="hits"></td><td class="code"><pre>import &#39;di_lifecycle_services.dart&#39;;</pre></td></tr>
-<tr class=""><td class="ln">11</td><td class="hits"></td><td class="code"><pre></pre></td></tr>
-<tr class=""><td class="ln">12</td><td class="hits"></td><td class="code"><pre>const String _diSnippet = &#39;&#39;&#39;</pre></td></tr>
-<tr class=""><td class="ln">13</td><td class="hits"></td><td class="code"><pre>&#47;&#47; 1. Módulo raiz compartilhado (sem path -&gt; nunca descartado)</pre></td></tr>
-<tr class=""><td class="ln">14</td><td class="hits"></td><td class="code"><pre>final coreModule = createModule(</pre></td></tr>
-<tr class=""><td class="ln">15</td><td class="hits"></td><td class="code"><pre>  register: (c) =&gt; c</pre></td></tr>
-<tr class=""><td class="ln">16</td><td class="hits"></td><td class="code"><pre>    ..addSingleton&lt;SandboxSessionService&gt;(SandboxSessionService.new)</pre></td></tr>
-<tr class=""><td class="ln">17</td><td class="hits"></td><td class="code"><pre>    ..addLazySingleton&lt;CatalogService&gt;(CatalogService.new),</pre></td></tr>
-<tr class=""><td class="ln">18</td><td class="hits"></td><td class="code"><pre>);</pre></td></tr>
-<tr class=""><td class="ln">19</td><td class="hits"></td><td class="code"><pre></pre></td></tr>
-<tr class=""><td class="ln">20</td><td class="hits"></td><td class="code"><pre>&#47;&#47; 2. Módulo de feature (com path -&gt; binds descartados ao sair da rota)</pre></td></tr>
-<tr class=""><td class="ln">21</td><td class="hits"></td><td class="code"><pre>final diLifecycleModule = createModule(</pre></td></tr>
-<tr class=""><td class="ln">22</td><td class="hits"></td><td class="code"><pre>  path: &#39;&#47;di&#39;,</pre></td></tr>
-<tr class=""><td class="ln">23</td><td class="hits"></td><td class="code"><pre>  register: (c) =&gt; c</pre></td></tr>
-<tr class=""><td class="ln">24</td><td class="hits"></td><td class="code"><pre>    ..addSingleton&lt;FeatureSessionTracker&gt;(FeatureSessionTracker.new)</pre></td></tr>
-<tr class=""><td class="ln">25</td><td class="hits"></td><td class="code"><pre>    ..add&lt;EphemeralToken&gt;(EphemeralToken.new) &#47;&#47; Factory (nova instância)</pre></td></tr>
-<tr class=""><td class="ln">26</td><td class="hits"></td><td class="code"><pre>    ..route(&#39;&#47;&#39;, child: (ctx, state) =&gt; const DiLifecyclePage()),</pre></td></tr>
-<tr class=""><td class="ln">27</td><td class="hits"></td><td class="code"><pre>);&#39;&#39;&#39;;</pre></td></tr>
-<tr class=""><td class="ln">28</td><td class="hits"></td><td class="code"><pre></pre></td></tr>
-<tr class=""><td class="ln">29</td><td class="hits"></td><td class="code"><pre>class DiLifecyclePage extends StatefulWidget {</pre></td></tr>
-<tr class="hit"><td class="ln">30</td><td class="hits">1</td><td class="code"><pre>  const DiLifecyclePage({super.key});</pre></td></tr>
-<tr class=""><td class="ln">31</td><td class="hits"></td><td class="code"><pre></pre></td></tr>
-<tr class="hit"><td class="ln">32</td><td class="hits">1</td><td class="code"><pre>  @override</pre></td></tr>
-<tr class="hit"><td class="ln">33</td><td class="hits">1</td><td class="code"><pre>  State&lt;DiLifecyclePage&gt; createState() =&gt; _DiLifecyclePageState();</pre></td></tr>
-<tr class=""><td class="ln">34</td><td class="hits"></td><td class="code"><pre>}</pre></td></tr>
-<tr class=""><td class="ln">35</td><td class="hits"></td><td class="code"><pre></pre></td></tr>
-<tr class=""><td class="ln">36</td><td class="hits"></td><td class="code"><pre>class _DiLifecyclePageState extends State&lt;DiLifecyclePage&gt; {</pre></td></tr>
-<tr class=""><td class="ln">37</td><td class="hits"></td><td class="code"><pre>  late final FeatureSessionTracker _tracker;</pre></td></tr>
-<tr class=""><td class="ln">38</td><td class="hits"></td><td class="code"><pre>  late final CatalogService _catalog;</pre></td></tr>
-<tr class=""><td class="ln">39</td><td class="hits"></td><td class="code"><pre>  late final SandboxSessionService _session;</pre></td></tr>
-<tr class=""><td class="ln">40</td><td class="hits"></td><td class="code"><pre>  final List&lt;String&gt; _factoryHistory = [];</pre></td></tr>
-<tr class=""><td class="ln">41</td><td class="hits"></td><td class="code"><pre></pre></td></tr>
-<tr class="hit"><td class="ln">42</td><td class="hits">1</td><td class="code"><pre>  @override</pre></td></tr>
-<tr class=""><td class="ln">43</td><td class="hits"></td><td class="code"><pre>  void initState() {</pre></td></tr>
-<tr class="hit"><td class="ln">44</td><td class="hits">1</td><td class="code"><pre>    super.initState();</pre></td></tr>
-<tr class="hit"><td class="ln">45</td><td class="hits">2</td><td class="code"><pre>    _tracker = inject&lt;FeatureSessionTracker&gt;();</pre></td></tr>
-<tr class="hit"><td class="ln">46</td><td class="hits">2</td><td class="code"><pre>    _catalog = inject&lt;CatalogService&gt;();</pre></td></tr>
-<tr class="hit"><td class="ln">47</td><td class="hits">2</td><td class="code"><pre>    _session = inject&lt;SandboxSessionService&gt;();</pre></td></tr>
-<tr class="hit"><td class="ln">48</td><td class="hits">4</td><td class="code"><pre>    _factoryHistory.add(inject&lt;EphemeralToken&gt;().tokenId);</pre></td></tr>
-<tr class=""><td class="ln">49</td><td class="hits"></td><td class="code"><pre>  }</pre></td></tr>
-<tr class=""><td class="ln">50</td><td class="hits"></td><td class="code"><pre></pre></td></tr>
-<tr class="hit"><td class="ln">51</td><td class="hits">1</td><td class="code"><pre>  void _pingFeatureSingleton() {</pre></td></tr>
-<tr class="hit"><td class="ln">52</td><td class="hits">2</td><td class="code"><pre>    setState(() {</pre></td></tr>
-<tr class="hit"><td class="ln">53</td><td class="hits">2</td><td class="code"><pre>      _tracker.recordAccess();</pre></td></tr>
-<tr class=""><td class="ln">54</td><td class="hits"></td><td class="code"><pre>    });</pre></td></tr>
-<tr class=""><td class="ln">55</td><td class="hits"></td><td class="code"><pre>  }</pre></td></tr>
-<tr class=""><td class="ln">56</td><td class="hits"></td><td class="code"><pre></pre></td></tr>
-<tr class="hit"><td class="ln">57</td><td class="hits">1</td><td class="code"><pre>  void _spawnFactoryToken() {</pre></td></tr>
-<tr class="hit"><td class="ln">58</td><td class="hits">1</td><td class="code"><pre>    final token = inject&lt;EphemeralToken&gt;();</pre></td></tr>
-<tr class="hit"><td class="ln">59</td><td class="hits">2</td><td class="code"><pre>    setState(() {</pre></td></tr>
-<tr class="hit"><td class="ln">60</td><td class="hits">3</td><td class="code"><pre>      _factoryHistory.insert(0, token.tokenId);</pre></td></tr>
-<tr class="hit"><td class="ln">61</td><td class="hits">3</td><td class="code"><pre>      if (_factoryHistory.length &gt; 5) {</pre></td></tr>
-<tr class="miss"><td class="ln">62</td><td class="hits">0</td><td class="code"><pre>        _factoryHistory.removeLast();</pre></td></tr>
-<tr class=""><td class="ln">63</td><td class="hits"></td><td class="code"><pre>      }</pre></td></tr>
-<tr class=""><td class="ln">64</td><td class="hits"></td><td class="code"><pre>    });</pre></td></tr>
-<tr class=""><td class="ln">65</td><td class="hits"></td><td class="code"><pre>  }</pre></td></tr>
-<tr class=""><td class="ln">66</td><td class="hits"></td><td class="code"><pre></pre></td></tr>
-<tr class="hit"><td class="ln">67</td><td class="hits">1</td><td class="code"><pre>  @override</pre></td></tr>
-<tr class=""><td class="ln">68</td><td class="hits"></td><td class="code"><pre>  Widget build(BuildContext context) {</pre></td></tr>
-<tr class="hit"><td class="ln">69</td><td class="hits">2</td><td class="code"><pre>    final scheme = Theme.of(context).colorScheme;</pre></td></tr>
-<tr class="hit"><td class="ln">70</td><td class="hits">1</td><td class="code"><pre>    return SingleChildScrollView(</pre></td></tr>
-<tr class=""><td class="ln">71</td><td class="hits"></td><td class="code"><pre>      padding: const EdgeInsets.all(24),</pre></td></tr>
-<tr class="hit"><td class="ln">72</td><td class="hits">1</td><td class="code"><pre>      child: Center(</pre></td></tr>
-<tr class="hit"><td class="ln">73</td><td class="hits">1</td><td class="code"><pre>        child: ConstrainedBox(</pre></td></tr>
-<tr class=""><td class="ln">74</td><td class="hits"></td><td class="code"><pre>          constraints: const BoxConstraints(maxWidth: 1060),</pre></td></tr>
-<tr class="hit"><td class="ln">75</td><td class="hits">1</td><td class="code"><pre>          child: Column(</pre></td></tr>
-<tr class=""><td class="ln">76</td><td class="hits"></td><td class="code"><pre>            crossAxisAlignment: CrossAxisAlignment.stretch,</pre></td></tr>
-<tr class="hit"><td class="ln">77</td><td class="hits">1</td><td class="code"><pre>            children: [</pre></td></tr>
-<tr class=""><td class="ln">78</td><td class="hits"></td><td class="code"><pre>              const SectionHeader(</pre></td></tr>
-<tr class=""><td class="ln">79</td><td class="hits"></td><td class="code"><pre>                title: &#39;Injeção de Dependência &amp; Ciclo de Vida de Módulos&#39;,</pre></td></tr>
-<tr class=""><td class="ln">80</td><td class="hits"></td><td class="code"><pre>                subtitle: &#39;Veja na prática a diferença entre Singletons globais (CoreModule sem path), Singletons de Feature (auto-dispose ao sair do módulo) e Factories (nova instância por resolução).&#39;,</pre></td></tr>
-<tr class=""><td class="ln">81</td><td class="hits"></td><td class="code"><pre>                badgeLabel: &#39;AutoInjector 2.2 • Upward Resolution&#39;,</pre></td></tr>
-<tr class=""><td class="ln">82</td><td class="hits"></td><td class="code"><pre>                badgeTone: BadgeTone.success,</pre></td></tr>
-<tr class=""><td class="ln">83</td><td class="hits"></td><td class="code"><pre>              ),</pre></td></tr>
-<tr class=""><td class="ln">84</td><td class="hits"></td><td class="code"><pre>              const SizedBox(height: 20),</pre></td></tr>
-<tr class="hit"><td class="ln">85</td><td class="hits">1</td><td class="code"><pre>              LayoutBuilder(</pre></td></tr>
-<tr class="hit"><td class="ln">86</td><td class="hits">1</td><td class="code"><pre>                builder: (context, constraints) {</pre></td></tr>
-<tr class="hit"><td class="ln">87</td><td class="hits">2</td><td class="code"><pre>                  final wide = constraints.maxWidth &gt;= 780;</pre></td></tr>
-<tr class="hit"><td class="ln">88</td><td class="hits">1</td><td class="code"><pre>                  final cards = [</pre></td></tr>
-<tr class="hit"><td class="ln">89</td><td class="hits">1</td><td class="code"><pre>                    _ScopeCard(</pre></td></tr>
-<tr class=""><td class="ln">90</td><td class="hits"></td><td class="code"><pre>                      title: &#39;Feature Singleton (Auto-Dispose)&#39;,</pre></td></tr>
-<tr class=""><td class="ln">91</td><td class="hits"></td><td class="code"><pre>                      badge: &#39;addSingleton&#39;,</pre></td></tr>
-<tr class=""><td class="ln">92</td><td class="hits"></td><td class="code"><pre>                      tone: BadgeTone.success,</pre></td></tr>
-<tr class=""><td class="ln">93</td><td class="hits"></td><td class="code"><pre>                      description: &#39;Mantém a mesma instância enquanto você está em &#47;guide&#47;di. Saia para outra rota e volte para ver um novo ID nascer após o dispose automático.&#39;,</pre></td></tr>
-<tr class=""><td class="ln">94</td><td class="hits"></td><td class="code"><pre>                      highlightText:</pre></td></tr>
-<tr class="hit"><td class="ln">95</td><td class="hits">5</td><td class="code"><pre>                          &#39;Instância ativa: ${_tracker.instanceId}\nAcessos nesta sessão: ${_tracker.accessCount}&#39;,</pre></td></tr>
-<tr class=""><td class="ln">96</td><td class="hits"></td><td class="code"><pre>                      actionLabel: &#39;Reutilizar Singleton&#39;,</pre></td></tr>
-<tr class="hit"><td class="ln">97</td><td class="hits">1</td><td class="code"><pre>                      onAction: _pingFeatureSingleton,</pre></td></tr>
-<tr class=""><td class="ln">98</td><td class="hits"></td><td class="code"><pre>                    ),</pre></td></tr>
-<tr class="hit"><td class="ln">99</td><td class="hits">1</td><td class="code"><pre>                    _ScopeCard(</pre></td></tr>
-<tr class=""><td class="ln">100</td><td class="hits"></td><td class="code"><pre>                      title: &#39;Factory Efêmera&#39;,</pre></td></tr>
-<tr class=""><td class="ln">101</td><td class="hits"></td><td class="code"><pre>                      badge: &#39;add&lt;T&gt;()&#39;,</pre></td></tr>
-<tr class=""><td class="ln">102</td><td class="hits"></td><td class="code"><pre>                      tone: BadgeTone.info,</pre></td></tr>
-<tr class=""><td class="ln">103</td><td class="hits"></td><td class="code"><pre>                      description: &#39;Cada chamada a inject&lt;EphemeralToken&gt;() fabrica uma instância inédita — ideal para casos de uso e objetos sem estado compartilhado.&#39;,</pre></td></tr>
-<tr class=""><td class="ln">104</td><td class="hits"></td><td class="code"><pre>                      highlightText:</pre></td></tr>
-<tr class="hit"><td class="ln">105</td><td class="hits">3</td><td class="code"><pre>                          &#39;Últimos tokens:\n${_factoryHistory.join(&#39;  •  &#39;)}&#39;,</pre></td></tr>
-<tr class=""><td class="ln">106</td><td class="hits"></td><td class="code"><pre>                      actionLabel: &#39;Resolver Nova Factory&#39;,</pre></td></tr>
-<tr class="hit"><td class="ln">107</td><td class="hits">1</td><td class="code"><pre>                      onAction: _spawnFactoryToken,</pre></td></tr>
-<tr class=""><td class="ln">108</td><td class="hits"></td><td class="code"><pre>                    ),</pre></td></tr>
-<tr class="hit"><td class="ln">109</td><td class="hits">1</td><td class="code"><pre>                    _ScopeCard(</pre></td></tr>
-<tr class=""><td class="ln">110</td><td class="hits"></td><td class="code"><pre>                      title: &#39;Core Singleton (Raiz &#47; Upward)&#39;,</pre></td></tr>
-<tr class=""><td class="ln">111</td><td class="hits"></td><td class="code"><pre>                      badge: &#39;coreModule&#39;,</pre></td></tr>
-<tr class=""><td class="ln">112</td><td class="hits"></td><td class="code"><pre>                      tone: BadgeTone.warning,</pre></td></tr>
-<tr class=""><td class="ln">113</td><td class="hits"></td><td class="code"><pre>                      description: &#39;Registrado sem path no coreModule. Sobrevive a qualquer troca de rota e é injetado automaticamente via construtor nos módulos filhos.&#39;,</pre></td></tr>
-<tr class=""><td class="ln">114</td><td class="hits"></td><td class="code"><pre>                      highlightText:</pre></td></tr>
-<tr class="hit"><td class="ln">115</td><td class="hits">7</td><td class="code"><pre>                          &#39;CatalogService: ${_catalog.allItems.length} itens carregados\nHash permanente: #${identityHashCode(_catalog) % 10000}&#39;,</pre></td></tr>
-<tr class=""><td class="ln">116</td><td class="hits"></td><td class="code"><pre>                      actionLabel: &#39;Sair e testar Auto-Dispose&#39;,</pre></td></tr>
-<tr class="miss"><td class="ln">117</td><td class="hits">0</td><td class="code"><pre>                      onAction: () =&gt; context.navigate(&#39;&#47;guide&#47;overview&#39;),</pre></td></tr>
-<tr class=""><td class="ln">118</td><td class="hits"></td><td class="code"><pre>                    ),</pre></td></tr>
-<tr class=""><td class="ln">119</td><td class="hits"></td><td class="code"><pre>                  ];</pre></td></tr>
-<tr class=""><td class="ln">120</td><td class="hits"></td><td class="code"><pre></pre></td></tr>
-<tr class=""><td class="ln">121</td><td class="hits"></td><td class="code"><pre>                  if (!wide) {</pre></td></tr>
-<tr class="hit"><td class="ln">122</td><td class="hits">1</td><td class="code"><pre>                    return Column(</pre></td></tr>
-<tr class=""><td class="ln">123</td><td class="hits"></td><td class="code"><pre>                      crossAxisAlignment: CrossAxisAlignment.stretch,</pre></td></tr>
-<tr class="hit"><td class="ln">124</td><td class="hits">1</td><td class="code"><pre>                      children: [</pre></td></tr>
-<tr class="hit"><td class="ln">125</td><td class="hits">4</td><td class="code"><pre>                        for (var i = 0; i &lt; cards.length; i++) ...[</pre></td></tr>
-<tr class="hit"><td class="ln">126</td><td class="hits">1</td><td class="code"><pre>                          cards[i],</pre></td></tr>
-<tr class="hit"><td class="ln">127</td><td class="hits">4</td><td class="code"><pre>                          if (i &lt; cards.length - 1) const SizedBox(height: 14),</pre></td></tr>
-<tr class=""><td class="ln">128</td><td class="hits"></td><td class="code"><pre>                        ],</pre></td></tr>
-<tr class=""><td class="ln">129</td><td class="hits"></td><td class="code"><pre>                      ],</pre></td></tr>
-<tr class=""><td class="ln">130</td><td class="hits"></td><td class="code"><pre>                    );</pre></td></tr>
-<tr class=""><td class="ln">131</td><td class="hits"></td><td class="code"><pre>                  }</pre></td></tr>
-<tr class=""><td class="ln">132</td><td class="hits"></td><td class="code"><pre></pre></td></tr>
-<tr class="hit"><td class="ln">133</td><td class="hits">1</td><td class="code"><pre>                  return Row(</pre></td></tr>
-<tr class=""><td class="ln">134</td><td class="hits"></td><td class="code"><pre>                    crossAxisAlignment: CrossAxisAlignment.start,</pre></td></tr>
-<tr class="hit"><td class="ln">135</td><td class="hits">1</td><td class="code"><pre>                    children: [</pre></td></tr>
-<tr class="hit"><td class="ln">136</td><td class="hits">4</td><td class="code"><pre>                      for (var i = 0; i &lt; cards.length; i++) ...[</pre></td></tr>
-<tr class="hit"><td class="ln">137</td><td class="hits">2</td><td class="code"><pre>                        Expanded(child: cards[i]),</pre></td></tr>
-<tr class="hit"><td class="ln">138</td><td class="hits">4</td><td class="code"><pre>                        if (i &lt; cards.length - 1) const SizedBox(width: 14),</pre></td></tr>
-<tr class=""><td class="ln">139</td><td class="hits"></td><td class="code"><pre>                      ],</pre></td></tr>
-<tr class=""><td class="ln">140</td><td class="hits"></td><td class="code"><pre>                    ],</pre></td></tr>
-<tr class=""><td class="ln">141</td><td class="hits"></td><td class="code"><pre>                  );</pre></td></tr>
-<tr class=""><td class="ln">142</td><td class="hits"></td><td class="code"><pre>                },</pre></td></tr>
-<tr class=""><td class="ln">143</td><td class="hits"></td><td class="code"><pre>              ),</pre></td></tr>
-<tr class=""><td class="ln">144</td><td class="hits"></td><td class="code"><pre>              const SizedBox(height: 20),</pre></td></tr>
-<tr class="hit"><td class="ln">145</td><td class="hits">1</td><td class="code"><pre>              Card(</pre></td></tr>
-<tr class="hit"><td class="ln">146</td><td class="hits">1</td><td class="code"><pre>                child: Padding(</pre></td></tr>
-<tr class=""><td class="ln">147</td><td class="hits"></td><td class="code"><pre>                  padding: const EdgeInsets.all(20),</pre></td></tr>
-<tr class="hit"><td class="ln">148</td><td class="hits">1</td><td class="code"><pre>                  child: ListenableBuilder(</pre></td></tr>
-<tr class="hit"><td class="ln">149</td><td class="hits">1</td><td class="code"><pre>                    listenable: _session,</pre></td></tr>
-<tr class="hit"><td class="ln">150</td><td class="hits">1</td><td class="code"><pre>                    builder: (context, _) {</pre></td></tr>
-<tr class="hit"><td class="ln">151</td><td class="hits">2</td><td class="code"><pre>                      final diEvents = _session.events</pre></td></tr>
-<tr class="hit"><td class="ln">152</td><td class="hits">1</td><td class="code"><pre>                          .where(</pre></td></tr>
-<tr class="hit"><td class="ln">153</td><td class="hits">1</td><td class="code"><pre>                            (e) =&gt;</pre></td></tr>
-<tr class="hit"><td class="ln">154</td><td class="hits">2</td><td class="code"><pre>                                e.category == TelemetryCategory.diBind ||</pre></td></tr>
-<tr class="miss"><td class="ln">155</td><td class="hits">0</td><td class="code"><pre>                                e.category == TelemetryCategory.diDispose,</pre></td></tr>
-<tr class=""><td class="ln">156</td><td class="hits"></td><td class="code"><pre>                          )</pre></td></tr>
-<tr class="hit"><td class="ln">157</td><td class="hits">1</td><td class="code"><pre>                          .take(6)</pre></td></tr>
-<tr class="hit"><td class="ln">158</td><td class="hits">1</td><td class="code"><pre>                          .toList();</pre></td></tr>
-<tr class="hit"><td class="ln">159</td><td class="hits">1</td><td class="code"><pre>                      return Column(</pre></td></tr>
-<tr class=""><td class="ln">160</td><td class="hits"></td><td class="code"><pre>                        crossAxisAlignment: CrossAxisAlignment.start,</pre></td></tr>
-<tr class="hit"><td class="ln">161</td><td class="hits">1</td><td class="code"><pre>                        children: [</pre></td></tr>
-<tr class="hit"><td class="ln">162</td><td class="hits">1</td><td class="code"><pre>                          Row(</pre></td></tr>
-<tr class=""><td class="ln">163</td><td class="hits"></td><td class="code"><pre>                            mainAxisAlignment: MainAxisAlignment.spaceBetween,</pre></td></tr>
-<tr class="hit"><td class="ln">164</td><td class="hits">1</td><td class="code"><pre>                            children: [</pre></td></tr>
-<tr class="hit"><td class="ln">165</td><td class="hits">1</td><td class="code"><pre>                              Expanded(</pre></td></tr>
-<tr class="hit"><td class="ln">166</td><td class="hits">1</td><td class="code"><pre>                                child: Text(</pre></td></tr>
-<tr class=""><td class="ln">167</td><td class="hits"></td><td class="code"><pre>                                  &#39;Histórico em Tempo Real (Bind &#47; Dispose)&#39;,</pre></td></tr>
-<tr class="hit"><td class="ln">168</td><td class="hits">3</td><td class="code"><pre>                                  style: Theme.of(context).textTheme.titleMedium</pre></td></tr>
-<tr class="hit"><td class="ln">169</td><td class="hits">1</td><td class="code"><pre>                                      ?.copyWith(fontWeight: FontWeight.w700),</pre></td></tr>
-<tr class=""><td class="ln">170</td><td class="hits"></td><td class="code"><pre>                                ),</pre></td></tr>
-<tr class=""><td class="ln">171</td><td class="hits"></td><td class="code"><pre>                              ),</pre></td></tr>
-<tr class="hit"><td class="ln">172</td><td class="hits">1</td><td class="code"><pre>                              StatusBadge(</pre></td></tr>
-<tr class="hit"><td class="ln">173</td><td class="hits">2</td><td class="code"><pre>                                label: &#39;${diEvents.length} evento(s) DI&#39;,</pre></td></tr>
-<tr class=""><td class="ln">174</td><td class="hits"></td><td class="code"><pre>                                tone: BadgeTone.info,</pre></td></tr>
-<tr class=""><td class="ln">175</td><td class="hits"></td><td class="code"><pre>                              ),</pre></td></tr>
-<tr class=""><td class="ln">176</td><td class="hits"></td><td class="code"><pre>                            ],</pre></td></tr>
-<tr class=""><td class="ln">177</td><td class="hits"></td><td class="code"><pre>                          ),</pre></td></tr>
-<tr class=""><td class="ln">178</td><td class="hits"></td><td class="code"><pre>                          const SizedBox(height: 12),</pre></td></tr>
-<tr class="hit"><td class="ln">179</td><td class="hits">1</td><td class="code"><pre>                          if (diEvents.isEmpty)</pre></td></tr>
-<tr class="miss"><td class="ln">180</td><td class="hits">0</td><td class="code"><pre>                            Text(</pre></td></tr>
-<tr class=""><td class="ln">181</td><td class="hits"></td><td class="code"><pre>                              &#39;Nenhum evento DI registrado ainda.&#39;,</pre></td></tr>
-<tr class="miss"><td class="ln">182</td><td class="hits">0</td><td class="code"><pre>                              style: Theme.of(context).textTheme.bodySmall,</pre></td></tr>
-<tr class=""><td class="ln">183</td><td class="hits"></td><td class="code"><pre>                            )</pre></td></tr>
-<tr class=""><td class="ln">184</td><td class="hits"></td><td class="code"><pre>                          else</pre></td></tr>
-<tr class="hit"><td class="ln">185</td><td class="hits">1</td><td class="code"><pre>                            for (final event in diEvents)</pre></td></tr>
-<tr class="hit"><td class="ln">186</td><td class="hits">1</td><td class="code"><pre>                              Padding(</pre></td></tr>
-<tr class=""><td class="ln">187</td><td class="hits"></td><td class="code"><pre>                                padding: const EdgeInsets.only(bottom: 8),</pre></td></tr>
-<tr class="hit"><td class="ln">188</td><td class="hits">1</td><td class="code"><pre>                                child: Container(</pre></td></tr>
-<tr class=""><td class="ln">189</td><td class="hits"></td><td class="code"><pre>                                  padding: const EdgeInsets.symmetric(</pre></td></tr>
-<tr class=""><td class="ln">190</td><td class="hits"></td><td class="code"><pre>                                    horizontal: 12,</pre></td></tr>
-<tr class=""><td class="ln">191</td><td class="hits"></td><td class="code"><pre>                                    vertical: 10,</pre></td></tr>
-<tr class=""><td class="ln">192</td><td class="hits"></td><td class="code"><pre>                                  ),</pre></td></tr>
-<tr class="hit"><td class="ln">193</td><td class="hits">1</td><td class="code"><pre>                                  decoration: BoxDecoration(</pre></td></tr>
-<tr class="hit"><td class="ln">194</td><td class="hits">1</td><td class="code"><pre>                                    color: scheme.surfaceContainerHighest,</pre></td></tr>
-<tr class="hit"><td class="ln">195</td><td class="hits">1</td><td class="code"><pre>                                    borderRadius: BorderRadius.circular(10),</pre></td></tr>
-<tr class="hit"><td class="ln">196</td><td class="hits">1</td><td class="code"><pre>                                    border: Border.all(</pre></td></tr>
-<tr class="hit"><td class="ln">197</td><td class="hits">1</td><td class="code"><pre>                                      color: scheme.outlineVariant,</pre></td></tr>
-<tr class=""><td class="ln">198</td><td class="hits"></td><td class="code"><pre>                                    ),</pre></td></tr>
-<tr class=""><td class="ln">199</td><td class="hits"></td><td class="code"><pre>                                  ),</pre></td></tr>
-<tr class="hit"><td class="ln">200</td><td class="hits">1</td><td class="code"><pre>                                  child: Wrap(</pre></td></tr>
-<tr class=""><td class="ln">201</td><td class="hits"></td><td class="code"><pre>                                    spacing: 10,</pre></td></tr>
-<tr class=""><td class="ln">202</td><td class="hits"></td><td class="code"><pre>                                    runSpacing: 6,</pre></td></tr>
-<tr class=""><td class="ln">203</td><td class="hits"></td><td class="code"><pre>                                    crossAxisAlignment:</pre></td></tr>
-<tr class=""><td class="ln">204</td><td class="hits"></td><td class="code"><pre>                                        WrapCrossAlignment.center,</pre></td></tr>
-<tr class="hit"><td class="ln">205</td><td class="hits">1</td><td class="code"><pre>                                    children: [</pre></td></tr>
-<tr class="hit"><td class="ln">206</td><td class="hits">1</td><td class="code"><pre>                                      StatusBadge(</pre></td></tr>
-<tr class=""><td class="ln">207</td><td class="hits"></td><td class="code"><pre>                                        label:</pre></td></tr>
-<tr class="hit"><td class="ln">208</td><td class="hits">2</td><td class="code"><pre>                                            event.category ==</pre></td></tr>
-<tr class=""><td class="ln">209</td><td class="hits"></td><td class="code"><pre>                                                TelemetryCategory.diBind</pre></td></tr>
-<tr class=""><td class="ln">210</td><td class="hits"></td><td class="code"><pre>                                            ? &#39;BIND&#39;</pre></td></tr>
-<tr class=""><td class="ln">211</td><td class="hits"></td><td class="code"><pre>                                            : &#39;DISPOSE&#39;,</pre></td></tr>
-<tr class=""><td class="ln">212</td><td class="hits"></td><td class="code"><pre>                                        tone:</pre></td></tr>
-<tr class="hit"><td class="ln">213</td><td class="hits">2</td><td class="code"><pre>                                            event.category ==</pre></td></tr>
-<tr class=""><td class="ln">214</td><td class="hits"></td><td class="code"><pre>                                                TelemetryCategory.diBind</pre></td></tr>
-<tr class=""><td class="ln">215</td><td class="hits"></td><td class="code"><pre>                                            ? BadgeTone.success</pre></td></tr>
-<tr class=""><td class="ln">216</td><td class="hits"></td><td class="code"><pre>                                            : BadgeTone.warning,</pre></td></tr>
-<tr class=""><td class="ln">217</td><td class="hits"></td><td class="code"><pre>                                      ),</pre></td></tr>
-<tr class="hit"><td class="ln">218</td><td class="hits">1</td><td class="code"><pre>                                      Text(</pre></td></tr>
-<tr class="hit"><td class="ln">219</td><td class="hits">1</td><td class="code"><pre>                                        event.title,</pre></td></tr>
-<tr class=""><td class="ln">220</td><td class="hits"></td><td class="code"><pre>                                        style: const TextStyle(</pre></td></tr>
-<tr class=""><td class="ln">221</td><td class="hits"></td><td class="code"><pre>                                          fontWeight: FontWeight.w700,</pre></td></tr>
-<tr class=""><td class="ln">222</td><td class="hits"></td><td class="code"><pre>                                          fontSize: 13,</pre></td></tr>
-<tr class=""><td class="ln">223</td><td class="hits"></td><td class="code"><pre>                                        ),</pre></td></tr>
-<tr class=""><td class="ln">224</td><td class="hits"></td><td class="code"><pre>                                      ),</pre></td></tr>
-<tr class="hit"><td class="ln">225</td><td class="hits">1</td><td class="code"><pre>                                      Text(</pre></td></tr>
-<tr class="hit"><td class="ln">226</td><td class="hits">3</td><td class="code"><pre>                                        &#39;(${event.formattedTime}) • ${event.detail}&#39;,</pre></td></tr>
-<tr class="hit"><td class="ln">227</td><td class="hits">1</td><td class="code"><pre>                                        style: TextStyle(</pre></td></tr>
-<tr class=""><td class="ln">228</td><td class="hits"></td><td class="code"><pre>                                          fontFamily: &#39;monospace&#39;,</pre></td></tr>
-<tr class=""><td class="ln">229</td><td class="hits"></td><td class="code"><pre>                                          fontSize: 11.5,</pre></td></tr>
-<tr class="hit"><td class="ln">230</td><td class="hits">2</td><td class="code"><pre>                                          color: scheme.onSurface.withValues(</pre></td></tr>
-<tr class=""><td class="ln">231</td><td class="hits"></td><td class="code"><pre>                                            alpha: 0.72,</pre></td></tr>
-<tr class=""><td class="ln">232</td><td class="hits"></td><td class="code"><pre>                                          ),</pre></td></tr>
-<tr class=""><td class="ln">233</td><td class="hits"></td><td class="code"><pre>                                        ),</pre></td></tr>
-<tr class=""><td class="ln">234</td><td class="hits"></td><td class="code"><pre>                                      ),</pre></td></tr>
-<tr class=""><td class="ln">235</td><td class="hits"></td><td class="code"><pre>                                    ],</pre></td></tr>
-<tr class=""><td class="ln">236</td><td class="hits"></td><td class="code"><pre>                                  ),</pre></td></tr>
-<tr class=""><td class="ln">237</td><td class="hits"></td><td class="code"><pre>                                ),</pre></td></tr>
-<tr class=""><td class="ln">238</td><td class="hits"></td><td class="code"><pre>                              ),</pre></td></tr>
-<tr class=""><td class="ln">239</td><td class="hits"></td><td class="code"><pre>                        ],</pre></td></tr>
-<tr class=""><td class="ln">240</td><td class="hits"></td><td class="code"><pre>                      );</pre></td></tr>
-<tr class=""><td class="ln">241</td><td class="hits"></td><td class="code"><pre>                    },</pre></td></tr>
-<tr class=""><td class="ln">242</td><td class="hits"></td><td class="code"><pre>                  ),</pre></td></tr>
-<tr class=""><td class="ln">243</td><td class="hits"></td><td class="code"><pre>                ),</pre></td></tr>
-<tr class=""><td class="ln">244</td><td class="hits"></td><td class="code"><pre>              ),</pre></td></tr>
-<tr class=""><td class="ln">245</td><td class="hits"></td><td class="code"><pre>              const SizedBox(height: 20),</pre></td></tr>
-<tr class=""><td class="ln">246</td><td class="hits"></td><td class="code"><pre>              const CodeSnippetCard(</pre></td></tr>
-<tr class=""><td class="ln">247</td><td class="hits"></td><td class="code"><pre>                title: &#39;CoreModule (Upward) + FeatureModule (Auto-Dispose)&#39;,</pre></td></tr>
-<tr class=""><td class="ln">248</td><td class="hits"></td><td class="code"><pre>                code: _diSnippet,</pre></td></tr>
-<tr class=""><td class="ln">249</td><td class="hits"></td><td class="code"><pre>              ),</pre></td></tr>
-<tr class=""><td class="ln">250</td><td class="hits"></td><td class="code"><pre>            ],</pre></td></tr>
-<tr class=""><td class="ln">251</td><td class="hits"></td><td class="code"><pre>          ),</pre></td></tr>
-<tr class=""><td class="ln">252</td><td class="hits"></td><td class="code"><pre>        ),</pre></td></tr>
-<tr class=""><td class="ln">253</td><td class="hits"></td><td class="code"><pre>      ),</pre></td></tr>
-<tr class=""><td class="ln">254</td><td class="hits"></td><td class="code"><pre>    );</pre></td></tr>
-<tr class=""><td class="ln">255</td><td class="hits"></td><td class="code"><pre>  }</pre></td></tr>
-<tr class=""><td class="ln">256</td><td class="hits"></td><td class="code"><pre>}</pre></td></tr>
-<tr class=""><td class="ln">257</td><td class="hits"></td><td class="code"><pre></pre></td></tr>
-<tr class=""><td class="ln">258</td><td class="hits"></td><td class="code"><pre>class _ScopeCard extends StatelessWidget {</pre></td></tr>
-<tr class="hit"><td class="ln">259</td><td class="hits">1</td><td class="code"><pre>  const _ScopeCard({</pre></td></tr>
-<tr class=""><td class="ln">260</td><td class="hits"></td><td class="code"><pre>    required this.title,</pre></td></tr>
-<tr class=""><td class="ln">261</td><td class="hits"></td><td class="code"><pre>    required this.badge,</pre></td></tr>
-<tr class=""><td class="ln">262</td><td class="hits"></td><td class="code"><pre>    required this.tone,</pre></td></tr>
-<tr class=""><td class="ln">263</td><td class="hits"></td><td class="code"><pre>    required this.description,</pre></td></tr>
-<tr class=""><td class="ln">264</td><td class="hits"></td><td class="code"><pre>    required this.highlightText,</pre></td></tr>
-<tr class=""><td class="ln">265</td><td class="hits"></td><td class="code"><pre>    required this.actionLabel,</pre></td></tr>
-<tr class=""><td class="ln">266</td><td class="hits"></td><td class="code"><pre>    required this.onAction,</pre></td></tr>
-<tr class=""><td class="ln">267</td><td class="hits"></td><td class="code"><pre>  });</pre></td></tr>
-<tr class=""><td class="ln">268</td><td class="hits"></td><td class="code"><pre></pre></td></tr>
-<tr class=""><td class="ln">269</td><td class="hits"></td><td class="code"><pre>  final String title;</pre></td></tr>
-<tr class=""><td class="ln">270</td><td class="hits"></td><td class="code"><pre>  final String badge;</pre></td></tr>
-<tr class=""><td class="ln">271</td><td class="hits"></td><td class="code"><pre>  final BadgeTone tone;</pre></td></tr>
-<tr class=""><td class="ln">272</td><td class="hits"></td><td class="code"><pre>  final String description;</pre></td></tr>
-<tr class=""><td class="ln">273</td><td class="hits"></td><td class="code"><pre>  final String highlightText;</pre></td></tr>
-<tr class=""><td class="ln">274</td><td class="hits"></td><td class="code"><pre>  final String actionLabel;</pre></td></tr>
-<tr class=""><td class="ln">275</td><td class="hits"></td><td class="code"><pre>  final VoidCallback onAction;</pre></td></tr>
-<tr class=""><td class="ln">276</td><td class="hits"></td><td class="code"><pre></pre></td></tr>
-<tr class="hit"><td class="ln">277</td><td class="hits">1</td><td class="code"><pre>  @override</pre></td></tr>
-<tr class=""><td class="ln">278</td><td class="hits"></td><td class="code"><pre>  Widget build(BuildContext context) {</pre></td></tr>
-<tr class="hit"><td class="ln">279</td><td class="hits">2</td><td class="code"><pre>    final scheme = Theme.of(context).colorScheme;</pre></td></tr>
-<tr class="hit"><td class="ln">280</td><td class="hits">1</td><td class="code"><pre>    return Card(</pre></td></tr>
-<tr class="hit"><td class="ln">281</td><td class="hits">1</td><td class="code"><pre>      child: Padding(</pre></td></tr>
-<tr class=""><td class="ln">282</td><td class="hits"></td><td class="code"><pre>        padding: const EdgeInsets.all(18),</pre></td></tr>
-<tr class="hit"><td class="ln">283</td><td class="hits">1</td><td class="code"><pre>        child: Column(</pre></td></tr>
-<tr class=""><td class="ln">284</td><td class="hits"></td><td class="code"><pre>          crossAxisAlignment: CrossAxisAlignment.start,</pre></td></tr>
-<tr class="hit"><td class="ln">285</td><td class="hits">1</td><td class="code"><pre>          children: [</pre></td></tr>
-<tr class="hit"><td class="ln">286</td><td class="hits">1</td><td class="code"><pre>            Wrap(</pre></td></tr>
-<tr class=""><td class="ln">287</td><td class="hits"></td><td class="code"><pre>              spacing: 8,</pre></td></tr>
-<tr class=""><td class="ln">288</td><td class="hits"></td><td class="code"><pre>              runSpacing: 6,</pre></td></tr>
-<tr class=""><td class="ln">289</td><td class="hits"></td><td class="code"><pre>              alignment: WrapAlignment.spaceBetween,</pre></td></tr>
-<tr class="hit"><td class="ln">290</td><td class="hits">1</td><td class="code"><pre>              children: [</pre></td></tr>
-<tr class="hit"><td class="ln">291</td><td class="hits">1</td><td class="code"><pre>                Text(</pre></td></tr>
-<tr class="hit"><td class="ln">292</td><td class="hits">1</td><td class="code"><pre>                  title,</pre></td></tr>
-<tr class="hit"><td class="ln">293</td><td class="hits">3</td><td class="code"><pre>                  style: Theme.of(context).textTheme.titleSmall</pre></td></tr>
-<tr class="hit"><td class="ln">294</td><td class="hits">1</td><td class="code"><pre>                      ?.copyWith(fontWeight: FontWeight.w700),</pre></td></tr>
-<tr class=""><td class="ln">295</td><td class="hits"></td><td class="code"><pre>                ),</pre></td></tr>
-<tr class="hit"><td class="ln">296</td><td class="hits">3</td><td class="code"><pre>                StatusBadge(label: badge, tone: tone),</pre></td></tr>
-<tr class=""><td class="ln">297</td><td class="hits"></td><td class="code"><pre>              ],</pre></td></tr>
-<tr class=""><td class="ln">298</td><td class="hits"></td><td class="code"><pre>            ),</pre></td></tr>
-<tr class=""><td class="ln">299</td><td class="hits"></td><td class="code"><pre>            const SizedBox(height: 8),</pre></td></tr>
-<tr class="hit"><td class="ln">300</td><td class="hits">1</td><td class="code"><pre>            Text(</pre></td></tr>
-<tr class="hit"><td class="ln">301</td><td class="hits">1</td><td class="code"><pre>              description,</pre></td></tr>
-<tr class="hit"><td class="ln">302</td><td class="hits">4</td><td class="code"><pre>              style: Theme.of(context).textTheme.bodySmall?.copyWith(</pre></td></tr>
-<tr class="hit"><td class="ln">303</td><td class="hits">2</td><td class="code"><pre>                color: scheme.onSurface.withValues(alpha: 0.74),</pre></td></tr>
-<tr class=""><td class="ln">304</td><td class="hits"></td><td class="code"><pre>                height: 1.45,</pre></td></tr>
-<tr class=""><td class="ln">305</td><td class="hits"></td><td class="code"><pre>              ),</pre></td></tr>
-<tr class=""><td class="ln">306</td><td class="hits"></td><td class="code"><pre>            ),</pre></td></tr>
-<tr class=""><td class="ln">307</td><td class="hits"></td><td class="code"><pre>            const SizedBox(height: 12),</pre></td></tr>
-<tr class="hit"><td class="ln">308</td><td class="hits">1</td><td class="code"><pre>            Container(</pre></td></tr>
-<tr class=""><td class="ln">309</td><td class="hits"></td><td class="code"><pre>              width: double.infinity,</pre></td></tr>
-<tr class=""><td class="ln">310</td><td class="hits"></td><td class="code"><pre>              padding: const EdgeInsets.all(12),</pre></td></tr>
-<tr class="hit"><td class="ln">311</td><td class="hits">1</td><td class="code"><pre>              decoration: BoxDecoration(</pre></td></tr>
-<tr class="hit"><td class="ln">312</td><td class="hits">1</td><td class="code"><pre>                color: scheme.surfaceContainerHighest,</pre></td></tr>
-<tr class="hit"><td class="ln">313</td><td class="hits">1</td><td class="code"><pre>                borderRadius: BorderRadius.circular(10),</pre></td></tr>
-<tr class="hit"><td class="ln">314</td><td class="hits">2</td><td class="code"><pre>                border: Border.all(color: scheme.outlineVariant),</pre></td></tr>
-<tr class=""><td class="ln">315</td><td class="hits"></td><td class="code"><pre>              ),</pre></td></tr>
-<tr class="hit"><td class="ln">316</td><td class="hits">1</td><td class="code"><pre>              child: Text(</pre></td></tr>
-<tr class="hit"><td class="ln">317</td><td class="hits">1</td><td class="code"><pre>                highlightText,</pre></td></tr>
-<tr class=""><td class="ln">318</td><td class="hits"></td><td class="code"><pre>                style: const TextStyle(</pre></td></tr>
-<tr class=""><td class="ln">319</td><td class="hits"></td><td class="code"><pre>                  fontFamily: &#39;monospace&#39;,</pre></td></tr>
-<tr class=""><td class="ln">320</td><td class="hits"></td><td class="code"><pre>                  fontSize: 12,</pre></td></tr>
-<tr class=""><td class="ln">321</td><td class="hits"></td><td class="code"><pre>                  height: 1.45,</pre></td></tr>
-<tr class=""><td class="ln">322</td><td class="hits"></td><td class="code"><pre>                ),</pre></td></tr>
-<tr class=""><td class="ln">323</td><td class="hits"></td><td class="code"><pre>              ),</pre></td></tr>
-<tr class=""><td class="ln">324</td><td class="hits"></td><td class="code"><pre>            ),</pre></td></tr>
-<tr class=""><td class="ln">325</td><td class="hits"></td><td class="code"><pre>            const SizedBox(height: 14),</pre></td></tr>
-<tr class="hit"><td class="ln">326</td><td class="hits">4</td><td class="code"><pre>            FilledButton.tonal(onPressed: onAction, child: Text(actionLabel)),</pre></td></tr>
-<tr class=""><td class="ln">327</td><td class="hits"></td><td class="code"><pre>          ],</pre></td></tr>
-<tr class=""><td class="ln">328</td><td class="hits"></td><td class="code"><pre>        ),</pre></td></tr>
-<tr class=""><td class="ln">329</td><td class="hits"></td><td class="code"><pre>      ),</pre></td></tr>
-<tr class=""><td class="ln">330</td><td class="hits"></td><td class="code"><pre>    );</pre></td></tr>
-<tr class=""><td class="ln">331</td><td class="hits"></td><td class="code"><pre>  }</pre></td></tr>
-<tr class=""><td class="ln">332</td><td class="hits"></td><td class="code"><pre>}</pre></td></tr>
+<tr class=""><td class="ln">4</td><td class="hits"></td><td class="code"><pre>&#47;&#47;&#47; Reusable [CustomTransition] presets for Flutter Modular v7 routes.</pre></td></tr>
+<tr class=""><td class="ln">5</td><td class="hits"></td><td class="code"><pre>abstract final class ModularTransitions {</pre></td></tr>
+<tr class="hit"><td class="ln">6</td><td class="hits">6</td><td class="code"><pre>  static final PageTransition slideFromRight = CustomTransition(</pre></td></tr>
+<tr class=""><td class="ln">7</td><td class="hits"></td><td class="code"><pre>    duration: const Duration(milliseconds: 240),</pre></td></tr>
+<tr class="hit"><td class="ln">8</td><td class="hits">1</td><td class="code"><pre>    transitionsBuilder: (context, animation, secondaryAnimation, child) {</pre></td></tr>
+<tr class="hit"><td class="ln">9</td><td class="hits">1</td><td class="code"><pre>      final curved = CurvedAnimation(</pre></td></tr>
+<tr class=""><td class="ln">10</td><td class="hits"></td><td class="code"><pre>        parent: animation,</pre></td></tr>
+<tr class=""><td class="ln">11</td><td class="hits"></td><td class="code"><pre>        curve: Curves.easeOutCubic,</pre></td></tr>
+<tr class=""><td class="ln">12</td><td class="hits"></td><td class="code"><pre>      );</pre></td></tr>
+<tr class="hit"><td class="ln">13</td><td class="hits">1</td><td class="code"><pre>      return SlideTransition(</pre></td></tr>
+<tr class="hit"><td class="ln">14</td><td class="hits">1</td><td class="code"><pre>        position: curved.drive(</pre></td></tr>
+<tr class="hit"><td class="ln">15</td><td class="hits">1</td><td class="code"><pre>          Tween&lt;Offset&gt;(begin: const Offset(0.18, 0), end: Offset.zero),</pre></td></tr>
+<tr class=""><td class="ln">16</td><td class="hits"></td><td class="code"><pre>        ),</pre></td></tr>
+<tr class="hit"><td class="ln">17</td><td class="hits">1</td><td class="code"><pre>        child: FadeTransition(opacity: curved, child: child),</pre></td></tr>
+<tr class=""><td class="ln">18</td><td class="hits"></td><td class="code"><pre>      );</pre></td></tr>
+<tr class=""><td class="ln">19</td><td class="hits"></td><td class="code"><pre>    },</pre></td></tr>
+<tr class=""><td class="ln">20</td><td class="hits"></td><td class="code"><pre>  );</pre></td></tr>
+<tr class=""><td class="ln">21</td><td class="hits"></td><td class="code"><pre></pre></td></tr>
+<tr class="hit"><td class="ln">22</td><td class="hits">6</td><td class="code"><pre>  static final PageTransition scaleFade = CustomTransition(</pre></td></tr>
+<tr class=""><td class="ln">23</td><td class="hits"></td><td class="code"><pre>    duration: const Duration(milliseconds: 220),</pre></td></tr>
+<tr class="hit"><td class="ln">24</td><td class="hits">1</td><td class="code"><pre>    transitionsBuilder: (context, animation, secondaryAnimation, child) {</pre></td></tr>
+<tr class="hit"><td class="ln">25</td><td class="hits">1</td><td class="code"><pre>      final curved = CurvedAnimation(</pre></td></tr>
+<tr class=""><td class="ln">26</td><td class="hits"></td><td class="code"><pre>        parent: animation,</pre></td></tr>
+<tr class=""><td class="ln">27</td><td class="hits"></td><td class="code"><pre>        curve: Curves.easeOutBack,</pre></td></tr>
+<tr class=""><td class="ln">28</td><td class="hits"></td><td class="code"><pre>      );</pre></td></tr>
+<tr class="hit"><td class="ln">29</td><td class="hits">1</td><td class="code"><pre>      return ScaleTransition(</pre></td></tr>
+<tr class="hit"><td class="ln">30</td><td class="hits">2</td><td class="code"><pre>        scale: curved.drive(Tween&lt;double&gt;(begin: 0.94, end: 1.0)),</pre></td></tr>
+<tr class="hit"><td class="ln">31</td><td class="hits">1</td><td class="code"><pre>        child: FadeTransition(opacity: animation, child: child),</pre></td></tr>
+<tr class=""><td class="ln">32</td><td class="hits"></td><td class="code"><pre>      );</pre></td></tr>
+<tr class=""><td class="ln">33</td><td class="hits"></td><td class="code"><pre>    },</pre></td></tr>
+<tr class=""><td class="ln">34</td><td class="hits"></td><td class="code"><pre>  );</pre></td></tr>
+<tr class=""><td class="ln">35</td><td class="hits"></td><td class="code"><pre>}</pre></td></tr>
 </table>
 </body>
 </html>

@@ -230,7 +230,7 @@ class CatalogPage extends StatelessWidget {
                 ),
               if (isDetailsOpen) ...[
                 const SizedBox(height: 16),
-                const SizedBox(height: 168, child: RouterOutlet()),
+                const SizedBox(height: 184, child: RouterOutlet()),
               ],
               const SizedBox(height: 16),
               Card(

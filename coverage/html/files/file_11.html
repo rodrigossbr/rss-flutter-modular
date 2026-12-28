@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8" />
-  <title>lib&#47;shared&#47;widgets&#47;app_shell.dart — Cobertura</title>
+  <title>lib&#47;features&#47;scoped_state&#47;scoped_state_models.dart — Cobertura</title>
   <style>
     body { font-family: system-ui, -apple-system, sans-serif; background:#090f1d; color:#e2e8f0; margin:0; padding:20px; }
     a { color:#38bdf8; text-decoration:none; }
@@ -18,574 +18,72 @@
 </head>
 <body>
   <a href="../index.html">← Voltar ao resumo</a>
-  <h2>lib&#47;shared&#47;widgets&#47;app_shell.dart</h2>
-  <div class="meta">98.0% (196/200 linhas)</div>
+  <h2>lib&#47;features&#47;scoped_state&#47;scoped_state_models.dart</h2>
+  <div class="meta">100.0% (19/19 linhas)</div>
   <table><tr class=""><td class="ln">1</td><td class="hits"></td><td class="code"><pre>import &#39;package:flutter_modular&#47;flutter_modular.dart&#39;;</pre></td></tr>
 <tr class=""><td class="ln">2</td><td class="hits"></td><td class="code"><pre>import &#39;package:material_ui&#47;material_ui.dart&#39;;</pre></td></tr>
 <tr class=""><td class="ln">3</td><td class="hits"></td><td class="code"><pre></pre></td></tr>
-<tr class=""><td class="ln">4</td><td class="hits"></td><td class="code"><pre>import &#39;..&#47;..&#47;core&#47;config&#47;app_config.dart&#39;;</pre></td></tr>
+<tr class=""><td class="ln">4</td><td class="hits"></td><td class="code"><pre>import &#39;..&#47;..&#47;core&#47;models&#47;telemetry_event.dart&#39;;</pre></td></tr>
 <tr class=""><td class="ln">5</td><td class="hits"></td><td class="code"><pre>import &#39;..&#47;..&#47;core&#47;services&#47;sandbox_session_service.dart&#39;;</pre></td></tr>
-<tr class=""><td class="ln">6</td><td class="hits"></td><td class="code"><pre>import &#39;..&#47;..&#47;core&#47;state&#47;theme_controller.dart&#39;;</pre></td></tr>
-<tr class=""><td class="ln">7</td><td class="hits"></td><td class="code"><pre>import &#39;..&#47;..&#47;core&#47;theme&#47;app_theme.dart&#39;;</pre></td></tr>
-<tr class=""><td class="ln">8</td><td class="hits"></td><td class="code"><pre>import &#39;..&#47;..&#47;core&#47;utils&#47;url_launcher_helper.dart&#39;;</pre></td></tr>
-<tr class=""><td class="ln">9</td><td class="hits"></td><td class="code"><pre>import &#39;telemetry_drawer.dart&#39;;</pre></td></tr>
-<tr class=""><td class="ln">10</td><td class="hits"></td><td class="code"><pre></pre></td></tr>
-<tr class=""><td class="ln">11</td><td class="hits"></td><td class="code"><pre>class GuideNavItem {</pre></td></tr>
-<tr class="hit"><td class="ln">12</td><td class="hits">1</td><td class="code"><pre>  const GuideNavItem({</pre></td></tr>
-<tr class=""><td class="ln">13</td><td class="hits"></td><td class="code"><pre>    required this.label,</pre></td></tr>
-<tr class=""><td class="ln">14</td><td class="hits"></td><td class="code"><pre>    required this.path,</pre></td></tr>
-<tr class=""><td class="ln">15</td><td class="hits"></td><td class="code"><pre>    required this.matchPrefix,</pre></td></tr>
-<tr class=""><td class="ln">16</td><td class="hits"></td><td class="code"><pre>    required this.badge,</pre></td></tr>
-<tr class=""><td class="ln">17</td><td class="hits"></td><td class="code"><pre>    required this.icon,</pre></td></tr>
-<tr class=""><td class="ln">18</td><td class="hits"></td><td class="code"><pre>    required this.selectedIcon,</pre></td></tr>
-<tr class=""><td class="ln">19</td><td class="hits"></td><td class="code"><pre>  });</pre></td></tr>
-<tr class=""><td class="ln">20</td><td class="hits"></td><td class="code"><pre></pre></td></tr>
-<tr class=""><td class="ln">21</td><td class="hits"></td><td class="code"><pre>  final String label;</pre></td></tr>
-<tr class=""><td class="ln">22</td><td class="hits"></td><td class="code"><pre>  final String path;</pre></td></tr>
-<tr class=""><td class="ln">23</td><td class="hits"></td><td class="code"><pre>  final String matchPrefix;</pre></td></tr>
-<tr class=""><td class="ln">24</td><td class="hits"></td><td class="code"><pre>  final String badge;</pre></td></tr>
-<tr class=""><td class="ln">25</td><td class="hits"></td><td class="code"><pre>  final IconData icon;</pre></td></tr>
-<tr class=""><td class="ln">26</td><td class="hits"></td><td class="code"><pre>  final IconData selectedIcon;</pre></td></tr>
-<tr class=""><td class="ln">27</td><td class="hits"></td><td class="code"><pre>}</pre></td></tr>
+<tr class=""><td class="ln">6</td><td class="hits"></td><td class="code"><pre></pre></td></tr>
+<tr class=""><td class="ln">7</td><td class="hits"></td><td class="code"><pre>&#47;&#47;&#47; Page-scoped [ChangeNotifier] provided via `route(provide: ...)`.</pre></td></tr>
+<tr class=""><td class="ln">8</td><td class="hits"></td><td class="code"><pre>&#47;&#47;&#47;</pre></td></tr>
+<tr class=""><td class="ln">9</td><td class="hits"></td><td class="code"><pre>&#47;&#47;&#47; Automatically disposed by Modular when `&#47;guide&#47;state` unmounts.</pre></td></tr>
+<tr class=""><td class="ln">10</td><td class="hits"></td><td class="code"><pre>class ScopedCounterViewModel extends ChangeNotifier {</pre></td></tr>
+<tr class=""><td class="ln">11</td><td class="hits"></td><td class="code"><pre>  int _count = 0;</pre></td></tr>
+<tr class=""><td class="ln">12</td><td class="hits"></td><td class="code"><pre>  String _label = &#39;Estado inicial&#39;;</pre></td></tr>
+<tr class=""><td class="ln">13</td><td class="hits"></td><td class="code"><pre></pre></td></tr>
+<tr class="hit"><td class="ln">14</td><td class="hits">4</td><td class="code"><pre>  int get count =&gt; _count;</pre></td></tr>
+<tr class="hit"><td class="ln">15</td><td class="hits">4</td><td class="code"><pre>  String get label =&gt; _label;</pre></td></tr>
+<tr class=""><td class="ln">16</td><td class="hits"></td><td class="code"><pre></pre></td></tr>
+<tr class="hit"><td class="ln">17</td><td class="hits">2</td><td class="code"><pre>  void increment() {</pre></td></tr>
+<tr class="hit"><td class="ln">18</td><td class="hits">4</td><td class="code"><pre>    _count++;</pre></td></tr>
+<tr class="hit"><td class="ln">19</td><td class="hits">2</td><td class="code"><pre>    notifyListeners();</pre></td></tr>
+<tr class=""><td class="ln">20</td><td class="hits"></td><td class="code"><pre>  }</pre></td></tr>
+<tr class=""><td class="ln">21</td><td class="hits"></td><td class="code"><pre></pre></td></tr>
+<tr class="hit"><td class="ln">22</td><td class="hits">2</td><td class="code"><pre>  void toggleLabel() {</pre></td></tr>
+<tr class="hit"><td class="ln">23</td><td class="hits">6</td><td class="code"><pre>    _label = _label == &#39;Estado inicial&#39;</pre></td></tr>
+<tr class=""><td class="ln">24</td><td class="hits"></td><td class="code"><pre>        ? &#39;Nota atualizada (count inalterado)&#39;</pre></td></tr>
+<tr class=""><td class="ln">25</td><td class="hits"></td><td class="code"><pre>        : &#39;Estado inicial&#39;;</pre></td></tr>
+<tr class="hit"><td class="ln">26</td><td class="hits">2</td><td class="code"><pre>    notifyListeners();</pre></td></tr>
+<tr class=""><td class="ln">27</td><td class="hits"></td><td class="code"><pre>  }</pre></td></tr>
 <tr class=""><td class="ln">28</td><td class="hits"></td><td class="code"><pre></pre></td></tr>
-<tr class=""><td class="ln">29</td><td class="hits"></td><td class="code"><pre>const List&lt;GuideNavItem&gt; guideNavItems = [</pre></td></tr>
-<tr class=""><td class="ln">30</td><td class="hits"></td><td class="code"><pre>  GuideNavItem(</pre></td></tr>
-<tr class=""><td class="ln">31</td><td class="hits"></td><td class="code"><pre>    label: &#39;Visão Geral&#39;,</pre></td></tr>
-<tr class=""><td class="ln">32</td><td class="hits"></td><td class="code"><pre>    path: &#39;&#47;guide&#47;overview&#39;,</pre></td></tr>
-<tr class=""><td class="ln">33</td><td class="hits"></td><td class="code"><pre>    matchPrefix: &#39;&#47;guide&#47;overview&#39;,</pre></td></tr>
-<tr class=""><td class="ln">34</td><td class="hits"></td><td class="code"><pre>    badge: &#39;v7&#39;,</pre></td></tr>
-<tr class=""><td class="ln">35</td><td class="hits"></td><td class="code"><pre>    icon: Icons.hub_outlined,</pre></td></tr>
-<tr class=""><td class="ln">36</td><td class="hits"></td><td class="code"><pre>    selectedIcon: Icons.hub_rounded,</pre></td></tr>
-<tr class=""><td class="ln">37</td><td class="hits"></td><td class="code"><pre>  ),</pre></td></tr>
-<tr class=""><td class="ln">38</td><td class="hits"></td><td class="code"><pre>  GuideNavItem(</pre></td></tr>
-<tr class=""><td class="ln">39</td><td class="hits"></td><td class="code"><pre>    label: &#39;DI &amp; Ciclo de Vida&#39;,</pre></td></tr>
-<tr class=""><td class="ln">40</td><td class="hits"></td><td class="code"><pre>    path: &#39;&#47;guide&#47;di&#39;,</pre></td></tr>
-<tr class=""><td class="ln">41</td><td class="hits"></td><td class="code"><pre>    matchPrefix: &#39;&#47;guide&#47;di&#39;,</pre></td></tr>
-<tr class=""><td class="ln">42</td><td class="hits"></td><td class="code"><pre>    badge: &#39;Module&#39;,</pre></td></tr>
-<tr class=""><td class="ln">43</td><td class="hits"></td><td class="code"><pre>    icon: Icons.memory_outlined,</pre></td></tr>
-<tr class=""><td class="ln">44</td><td class="hits"></td><td class="code"><pre>    selectedIcon: Icons.memory_rounded,</pre></td></tr>
-<tr class=""><td class="ln">45</td><td class="hits"></td><td class="code"><pre>  ),</pre></td></tr>
-<tr class=""><td class="ln">46</td><td class="hits"></td><td class="code"><pre>  GuideNavItem(</pre></td></tr>
-<tr class=""><td class="ln">47</td><td class="hits"></td><td class="code"><pre>    label: &#39;Estado por Rota&#39;,</pre></td></tr>
-<tr class=""><td class="ln">48</td><td class="hits"></td><td class="code"><pre>    path: &#39;&#47;guide&#47;state&#39;,</pre></td></tr>
-<tr class=""><td class="ln">49</td><td class="hits"></td><td class="code"><pre>    matchPrefix: &#39;&#47;guide&#47;state&#39;,</pre></td></tr>
-<tr class=""><td class="ln">50</td><td class="hits"></td><td class="code"><pre>    badge: &#39;Scoped&#39;,</pre></td></tr>
-<tr class=""><td class="ln">51</td><td class="hits"></td><td class="code"><pre>    icon: Icons.bolt_outlined,</pre></td></tr>
-<tr class=""><td class="ln">52</td><td class="hits"></td><td class="code"><pre>    selectedIcon: Icons.bolt_rounded,</pre></td></tr>
-<tr class=""><td class="ln">53</td><td class="hits"></td><td class="code"><pre>  ),</pre></td></tr>
-<tr class=""><td class="ln">54</td><td class="hits"></td><td class="code"><pre>  GuideNavItem(</pre></td></tr>
-<tr class=""><td class="ln">55</td><td class="hits"></td><td class="code"><pre>    label: &#39;Navegação &amp; Transições&#39;,</pre></td></tr>
-<tr class=""><td class="ln">56</td><td class="hits"></td><td class="code"><pre>    path: &#39;&#47;guide&#47;navigation&#39;,</pre></td></tr>
-<tr class=""><td class="ln">57</td><td class="hits"></td><td class="code"><pre>    matchPrefix: &#39;&#47;guide&#47;navigation&#39;,</pre></td></tr>
-<tr class=""><td class="ln">58</td><td class="hits"></td><td class="code"><pre>    badge: &#39;Router&#39;,</pre></td></tr>
-<tr class=""><td class="ln">59</td><td class="hits"></td><td class="code"><pre>    icon: Icons.alt_route_outlined,</pre></td></tr>
-<tr class=""><td class="ln">60</td><td class="hits"></td><td class="code"><pre>    selectedIcon: Icons.alt_route_rounded,</pre></td></tr>
-<tr class=""><td class="ln">61</td><td class="hits"></td><td class="code"><pre>  ),</pre></td></tr>
-<tr class=""><td class="ln">62</td><td class="hits"></td><td class="code"><pre>  GuideNavItem(</pre></td></tr>
-<tr class=""><td class="ln">63</td><td class="hits"></td><td class="code"><pre>    label: &#39;Parâmetros &amp; Outlet&#39;,</pre></td></tr>
-<tr class=""><td class="ln">64</td><td class="hits"></td><td class="code"><pre>    path: &#39;&#47;guide&#47;catalog&#47;1&#39;,</pre></td></tr>
-<tr class=""><td class="ln">65</td><td class="hits"></td><td class="code"><pre>    matchPrefix: &#39;&#47;guide&#47;catalog&#39;,</pre></td></tr>
-<tr class=""><td class="ln">66</td><td class="hits"></td><td class="code"><pre>    badge: &#39;:id&#39;,</pre></td></tr>
-<tr class=""><td class="ln">67</td><td class="hits"></td><td class="code"><pre>    icon: Icons.view_quilt_outlined,</pre></td></tr>
-<tr class=""><td class="ln">68</td><td class="hits"></td><td class="code"><pre>    selectedIcon: Icons.view_quilt_rounded,</pre></td></tr>
-<tr class=""><td class="ln">69</td><td class="hits"></td><td class="code"><pre>  ),</pre></td></tr>
-<tr class=""><td class="ln">70</td><td class="hits"></td><td class="code"><pre>  GuideNavItem(</pre></td></tr>
-<tr class=""><td class="ln">71</td><td class="hits"></td><td class="code"><pre>    label: &#39;Route Guards&#39;,</pre></td></tr>
-<tr class=""><td class="ln">72</td><td class="hits"></td><td class="code"><pre>    path: &#39;&#47;guide&#47;guards&#39;,</pre></td></tr>
-<tr class=""><td class="ln">73</td><td class="hits"></td><td class="code"><pre>    matchPrefix: &#39;&#47;guide&#47;guards&#39;,</pre></td></tr>
-<tr class=""><td class="ln">74</td><td class="hits"></td><td class="code"><pre>    badge: &#39;RBAC&#39;,</pre></td></tr>
-<tr class=""><td class="ln">75</td><td class="hits"></td><td class="code"><pre>    icon: Icons.shield_outlined,</pre></td></tr>
-<tr class=""><td class="ln">76</td><td class="hits"></td><td class="code"><pre>    selectedIcon: Icons.shield_rounded,</pre></td></tr>
-<tr class=""><td class="ln">77</td><td class="hits"></td><td class="code"><pre>  ),</pre></td></tr>
-<tr class=""><td class="ln">78</td><td class="hits"></td><td class="code"><pre>  GuideNavItem(</pre></td></tr>
-<tr class=""><td class="ln">79</td><td class="hits"></td><td class="code"><pre>    label: &#39;Testar Rota 404&#39;,</pre></td></tr>
-<tr class=""><td class="ln">80</td><td class="hits"></td><td class="code"><pre>    path: &#39;&#47;guide&#47;rota-inexistente&#39;,</pre></td></tr>
-<tr class=""><td class="ln">81</td><td class="hits"></td><td class="code"><pre>    matchPrefix: &#39;&#47;guide&#47;rota-inexistente&#39;,</pre></td></tr>
-<tr class=""><td class="ln">82</td><td class="hits"></td><td class="code"><pre>    badge: &#39;404&#39;,</pre></td></tr>
-<tr class=""><td class="ln">83</td><td class="hits"></td><td class="code"><pre>    icon: Icons.error_outline_rounded,</pre></td></tr>
-<tr class=""><td class="ln">84</td><td class="hits"></td><td class="code"><pre>    selectedIcon: Icons.error_rounded,</pre></td></tr>
-<tr class=""><td class="ln">85</td><td class="hits"></td><td class="code"><pre>  ),</pre></td></tr>
-<tr class=""><td class="ln">86</td><td class="hits"></td><td class="code"><pre>];</pre></td></tr>
-<tr class=""><td class="ln">87</td><td class="hits"></td><td class="code"><pre></pre></td></tr>
-<tr class=""><td class="ln">88</td><td class="hits"></td><td class="code"><pre>&#47;&#47;&#47; Persistent documentation shell mounted at `&#47;guide`.</pre></td></tr>
-<tr class=""><td class="ln">89</td><td class="hits"></td><td class="code"><pre>&#47;&#47;&#47;</pre></td></tr>
-<tr class=""><td class="ln">90</td><td class="hits"></td><td class="code"><pre>&#47;&#47;&#47; Renders the sidebar, top header with live `context.routeState()` URL pill,</pre></td></tr>
-<tr class=""><td class="ln">91</td><td class="hits"></td><td class="code"><pre>&#47;&#47;&#47; Dark&#47;Light theme toggle, live Telemetry `endDrawer`, and the nested</pre></td></tr>
-<tr class=""><td class="ln">92</td><td class="hits"></td><td class="code"><pre>&#47;&#47;&#47; [RouterOutlet] body.</pre></td></tr>
-<tr class=""><td class="ln">93</td><td class="hits"></td><td class="code"><pre>class AppShell extends StatelessWidget {</pre></td></tr>
-<tr class="hit"><td class="ln">94</td><td class="hits">1</td><td class="code"><pre>  const AppShell({super.key});</pre></td></tr>
-<tr class=""><td class="ln">95</td><td class="hits"></td><td class="code"><pre></pre></td></tr>
-<tr class="hit"><td class="ln">96</td><td class="hits">1</td><td class="code"><pre>  @override</pre></td></tr>
-<tr class=""><td class="ln">97</td><td class="hits"></td><td class="code"><pre>  Widget build(BuildContext context) {</pre></td></tr>
-<tr class="hit"><td class="ln">98</td><td class="hits">2</td><td class="code"><pre>    final width = MediaQuery.sizeOf(context).width;</pre></td></tr>
-<tr class="hit"><td class="ln">99</td><td class="hits">1</td><td class="code"><pre>    final isDesktop = width &gt;= 960;</pre></td></tr>
-<tr class="hit"><td class="ln">100</td><td class="hits">1</td><td class="code"><pre>    final routeState = context.routeState();</pre></td></tr>
-<tr class="hit"><td class="ln">101</td><td class="hits">2</td><td class="code"><pre>    final activePath = routeState.uri.path;</pre></td></tr>
-<tr class=""><td class="ln">102</td><td class="hits"></td><td class="code"><pre></pre></td></tr>
-<tr class="hit"><td class="ln">103</td><td class="hits">1</td><td class="code"><pre>    return Scaffold(</pre></td></tr>
-<tr class=""><td class="ln">104</td><td class="hits"></td><td class="code"><pre>      drawer: isDesktop</pre></td></tr>
-<tr class=""><td class="ln">105</td><td class="hits"></td><td class="code"><pre>          ? null</pre></td></tr>
-<tr class="hit"><td class="ln">106</td><td class="hits">1</td><td class="code"><pre>          : Drawer(</pre></td></tr>
-<tr class=""><td class="ln">107</td><td class="hits"></td><td class="code"><pre>              shape: const RoundedRectangleBorder(),</pre></td></tr>
-<tr class="hit"><td class="ln">108</td><td class="hits">1</td><td class="code"><pre>              child: _SideNavigation(</pre></td></tr>
-<tr class=""><td class="ln">109</td><td class="hits"></td><td class="code"><pre>                activePath: activePath,</pre></td></tr>
-<tr class="hit"><td class="ln">110</td><td class="hits">1</td><td class="code"><pre>                onNavigate: (path) {</pre></td></tr>
-<tr class="hit"><td class="ln">111</td><td class="hits">2</td><td class="code"><pre>                  Navigator.of(context).pop();</pre></td></tr>
-<tr class="hit"><td class="ln">112</td><td class="hits">1</td><td class="code"><pre>                  context.navigate(path);</pre></td></tr>
-<tr class=""><td class="ln">113</td><td class="hits"></td><td class="code"><pre>                },</pre></td></tr>
-<tr class=""><td class="ln">114</td><td class="hits"></td><td class="code"><pre>              ),</pre></td></tr>
-<tr class=""><td class="ln">115</td><td class="hits"></td><td class="code"><pre>            ),</pre></td></tr>
-<tr class=""><td class="ln">116</td><td class="hits"></td><td class="code"><pre>      endDrawer: const TelemetryDrawer(),</pre></td></tr>
-<tr class="hit"><td class="ln">117</td><td class="hits">1</td><td class="code"><pre>      body: Row(</pre></td></tr>
-<tr class="hit"><td class="ln">118</td><td class="hits">1</td><td class="code"><pre>        children: [</pre></td></tr>
-<tr class=""><td class="ln">119</td><td class="hits"></td><td class="code"><pre>          if (isDesktop)</pre></td></tr>
-<tr class="hit"><td class="ln">120</td><td class="hits">1</td><td class="code"><pre>            SizedBox(</pre></td></tr>
-<tr class=""><td class="ln">121</td><td class="hits"></td><td class="code"><pre>              width: 262,</pre></td></tr>
-<tr class="hit"><td class="ln">122</td><td class="hits">1</td><td class="code"><pre>              child: _SideNavigation(</pre></td></tr>
-<tr class=""><td class="ln">123</td><td class="hits"></td><td class="code"><pre>                activePath: activePath,</pre></td></tr>
-<tr class="hit"><td class="ln">124</td><td class="hits">2</td><td class="code"><pre>                onNavigate: (path) =&gt; context.navigate(path),</pre></td></tr>
-<tr class=""><td class="ln">125</td><td class="hits"></td><td class="code"><pre>              ),</pre></td></tr>
-<tr class=""><td class="ln">126</td><td class="hits"></td><td class="code"><pre>            ),</pre></td></tr>
-<tr class="hit"><td class="ln">127</td><td class="hits">1</td><td class="code"><pre>          Expanded(</pre></td></tr>
-<tr class="hit"><td class="ln">128</td><td class="hits">1</td><td class="code"><pre>            child: Column(</pre></td></tr>
-<tr class="hit"><td class="ln">129</td><td class="hits">1</td><td class="code"><pre>              children: [</pre></td></tr>
-<tr class="hit"><td class="ln">130</td><td class="hits">1</td><td class="code"><pre>                _TopHeader(</pre></td></tr>
-<tr class=""><td class="ln">131</td><td class="hits"></td><td class="code"><pre>                  showMenuButton: !isDesktop,</pre></td></tr>
-<tr class="hit"><td class="ln">132</td><td class="hits">2</td><td class="code"><pre>                  currentUri: routeState.uri.toString(),</pre></td></tr>
-<tr class=""><td class="ln">133</td><td class="hits"></td><td class="code"><pre>                ),</pre></td></tr>
-<tr class=""><td class="ln">134</td><td class="hits"></td><td class="code"><pre>                const Expanded(child: RouterOutlet()),</pre></td></tr>
-<tr class=""><td class="ln">135</td><td class="hits"></td><td class="code"><pre>                const _AppFooter(),</pre></td></tr>
-<tr class=""><td class="ln">136</td><td class="hits"></td><td class="code"><pre>              ],</pre></td></tr>
-<tr class=""><td class="ln">137</td><td class="hits"></td><td class="code"><pre>            ),</pre></td></tr>
-<tr class=""><td class="ln">138</td><td class="hits"></td><td class="code"><pre>          ),</pre></td></tr>
-<tr class=""><td class="ln">139</td><td class="hits"></td><td class="code"><pre>        ],</pre></td></tr>
-<tr class=""><td class="ln">140</td><td class="hits"></td><td class="code"><pre>      ),</pre></td></tr>
-<tr class=""><td class="ln">141</td><td class="hits"></td><td class="code"><pre>    );</pre></td></tr>
-<tr class=""><td class="ln">142</td><td class="hits"></td><td class="code"><pre>  }</pre></td></tr>
-<tr class=""><td class="ln">143</td><td class="hits"></td><td class="code"><pre>}</pre></td></tr>
-<tr class=""><td class="ln">144</td><td class="hits"></td><td class="code"><pre></pre></td></tr>
-<tr class=""><td class="ln">145</td><td class="hits"></td><td class="code"><pre>class _SideNavigation extends StatelessWidget {</pre></td></tr>
-<tr class="hit"><td class="ln">146</td><td class="hits">1</td><td class="code"><pre>  const _SideNavigation({required this.activePath, required this.onNavigate});</pre></td></tr>
-<tr class=""><td class="ln">147</td><td class="hits"></td><td class="code"><pre></pre></td></tr>
-<tr class=""><td class="ln">148</td><td class="hits"></td><td class="code"><pre>  final String activePath;</pre></td></tr>
-<tr class=""><td class="ln">149</td><td class="hits"></td><td class="code"><pre>  final ValueChanged&lt;String&gt; onNavigate;</pre></td></tr>
-<tr class=""><td class="ln">150</td><td class="hits"></td><td class="code"><pre></pre></td></tr>
-<tr class="hit"><td class="ln">151</td><td class="hits">1</td><td class="code"><pre>  @override</pre></td></tr>
-<tr class=""><td class="ln">152</td><td class="hits"></td><td class="code"><pre>  Widget build(BuildContext context) {</pre></td></tr>
-<tr class="hit"><td class="ln">153</td><td class="hits">2</td><td class="code"><pre>    final scheme = Theme.of(context).colorScheme;</pre></td></tr>
-<tr class="hit"><td class="ln">154</td><td class="hits">1</td><td class="code"><pre>    return Container(</pre></td></tr>
-<tr class="hit"><td class="ln">155</td><td class="hits">1</td><td class="code"><pre>      decoration: BoxDecoration(</pre></td></tr>
-<tr class="hit"><td class="ln">156</td><td class="hits">1</td><td class="code"><pre>        color: scheme.surface,</pre></td></tr>
-<tr class="hit"><td class="ln">157</td><td class="hits">3</td><td class="code"><pre>        border: Border(right: BorderSide(color: scheme.outlineVariant)),</pre></td></tr>
-<tr class=""><td class="ln">158</td><td class="hits"></td><td class="code"><pre>      ),</pre></td></tr>
-<tr class="hit"><td class="ln">159</td><td class="hits">1</td><td class="code"><pre>      child: Column(</pre></td></tr>
-<tr class=""><td class="ln">160</td><td class="hits"></td><td class="code"><pre>        crossAxisAlignment: CrossAxisAlignment.stretch,</pre></td></tr>
-<tr class="hit"><td class="ln">161</td><td class="hits">1</td><td class="code"><pre>        children: [</pre></td></tr>
-<tr class="hit"><td class="ln">162</td><td class="hits">1</td><td class="code"><pre>          InkWell(</pre></td></tr>
-<tr class="miss"><td class="ln">163</td><td class="hits">0</td><td class="code"><pre>            onTap: () =&gt; onNavigate(&#39;&#47;guide&#47;overview&#39;),</pre></td></tr>
-<tr class="hit"><td class="ln">164</td><td class="hits">1</td><td class="code"><pre>            child: Container(</pre></td></tr>
-<tr class=""><td class="ln">165</td><td class="hits"></td><td class="code"><pre>              height: 64,</pre></td></tr>
-<tr class=""><td class="ln">166</td><td class="hits"></td><td class="code"><pre>              padding: const EdgeInsets.symmetric(horizontal: 16),</pre></td></tr>
-<tr class="hit"><td class="ln">167</td><td class="hits">1</td><td class="code"><pre>              decoration: BoxDecoration(</pre></td></tr>
-<tr class="hit"><td class="ln">168</td><td class="hits">1</td><td class="code"><pre>                border: Border(</pre></td></tr>
-<tr class="hit"><td class="ln">169</td><td class="hits">2</td><td class="code"><pre>                  bottom: BorderSide(color: scheme.outlineVariant),</pre></td></tr>
-<tr class=""><td class="ln">170</td><td class="hits"></td><td class="code"><pre>                ),</pre></td></tr>
-<tr class=""><td class="ln">171</td><td class="hits"></td><td class="code"><pre>              ),</pre></td></tr>
-<tr class="hit"><td class="ln">172</td><td class="hits">1</td><td class="code"><pre>              child: Row(</pre></td></tr>
-<tr class="hit"><td class="ln">173</td><td class="hits">1</td><td class="code"><pre>                children: [</pre></td></tr>
-<tr class="hit"><td class="ln">174</td><td class="hits">1</td><td class="code"><pre>                  Container(</pre></td></tr>
-<tr class=""><td class="ln">175</td><td class="hits"></td><td class="code"><pre>                    width: 40,</pre></td></tr>
-<tr class=""><td class="ln">176</td><td class="hits"></td><td class="code"><pre>                    height: 40,</pre></td></tr>
-<tr class=""><td class="ln">177</td><td class="hits"></td><td class="code"><pre>                    padding: const EdgeInsets.all(2),</pre></td></tr>
-<tr class="hit"><td class="ln">178</td><td class="hits">1</td><td class="code"><pre>                    decoration: BoxDecoration(</pre></td></tr>
-<tr class=""><td class="ln">179</td><td class="hits"></td><td class="code"><pre>                      color: const Color(0xFF090F1D),</pre></td></tr>
-<tr class="hit"><td class="ln">180</td><td class="hits">1</td><td class="code"><pre>                      borderRadius: BorderRadius.circular(10),</pre></td></tr>
-<tr class="hit"><td class="ln">181</td><td class="hits">1</td><td class="code"><pre>                      border: Border.all(</pre></td></tr>
-<tr class="hit"><td class="ln">182</td><td class="hits">1</td><td class="code"><pre>                        color: AppBrand.oceanCyan.withValues(alpha: 0.4),</pre></td></tr>
-<tr class=""><td class="ln">183</td><td class="hits"></td><td class="code"><pre>                      ),</pre></td></tr>
-<tr class=""><td class="ln">184</td><td class="hits"></td><td class="code"><pre>                    ),</pre></td></tr>
-<tr class="hit"><td class="ln">185</td><td class="hits">1</td><td class="code"><pre>                    child: ClipRRect(</pre></td></tr>
-<tr class="hit"><td class="ln">186</td><td class="hits">1</td><td class="code"><pre>                      borderRadius: BorderRadius.circular(7),</pre></td></tr>
-<tr class="hit"><td class="ln">187</td><td class="hits">1</td><td class="code"><pre>                      child: Image.asset(</pre></td></tr>
-<tr class=""><td class="ln">188</td><td class="hits"></td><td class="code"><pre>                        AppBrand.logoIconAsset,</pre></td></tr>
-<tr class=""><td class="ln">189</td><td class="hits"></td><td class="code"><pre>                        fit: BoxFit.cover,</pre></td></tr>
-<tr class=""><td class="ln">190</td><td class="hits"></td><td class="code"><pre>                      ),</pre></td></tr>
-<tr class=""><td class="ln">191</td><td class="hits"></td><td class="code"><pre>                    ),</pre></td></tr>
-<tr class=""><td class="ln">192</td><td class="hits"></td><td class="code"><pre>                  ),</pre></td></tr>
-<tr class=""><td class="ln">193</td><td class="hits"></td><td class="code"><pre>                  const SizedBox(width: 12),</pre></td></tr>
-<tr class="hit"><td class="ln">194</td><td class="hits">1</td><td class="code"><pre>                  Expanded(</pre></td></tr>
-<tr class="hit"><td class="ln">195</td><td class="hits">1</td><td class="code"><pre>                    child: Column(</pre></td></tr>
-<tr class=""><td class="ln">196</td><td class="hits"></td><td class="code"><pre>                      mainAxisAlignment: MainAxisAlignment.center,</pre></td></tr>
-<tr class=""><td class="ln">197</td><td class="hits"></td><td class="code"><pre>                      crossAxisAlignment: CrossAxisAlignment.start,</pre></td></tr>
-<tr class="hit"><td class="ln">198</td><td class="hits">1</td><td class="code"><pre>                      children: [</pre></td></tr>
-<tr class="hit"><td class="ln">199</td><td class="hits">1</td><td class="code"><pre>                        ShaderMask(</pre></td></tr>
-<tr class="hit"><td class="ln">200</td><td class="hits">1</td><td class="code"><pre>                          shaderCallback: (bounds) =&gt;</pre></td></tr>
-<tr class="hit"><td class="ln">201</td><td class="hits">1</td><td class="code"><pre>                              AppBrand.brandGradientVivid.createShader(bounds),</pre></td></tr>
-<tr class="hit"><td class="ln">202</td><td class="hits">1</td><td class="code"><pre>                          child: Text(</pre></td></tr>
-<tr class=""><td class="ln">203</td><td class="hits"></td><td class="code"><pre>                            &#39;RSS Flutter Modular&#39;,</pre></td></tr>
-<tr class="hit"><td class="ln">204</td><td class="hits">3</td><td class="code"><pre>                            style: Theme.of(context).textTheme.titleSmall</pre></td></tr>
-<tr class="hit"><td class="ln">205</td><td class="hits">1</td><td class="code"><pre>                                ?.copyWith(</pre></td></tr>
-<tr class=""><td class="ln">206</td><td class="hits"></td><td class="code"><pre>                                  fontWeight: FontWeight.w800,</pre></td></tr>
-<tr class=""><td class="ln">207</td><td class="hits"></td><td class="code"><pre>                                  color: Colors.white,</pre></td></tr>
-<tr class=""><td class="ln">208</td><td class="hits"></td><td class="code"><pre>                                ),</pre></td></tr>
-<tr class=""><td class="ln">209</td><td class="hits"></td><td class="code"><pre>                            overflow: TextOverflow.ellipsis,</pre></td></tr>
-<tr class=""><td class="ln">210</td><td class="hits"></td><td class="code"><pre>                          ),</pre></td></tr>
-<tr class=""><td class="ln">211</td><td class="hits"></td><td class="code"><pre>                        ),</pre></td></tr>
-<tr class="hit"><td class="ln">212</td><td class="hits">1</td><td class="code"><pre>                        Text(</pre></td></tr>
-<tr class=""><td class="ln">213</td><td class="hits"></td><td class="code"><pre>                          &#39;Guia Interativo v7&#39;,</pre></td></tr>
-<tr class="hit"><td class="ln">214</td><td class="hits">3</td><td class="code"><pre>                          style: Theme.of(context).textTheme.labelSmall</pre></td></tr>
-<tr class="hit"><td class="ln">215</td><td class="hits">1</td><td class="code"><pre>                              ?.copyWith(</pre></td></tr>
-<tr class="hit"><td class="ln">216</td><td class="hits">2</td><td class="code"><pre>                                color: scheme.onSurface.withValues(alpha: 0.65),</pre></td></tr>
-<tr class=""><td class="ln">217</td><td class="hits"></td><td class="code"><pre>                              ),</pre></td></tr>
-<tr class=""><td class="ln">218</td><td class="hits"></td><td class="code"><pre>                        ),</pre></td></tr>
-<tr class=""><td class="ln">219</td><td class="hits"></td><td class="code"><pre>                      ],</pre></td></tr>
-<tr class=""><td class="ln">220</td><td class="hits"></td><td class="code"><pre>                    ),</pre></td></tr>
-<tr class=""><td class="ln">221</td><td class="hits"></td><td class="code"><pre>                  ),</pre></td></tr>
-<tr class=""><td class="ln">222</td><td class="hits"></td><td class="code"><pre>                ],</pre></td></tr>
-<tr class=""><td class="ln">223</td><td class="hits"></td><td class="code"><pre>              ),</pre></td></tr>
-<tr class=""><td class="ln">224</td><td class="hits"></td><td class="code"><pre>            ),</pre></td></tr>
-<tr class=""><td class="ln">225</td><td class="hits"></td><td class="code"><pre>          ),</pre></td></tr>
-<tr class="hit"><td class="ln">226</td><td class="hits">1</td><td class="code"><pre>          Padding(</pre></td></tr>
-<tr class=""><td class="ln">227</td><td class="hits"></td><td class="code"><pre>            padding: const EdgeInsets.fromLTRB(16, 14, 16, 8),</pre></td></tr>
-<tr class="hit"><td class="ln">228</td><td class="hits">1</td><td class="code"><pre>            child: Text(</pre></td></tr>
-<tr class=""><td class="ln">229</td><td class="hits"></td><td class="code"><pre>              &#39;MÓDULOS DO GUIA&#39;,</pre></td></tr>
-<tr class="hit"><td class="ln">230</td><td class="hits">4</td><td class="code"><pre>              style: Theme.of(context).textTheme.labelSmall?.copyWith(</pre></td></tr>
-<tr class=""><td class="ln">231</td><td class="hits"></td><td class="code"><pre>                fontWeight: FontWeight.w700,</pre></td></tr>
-<tr class=""><td class="ln">232</td><td class="hits"></td><td class="code"><pre>                letterSpacing: 0.8,</pre></td></tr>
-<tr class="hit"><td class="ln">233</td><td class="hits">2</td><td class="code"><pre>                color: scheme.onSurface.withValues(alpha: 0.52),</pre></td></tr>
-<tr class=""><td class="ln">234</td><td class="hits"></td><td class="code"><pre>              ),</pre></td></tr>
-<tr class=""><td class="ln">235</td><td class="hits"></td><td class="code"><pre>            ),</pre></td></tr>
-<tr class=""><td class="ln">236</td><td class="hits"></td><td class="code"><pre>          ),</pre></td></tr>
-<tr class="hit"><td class="ln">237</td><td class="hits">1</td><td class="code"><pre>          Expanded(</pre></td></tr>
-<tr class="hit"><td class="ln">238</td><td class="hits">1</td><td class="code"><pre>            child: ListView.separated(</pre></td></tr>
-<tr class=""><td class="ln">239</td><td class="hits"></td><td class="code"><pre>              padding: const EdgeInsets.symmetric(horizontal: 10),</pre></td></tr>
-<tr class="hit"><td class="ln">240</td><td class="hits">1</td><td class="code"><pre>              itemCount: guideNavItems.length,</pre></td></tr>
-<tr class="hit"><td class="ln">241</td><td class="hits">1</td><td class="code"><pre>              separatorBuilder: (_, _) =&gt; const SizedBox(height: 4),</pre></td></tr>
-<tr class="hit"><td class="ln">242</td><td class="hits">1</td><td class="code"><pre>              itemBuilder: (context, index) {</pre></td></tr>
-<tr class="hit"><td class="ln">243</td><td class="hits">1</td><td class="code"><pre>                final item = guideNavItems[index];</pre></td></tr>
-<tr class="hit"><td class="ln">244</td><td class="hits">3</td><td class="code"><pre>                final active = activePath.startsWith(item.matchPrefix);</pre></td></tr>
-<tr class="hit"><td class="ln">245</td><td class="hits">1</td><td class="code"><pre>                return InkWell(</pre></td></tr>
-<tr class="hit"><td class="ln">246</td><td class="hits">1</td><td class="code"><pre>                  borderRadius: BorderRadius.circular(10),</pre></td></tr>
-<tr class="hit"><td class="ln">247</td><td class="hits">4</td><td class="code"><pre>                  onTap: () =&gt; onNavigate(item.path),</pre></td></tr>
-<tr class="hit"><td class="ln">248</td><td class="hits">1</td><td class="code"><pre>                  child: Container(</pre></td></tr>
-<tr class=""><td class="ln">249</td><td class="hits"></td><td class="code"><pre>                    padding: const EdgeInsets.symmetric(</pre></td></tr>
-<tr class=""><td class="ln">250</td><td class="hits"></td><td class="code"><pre>                      horizontal: 12,</pre></td></tr>
-<tr class=""><td class="ln">251</td><td class="hits"></td><td class="code"><pre>                      vertical: 11,</pre></td></tr>
-<tr class=""><td class="ln">252</td><td class="hits"></td><td class="code"><pre>                    ),</pre></td></tr>
-<tr class="hit"><td class="ln">253</td><td class="hits">1</td><td class="code"><pre>                    decoration: BoxDecoration(</pre></td></tr>
-<tr class=""><td class="ln">254</td><td class="hits"></td><td class="code"><pre>                      color: active</pre></td></tr>
-<tr class="hit"><td class="ln">255</td><td class="hits">2</td><td class="code"><pre>                          ? scheme.primary.withValues(alpha: 0.14)</pre></td></tr>
-<tr class=""><td class="ln">256</td><td class="hits"></td><td class="code"><pre>                          : Colors.transparent,</pre></td></tr>
-<tr class="hit"><td class="ln">257</td><td class="hits">1</td><td class="code"><pre>                      borderRadius: BorderRadius.circular(10),</pre></td></tr>
-<tr class=""><td class="ln">258</td><td class="hits"></td><td class="code"><pre>                      border: active</pre></td></tr>
-<tr class="hit"><td class="ln">259</td><td class="hits">1</td><td class="code"><pre>                          ? Border.all(</pre></td></tr>
-<tr class="hit"><td class="ln">260</td><td class="hits">2</td><td class="code"><pre>                              color: scheme.primary.withValues(alpha: 0.35),</pre></td></tr>
-<tr class=""><td class="ln">261</td><td class="hits"></td><td class="code"><pre>                            )</pre></td></tr>
-<tr class=""><td class="ln">262</td><td class="hits"></td><td class="code"><pre>                          : null,</pre></td></tr>
-<tr class=""><td class="ln">263</td><td class="hits"></td><td class="code"><pre>                    ),</pre></td></tr>
-<tr class="hit"><td class="ln">264</td><td class="hits">1</td><td class="code"><pre>                    child: Row(</pre></td></tr>
-<tr class="hit"><td class="ln">265</td><td class="hits">1</td><td class="code"><pre>                      children: [</pre></td></tr>
-<tr class="hit"><td class="ln">266</td><td class="hits">1</td><td class="code"><pre>                        Icon(</pre></td></tr>
-<tr class="hit"><td class="ln">267</td><td class="hits">2</td><td class="code"><pre>                          active ? item.selectedIcon : item.icon,</pre></td></tr>
-<tr class=""><td class="ln">268</td><td class="hits"></td><td class="code"><pre>                          size: 19,</pre></td></tr>
-<tr class=""><td class="ln">269</td><td class="hits"></td><td class="code"><pre>                          color: active</pre></td></tr>
-<tr class="hit"><td class="ln">270</td><td class="hits">1</td><td class="code"><pre>                              ? scheme.primary</pre></td></tr>
-<tr class="hit"><td class="ln">271</td><td class="hits">2</td><td class="code"><pre>                              : scheme.onSurface.withValues(alpha: 0.72),</pre></td></tr>
-<tr class=""><td class="ln">272</td><td class="hits"></td><td class="code"><pre>                        ),</pre></td></tr>
-<tr class=""><td class="ln">273</td><td class="hits"></td><td class="code"><pre>                        const SizedBox(width: 10),</pre></td></tr>
-<tr class="hit"><td class="ln">274</td><td class="hits">1</td><td class="code"><pre>                        Expanded(</pre></td></tr>
-<tr class="hit"><td class="ln">275</td><td class="hits">1</td><td class="code"><pre>                          child: Text(</pre></td></tr>
-<tr class="hit"><td class="ln">276</td><td class="hits">1</td><td class="code"><pre>                            item.label,</pre></td></tr>
-<tr class=""><td class="ln">277</td><td class="hits"></td><td class="code"><pre>                            overflow: TextOverflow.ellipsis,</pre></td></tr>
-<tr class="hit"><td class="ln">278</td><td class="hits">3</td><td class="code"><pre>                            style: Theme.of(context).textTheme.bodySmall</pre></td></tr>
-<tr class="hit"><td class="ln">279</td><td class="hits">1</td><td class="code"><pre>                                ?.copyWith(</pre></td></tr>
-<tr class=""><td class="ln">280</td><td class="hits"></td><td class="code"><pre>                                  fontSize: 13.5,</pre></td></tr>
-<tr class=""><td class="ln">281</td><td class="hits"></td><td class="code"><pre>                                  fontWeight: active</pre></td></tr>
-<tr class=""><td class="ln">282</td><td class="hits"></td><td class="code"><pre>                                      ? FontWeight.w700</pre></td></tr>
-<tr class=""><td class="ln">283</td><td class="hits"></td><td class="code"><pre>                                      : FontWeight.w500,</pre></td></tr>
-<tr class=""><td class="ln">284</td><td class="hits"></td><td class="code"><pre>                                  color: active</pre></td></tr>
-<tr class="hit"><td class="ln">285</td><td class="hits">1</td><td class="code"><pre>                                      ? scheme.primary</pre></td></tr>
-<tr class="hit"><td class="ln">286</td><td class="hits">2</td><td class="code"><pre>                                      : scheme.onSurface.withValues(</pre></td></tr>
-<tr class=""><td class="ln">287</td><td class="hits"></td><td class="code"><pre>                                          alpha: 0.88,</pre></td></tr>
-<tr class=""><td class="ln">288</td><td class="hits"></td><td class="code"><pre>                                        ),</pre></td></tr>
-<tr class=""><td class="ln">289</td><td class="hits"></td><td class="code"><pre>                                ),</pre></td></tr>
-<tr class=""><td class="ln">290</td><td class="hits"></td><td class="code"><pre>                          ),</pre></td></tr>
-<tr class=""><td class="ln">291</td><td class="hits"></td><td class="code"><pre>                        ),</pre></td></tr>
-<tr class=""><td class="ln">292</td><td class="hits"></td><td class="code"><pre>                        const SizedBox(width: 6),</pre></td></tr>
-<tr class="hit"><td class="ln">293</td><td class="hits">1</td><td class="code"><pre>                        Container(</pre></td></tr>
-<tr class=""><td class="ln">294</td><td class="hits"></td><td class="code"><pre>                          padding: const EdgeInsets.symmetric(</pre></td></tr>
-<tr class=""><td class="ln">295</td><td class="hits"></td><td class="code"><pre>                            horizontal: 6,</pre></td></tr>
-<tr class=""><td class="ln">296</td><td class="hits"></td><td class="code"><pre>                            vertical: 2,</pre></td></tr>
-<tr class=""><td class="ln">297</td><td class="hits"></td><td class="code"><pre>                          ),</pre></td></tr>
-<tr class="hit"><td class="ln">298</td><td class="hits">1</td><td class="code"><pre>                          decoration: BoxDecoration(</pre></td></tr>
-<tr class="hit"><td class="ln">299</td><td class="hits">1</td><td class="code"><pre>                            color: scheme.surfaceContainerHighest,</pre></td></tr>
-<tr class="hit"><td class="ln">300</td><td class="hits">1</td><td class="code"><pre>                            borderRadius: BorderRadius.circular(5),</pre></td></tr>
-<tr class=""><td class="ln">301</td><td class="hits"></td><td class="code"><pre>                          ),</pre></td></tr>
-<tr class="hit"><td class="ln">302</td><td class="hits">1</td><td class="code"><pre>                          child: Text(</pre></td></tr>
-<tr class="hit"><td class="ln">303</td><td class="hits">1</td><td class="code"><pre>                            item.badge,</pre></td></tr>
-<tr class="hit"><td class="ln">304</td><td class="hits">1</td><td class="code"><pre>                            style: TextStyle(</pre></td></tr>
-<tr class=""><td class="ln">305</td><td class="hits"></td><td class="code"><pre>                              fontFamily: &#39;monospace&#39;,</pre></td></tr>
-<tr class=""><td class="ln">306</td><td class="hits"></td><td class="code"><pre>                              fontSize: 10.5,</pre></td></tr>
-<tr class=""><td class="ln">307</td><td class="hits"></td><td class="code"><pre>                              fontWeight: FontWeight.w600,</pre></td></tr>
-<tr class="hit"><td class="ln">308</td><td class="hits">2</td><td class="code"><pre>                              color: scheme.onSurface.withValues(alpha: 0.65),</pre></td></tr>
-<tr class=""><td class="ln">309</td><td class="hits"></td><td class="code"><pre>                            ),</pre></td></tr>
-<tr class=""><td class="ln">310</td><td class="hits"></td><td class="code"><pre>                          ),</pre></td></tr>
-<tr class=""><td class="ln">311</td><td class="hits"></td><td class="code"><pre>                        ),</pre></td></tr>
-<tr class=""><td class="ln">312</td><td class="hits"></td><td class="code"><pre>                      ],</pre></td></tr>
-<tr class=""><td class="ln">313</td><td class="hits"></td><td class="code"><pre>                    ),</pre></td></tr>
-<tr class=""><td class="ln">314</td><td class="hits"></td><td class="code"><pre>                  ),</pre></td></tr>
-<tr class=""><td class="ln">315</td><td class="hits"></td><td class="code"><pre>                );</pre></td></tr>
-<tr class=""><td class="ln">316</td><td class="hits"></td><td class="code"><pre>              },</pre></td></tr>
-<tr class=""><td class="ln">317</td><td class="hits"></td><td class="code"><pre>            ),</pre></td></tr>
-<tr class=""><td class="ln">318</td><td class="hits"></td><td class="code"><pre>          ),</pre></td></tr>
-<tr class="hit"><td class="ln">319</td><td class="hits">1</td><td class="code"><pre>          Padding(</pre></td></tr>
-<tr class=""><td class="ln">320</td><td class="hits"></td><td class="code"><pre>            padding: const EdgeInsets.all(14),</pre></td></tr>
-<tr class="hit"><td class="ln">321</td><td class="hits">1</td><td class="code"><pre>            child: Container(</pre></td></tr>
-<tr class=""><td class="ln">322</td><td class="hits"></td><td class="code"><pre>              padding: const EdgeInsets.all(12),</pre></td></tr>
-<tr class="hit"><td class="ln">323</td><td class="hits">1</td><td class="code"><pre>              decoration: BoxDecoration(</pre></td></tr>
-<tr class="hit"><td class="ln">324</td><td class="hits">1</td><td class="code"><pre>                color: scheme.surfaceContainerHighest,</pre></td></tr>
-<tr class="hit"><td class="ln">325</td><td class="hits">1</td><td class="code"><pre>                borderRadius: BorderRadius.circular(10),</pre></td></tr>
-<tr class="hit"><td class="ln">326</td><td class="hits">2</td><td class="code"><pre>                border: Border.all(color: scheme.outlineVariant),</pre></td></tr>
-<tr class=""><td class="ln">327</td><td class="hits"></td><td class="code"><pre>              ),</pre></td></tr>
-<tr class="hit"><td class="ln">328</td><td class="hits">1</td><td class="code"><pre>              child: Row(</pre></td></tr>
-<tr class="hit"><td class="ln">329</td><td class="hits">1</td><td class="code"><pre>                children: [</pre></td></tr>
-<tr class="hit"><td class="ln">330</td><td class="hits">1</td><td class="code"><pre>                  Icon(</pre></td></tr>
-<tr class=""><td class="ln">331</td><td class="hits"></td><td class="code"><pre>                    Icons.auto_awesome_mosaic_outlined,</pre></td></tr>
-<tr class=""><td class="ln">332</td><td class="hits"></td><td class="code"><pre>                    size: 16,</pre></td></tr>
-<tr class="hit"><td class="ln">333</td><td class="hits">1</td><td class="code"><pre>                    color: scheme.secondary,</pre></td></tr>
-<tr class=""><td class="ln">334</td><td class="hits"></td><td class="code"><pre>                  ),</pre></td></tr>
-<tr class=""><td class="ln">335</td><td class="hits"></td><td class="code"><pre>                  const SizedBox(width: 8),</pre></td></tr>
-<tr class="hit"><td class="ln">336</td><td class="hits">1</td><td class="code"><pre>                  Expanded(</pre></td></tr>
-<tr class="hit"><td class="ln">337</td><td class="hits">1</td><td class="code"><pre>                    child: Text(</pre></td></tr>
-<tr class=""><td class="ln">338</td><td class="hits"></td><td class="code"><pre>                      &#39;flutter_modular 7.1 + AutoInjector 2.2 com dispose automático.&#39;,</pre></td></tr>
-<tr class="hit"><td class="ln">339</td><td class="hits">4</td><td class="code"><pre>                      style: Theme.of(context).textTheme.labelSmall?.copyWith(</pre></td></tr>
-<tr class="hit"><td class="ln">340</td><td class="hits">2</td><td class="code"><pre>                        color: scheme.onSurface.withValues(alpha: 0.75),</pre></td></tr>
-<tr class=""><td class="ln">341</td><td class="hits"></td><td class="code"><pre>                      ),</pre></td></tr>
-<tr class=""><td class="ln">342</td><td class="hits"></td><td class="code"><pre>                    ),</pre></td></tr>
-<tr class=""><td class="ln">343</td><td class="hits"></td><td class="code"><pre>                  ),</pre></td></tr>
-<tr class=""><td class="ln">344</td><td class="hits"></td><td class="code"><pre>                ],</pre></td></tr>
-<tr class=""><td class="ln">345</td><td class="hits"></td><td class="code"><pre>              ),</pre></td></tr>
-<tr class=""><td class="ln">346</td><td class="hits"></td><td class="code"><pre>            ),</pre></td></tr>
-<tr class=""><td class="ln">347</td><td class="hits"></td><td class="code"><pre>          ),</pre></td></tr>
-<tr class=""><td class="ln">348</td><td class="hits"></td><td class="code"><pre>        ],</pre></td></tr>
-<tr class=""><td class="ln">349</td><td class="hits"></td><td class="code"><pre>      ),</pre></td></tr>
-<tr class=""><td class="ln">350</td><td class="hits"></td><td class="code"><pre>    );</pre></td></tr>
-<tr class=""><td class="ln">351</td><td class="hits"></td><td class="code"><pre>  }</pre></td></tr>
-<tr class=""><td class="ln">352</td><td class="hits"></td><td class="code"><pre>}</pre></td></tr>
-<tr class=""><td class="ln">353</td><td class="hits"></td><td class="code"><pre></pre></td></tr>
-<tr class=""><td class="ln">354</td><td class="hits"></td><td class="code"><pre>class _TopHeader extends StatelessWidget {</pre></td></tr>
-<tr class="hit"><td class="ln">355</td><td class="hits">1</td><td class="code"><pre>  const _TopHeader({required this.showMenuButton, required this.currentUri});</pre></td></tr>
-<tr class=""><td class="ln">356</td><td class="hits"></td><td class="code"><pre></pre></td></tr>
-<tr class=""><td class="ln">357</td><td class="hits"></td><td class="code"><pre>  final bool showMenuButton;</pre></td></tr>
-<tr class=""><td class="ln">358</td><td class="hits"></td><td class="code"><pre>  final String currentUri;</pre></td></tr>
-<tr class=""><td class="ln">359</td><td class="hits"></td><td class="code"><pre></pre></td></tr>
-<tr class="hit"><td class="ln">360</td><td class="hits">1</td><td class="code"><pre>  @override</pre></td></tr>
-<tr class=""><td class="ln">361</td><td class="hits"></td><td class="code"><pre>  Widget build(BuildContext context) {</pre></td></tr>
-<tr class="hit"><td class="ln">362</td><td class="hits">2</td><td class="code"><pre>    final scheme = Theme.of(context).colorScheme;</pre></td></tr>
-<tr class="hit"><td class="ln">363</td><td class="hits">1</td><td class="code"><pre>    final theme = context.watch&lt;ThemeController&gt;();</pre></td></tr>
-<tr class="hit"><td class="ln">364</td><td class="hits">1</td><td class="code"><pre>    final session = inject&lt;SandboxSessionService&gt;();</pre></td></tr>
-<tr class="hit"><td class="ln">365</td><td class="hits">3</td><td class="code"><pre>    final compact = MediaQuery.sizeOf(context).width &lt; 720;</pre></td></tr>
-<tr class=""><td class="ln">366</td><td class="hits"></td><td class="code"><pre></pre></td></tr>
-<tr class="hit"><td class="ln">367</td><td class="hits">1</td><td class="code"><pre>    return Container(</pre></td></tr>
-<tr class=""><td class="ln">368</td><td class="hits"></td><td class="code"><pre>      height: 64,</pre></td></tr>
-<tr class=""><td class="ln">369</td><td class="hits"></td><td class="code"><pre>      padding: const EdgeInsets.symmetric(horizontal: 16),</pre></td></tr>
-<tr class="hit"><td class="ln">370</td><td class="hits">1</td><td class="code"><pre>      decoration: BoxDecoration(</pre></td></tr>
-<tr class="hit"><td class="ln">371</td><td class="hits">1</td><td class="code"><pre>        color: scheme.surface,</pre></td></tr>
-<tr class="hit"><td class="ln">372</td><td class="hits">3</td><td class="code"><pre>        border: Border(bottom: BorderSide(color: scheme.outlineVariant)),</pre></td></tr>
-<tr class=""><td class="ln">373</td><td class="hits"></td><td class="code"><pre>      ),</pre></td></tr>
-<tr class="hit"><td class="ln">374</td><td class="hits">1</td><td class="code"><pre>      child: Row(</pre></td></tr>
-<tr class="hit"><td class="ln">375</td><td class="hits">1</td><td class="code"><pre>        children: [</pre></td></tr>
-<tr class="hit"><td class="ln">376</td><td class="hits">1</td><td class="code"><pre>          if (showMenuButton)</pre></td></tr>
-<tr class="hit"><td class="ln">377</td><td class="hits">1</td><td class="code"><pre>            Builder(</pre></td></tr>
-<tr class="hit"><td class="ln">378</td><td class="hits">2</td><td class="code"><pre>              builder: (ctx) =&gt; IconButton(</pre></td></tr>
-<tr class=""><td class="ln">379</td><td class="hits"></td><td class="code"><pre>                tooltip: &#39;Abrir menu&#39;,</pre></td></tr>
-<tr class=""><td class="ln">380</td><td class="hits"></td><td class="code"><pre>                icon: const Icon(Icons.menu_rounded),</pre></td></tr>
-<tr class="hit"><td class="ln">381</td><td class="hits">3</td><td class="code"><pre>                onPressed: () =&gt; Scaffold.of(ctx).openDrawer(),</pre></td></tr>
-<tr class=""><td class="ln">382</td><td class="hits"></td><td class="code"><pre>              ),</pre></td></tr>
-<tr class=""><td class="ln">383</td><td class="hits"></td><td class="code"><pre>            ),</pre></td></tr>
-<tr class="hit"><td class="ln">384</td><td class="hits">1</td><td class="code"><pre>          Expanded(</pre></td></tr>
-<tr class="hit"><td class="ln">385</td><td class="hits">1</td><td class="code"><pre>            child: Container(</pre></td></tr>
-<tr class=""><td class="ln">386</td><td class="hits"></td><td class="code"><pre>              height: 36,</pre></td></tr>
-<tr class=""><td class="ln">387</td><td class="hits"></td><td class="code"><pre>              padding: const EdgeInsets.symmetric(horizontal: 12),</pre></td></tr>
-<tr class="hit"><td class="ln">388</td><td class="hits">1</td><td class="code"><pre>              decoration: BoxDecoration(</pre></td></tr>
-<tr class="hit"><td class="ln">389</td><td class="hits">1</td><td class="code"><pre>                color: scheme.surfaceContainerHighest,</pre></td></tr>
-<tr class="hit"><td class="ln">390</td><td class="hits">1</td><td class="code"><pre>                borderRadius: BorderRadius.circular(999),</pre></td></tr>
-<tr class="hit"><td class="ln">391</td><td class="hits">2</td><td class="code"><pre>                border: Border.all(color: scheme.outlineVariant),</pre></td></tr>
-<tr class=""><td class="ln">392</td><td class="hits"></td><td class="code"><pre>              ),</pre></td></tr>
-<tr class="hit"><td class="ln">393</td><td class="hits">1</td><td class="code"><pre>              child: Row(</pre></td></tr>
-<tr class="hit"><td class="ln">394</td><td class="hits">1</td><td class="code"><pre>                children: [</pre></td></tr>
-<tr class="hit"><td class="ln">395</td><td class="hits">1</td><td class="code"><pre>                  Container(</pre></td></tr>
-<tr class=""><td class="ln">396</td><td class="hits"></td><td class="code"><pre>                    width: 8,</pre></td></tr>
-<tr class=""><td class="ln">397</td><td class="hits"></td><td class="code"><pre>                    height: 8,</pre></td></tr>
-<tr class=""><td class="ln">398</td><td class="hits"></td><td class="code"><pre>                    decoration: const BoxDecoration(</pre></td></tr>
-<tr class=""><td class="ln">399</td><td class="hits"></td><td class="code"><pre>                      color: AppBrand.emerald,</pre></td></tr>
-<tr class=""><td class="ln">400</td><td class="hits"></td><td class="code"><pre>                      shape: BoxShape.circle,</pre></td></tr>
-<tr class=""><td class="ln">401</td><td class="hits"></td><td class="code"><pre>                    ),</pre></td></tr>
-<tr class=""><td class="ln">402</td><td class="hits"></td><td class="code"><pre>                  ),</pre></td></tr>
-<tr class=""><td class="ln">403</td><td class="hits"></td><td class="code"><pre>                  const SizedBox(width: 8),</pre></td></tr>
-<tr class="hit"><td class="ln">404</td><td class="hits">1</td><td class="code"><pre>                  Expanded(</pre></td></tr>
-<tr class="hit"><td class="ln">405</td><td class="hits">1</td><td class="code"><pre>                    child: Text(</pre></td></tr>
-<tr class="hit"><td class="ln">406</td><td class="hits">1</td><td class="code"><pre>                      currentUri,</pre></td></tr>
-<tr class=""><td class="ln">407</td><td class="hits"></td><td class="code"><pre>                      maxLines: 1,</pre></td></tr>
-<tr class=""><td class="ln">408</td><td class="hits"></td><td class="code"><pre>                      overflow: TextOverflow.ellipsis,</pre></td></tr>
-<tr class="hit"><td class="ln">409</td><td class="hits">1</td><td class="code"><pre>                      style: TextStyle(</pre></td></tr>
-<tr class=""><td class="ln">410</td><td class="hits"></td><td class="code"><pre>                        fontFamily: &#39;monospace&#39;,</pre></td></tr>
-<tr class=""><td class="ln">411</td><td class="hits"></td><td class="code"><pre>                        fontSize: 12.5,</pre></td></tr>
-<tr class=""><td class="ln">412</td><td class="hits"></td><td class="code"><pre>                        fontWeight: FontWeight.w600,</pre></td></tr>
-<tr class="hit"><td class="ln">413</td><td class="hits">1</td><td class="code"><pre>                        color: scheme.primary,</pre></td></tr>
-<tr class=""><td class="ln">414</td><td class="hits"></td><td class="code"><pre>                      ),</pre></td></tr>
-<tr class=""><td class="ln">415</td><td class="hits"></td><td class="code"><pre>                    ),</pre></td></tr>
-<tr class=""><td class="ln">416</td><td class="hits"></td><td class="code"><pre>                  ),</pre></td></tr>
-<tr class=""><td class="ln">417</td><td class="hits"></td><td class="code"><pre>                ],</pre></td></tr>
-<tr class=""><td class="ln">418</td><td class="hits"></td><td class="code"><pre>              ),</pre></td></tr>
-<tr class=""><td class="ln">419</td><td class="hits"></td><td class="code"><pre>            ),</pre></td></tr>
-<tr class=""><td class="ln">420</td><td class="hits"></td><td class="code"><pre>          ),</pre></td></tr>
-<tr class="hit"><td class="ln">421</td><td class="hits">1</td><td class="code"><pre>          const SizedBox(width: 10),</pre></td></tr>
-<tr class="hit"><td class="ln">422</td><td class="hits">1</td><td class="code"><pre>          ListenableBuilder(</pre></td></tr>
-<tr class=""><td class="ln">423</td><td class="hits"></td><td class="code"><pre>            listenable: session,</pre></td></tr>
-<tr class="hit"><td class="ln">424</td><td class="hits">1</td><td class="code"><pre>            builder: (context, _) {</pre></td></tr>
-<tr class="hit"><td class="ln">425</td><td class="hits">2</td><td class="code"><pre>              final count = session.events.length;</pre></td></tr>
-<tr class="hit"><td class="ln">426</td><td class="hits">1</td><td class="code"><pre>              return Builder(</pre></td></tr>
-<tr class="hit"><td class="ln">427</td><td class="hits">1</td><td class="code"><pre>                builder: (ctx) =&gt; compact</pre></td></tr>
-<tr class="hit"><td class="ln">428</td><td class="hits">1</td><td class="code"><pre>                    ? IconButton(</pre></td></tr>
-<tr class="hit"><td class="ln">429</td><td class="hits">1</td><td class="code"><pre>                        tooltip: &#39;Abrir Inspetor Modular ($count eventos)&#39;,</pre></td></tr>
-<tr class="hit"><td class="ln">430</td><td class="hits">1</td><td class="code"><pre>                        icon: Badge.count(</pre></td></tr>
-<tr class=""><td class="ln">431</td><td class="hits"></td><td class="code"><pre>                          count: count,</pre></td></tr>
-<tr class="hit"><td class="ln">432</td><td class="hits">1</td><td class="code"><pre>                          isLabelVisible: count &gt; 0,</pre></td></tr>
-<tr class=""><td class="ln">433</td><td class="hits"></td><td class="code"><pre>                          child: const Icon(Icons.monitor_heart_outlined),</pre></td></tr>
-<tr class=""><td class="ln">434</td><td class="hits"></td><td class="code"><pre>                        ),</pre></td></tr>
-<tr class="miss"><td class="ln">435</td><td class="hits">0</td><td class="code"><pre>                        onPressed: () =&gt; Scaffold.of(ctx).openEndDrawer(),</pre></td></tr>
-<tr class=""><td class="ln">436</td><td class="hits"></td><td class="code"><pre>                      )</pre></td></tr>
-<tr class="hit"><td class="ln">437</td><td class="hits">1</td><td class="code"><pre>                    : OutlinedButton.icon(</pre></td></tr>
-<tr class="hit"><td class="ln">438</td><td class="hits">3</td><td class="code"><pre>                        onPressed: () =&gt; Scaffold.of(ctx).openEndDrawer(),</pre></td></tr>
-<tr class="hit"><td class="ln">439</td><td class="hits">1</td><td class="code"><pre>                        style: OutlinedButton.styleFrom(</pre></td></tr>
-<tr class=""><td class="ln">440</td><td class="hits"></td><td class="code"><pre>                          visualDensity: VisualDensity.compact,</pre></td></tr>
-<tr class=""><td class="ln">441</td><td class="hits"></td><td class="code"><pre>                          padding: const EdgeInsets.symmetric(</pre></td></tr>
-<tr class=""><td class="ln">442</td><td class="hits"></td><td class="code"><pre>                            horizontal: 12,</pre></td></tr>
-<tr class=""><td class="ln">443</td><td class="hits"></td><td class="code"><pre>                            vertical: 9,</pre></td></tr>
-<tr class=""><td class="ln">444</td><td class="hits"></td><td class="code"><pre>                          ),</pre></td></tr>
-<tr class=""><td class="ln">445</td><td class="hits"></td><td class="code"><pre>                        ),</pre></td></tr>
-<tr class=""><td class="ln">446</td><td class="hits"></td><td class="code"><pre>                        icon: const Icon(</pre></td></tr>
-<tr class=""><td class="ln">447</td><td class="hits"></td><td class="code"><pre>                          Icons.monitor_heart_outlined,</pre></td></tr>
-<tr class=""><td class="ln">448</td><td class="hits"></td><td class="code"><pre>                          size: 16,</pre></td></tr>
-<tr class=""><td class="ln">449</td><td class="hits"></td><td class="code"><pre>                        ),</pre></td></tr>
-<tr class="hit"><td class="ln">450</td><td class="hits">2</td><td class="code"><pre>                        label: Text(&#39;Inspetor ($count)&#39;),</pre></td></tr>
-<tr class=""><td class="ln">451</td><td class="hits"></td><td class="code"><pre>                      ),</pre></td></tr>
-<tr class=""><td class="ln">452</td><td class="hits"></td><td class="code"><pre>              );</pre></td></tr>
-<tr class=""><td class="ln">453</td><td class="hits"></td><td class="code"><pre>            },</pre></td></tr>
-<tr class=""><td class="ln">454</td><td class="hits"></td><td class="code"><pre>          ),</pre></td></tr>
-<tr class="hit"><td class="ln">455</td><td class="hits">1</td><td class="code"><pre>          const SizedBox(width: 6),</pre></td></tr>
-<tr class="hit"><td class="ln">456</td><td class="hits">1</td><td class="code"><pre>          IconButton(</pre></td></tr>
-<tr class="hit"><td class="ln">457</td><td class="hits">1</td><td class="code"><pre>            tooltip: theme.isDark</pre></td></tr>
-<tr class=""><td class="ln">458</td><td class="hits"></td><td class="code"><pre>                ? &#39;Alternar para tema claro&#39;</pre></td></tr>
-<tr class=""><td class="ln">459</td><td class="hits"></td><td class="code"><pre>                : &#39;Alternar para tema escuro&#39;,</pre></td></tr>
-<tr class="hit"><td class="ln">460</td><td class="hits">1</td><td class="code"><pre>            icon: Icon(</pre></td></tr>
-<tr class="hit"><td class="ln">461</td><td class="hits">1</td><td class="code"><pre>              theme.isDark</pre></td></tr>
-<tr class=""><td class="ln">462</td><td class="hits"></td><td class="code"><pre>                  ? Icons.light_mode_outlined</pre></td></tr>
-<tr class=""><td class="ln">463</td><td class="hits"></td><td class="code"><pre>                  : Icons.dark_mode_outlined,</pre></td></tr>
-<tr class=""><td class="ln">464</td><td class="hits"></td><td class="code"><pre>            ),</pre></td></tr>
-<tr class="hit"><td class="ln">465</td><td class="hits">1</td><td class="code"><pre>            onPressed: theme.toggleTheme,</pre></td></tr>
-<tr class=""><td class="ln">466</td><td class="hits"></td><td class="code"><pre>          ),</pre></td></tr>
-<tr class="hit"><td class="ln">467</td><td class="hits">1</td><td class="code"><pre>          if (!compact) ...[</pre></td></tr>
-<tr class=""><td class="ln">468</td><td class="hits"></td><td class="code"><pre>            const SizedBox(width: 4),</pre></td></tr>
-<tr class="hit"><td class="ln">469</td><td class="hits">1</td><td class="code"><pre>            OutlinedButton.icon(</pre></td></tr>
-<tr class="miss"><td class="ln">470</td><td class="hits">0</td><td class="code"><pre>              onPressed: () =&gt; openExternalUrl(AppConfig.githubUrl),</pre></td></tr>
-<tr class="hit"><td class="ln">471</td><td class="hits">1</td><td class="code"><pre>              style: OutlinedButton.styleFrom(</pre></td></tr>
-<tr class=""><td class="ln">472</td><td class="hits"></td><td class="code"><pre>                visualDensity: VisualDensity.compact,</pre></td></tr>
-<tr class=""><td class="ln">473</td><td class="hits"></td><td class="code"><pre>                padding: const EdgeInsets.symmetric(</pre></td></tr>
-<tr class=""><td class="ln">474</td><td class="hits"></td><td class="code"><pre>                  horizontal: 12,</pre></td></tr>
-<tr class=""><td class="ln">475</td><td class="hits"></td><td class="code"><pre>                  vertical: 9,</pre></td></tr>
-<tr class=""><td class="ln">476</td><td class="hits"></td><td class="code"><pre>                ),</pre></td></tr>
-<tr class=""><td class="ln">477</td><td class="hits"></td><td class="code"><pre>              ),</pre></td></tr>
-<tr class=""><td class="ln">478</td><td class="hits"></td><td class="code"><pre>              icon: const Icon(Icons.open_in_new_rounded, size: 15),</pre></td></tr>
-<tr class=""><td class="ln">479</td><td class="hits"></td><td class="code"><pre>              label: const Text(&#39;GitHub&#39;),</pre></td></tr>
-<tr class=""><td class="ln">480</td><td class="hits"></td><td class="code"><pre>            ),</pre></td></tr>
-<tr class=""><td class="ln">481</td><td class="hits"></td><td class="code"><pre>          ],</pre></td></tr>
-<tr class=""><td class="ln">482</td><td class="hits"></td><td class="code"><pre>        ],</pre></td></tr>
-<tr class=""><td class="ln">483</td><td class="hits"></td><td class="code"><pre>      ),</pre></td></tr>
-<tr class=""><td class="ln">484</td><td class="hits"></td><td class="code"><pre>    );</pre></td></tr>
-<tr class=""><td class="ln">485</td><td class="hits"></td><td class="code"><pre>  }</pre></td></tr>
-<tr class=""><td class="ln">486</td><td class="hits"></td><td class="code"><pre>}</pre></td></tr>
-<tr class=""><td class="ln">487</td><td class="hits"></td><td class="code"><pre></pre></td></tr>
-<tr class=""><td class="ln">488</td><td class="hits"></td><td class="code"><pre>class _AppFooter extends StatelessWidget {</pre></td></tr>
-<tr class="hit"><td class="ln">489</td><td class="hits">1</td><td class="code"><pre>  const _AppFooter();</pre></td></tr>
-<tr class=""><td class="ln">490</td><td class="hits"></td><td class="code"><pre></pre></td></tr>
-<tr class="hit"><td class="ln">491</td><td class="hits">1</td><td class="code"><pre>  @override</pre></td></tr>
-<tr class=""><td class="ln">492</td><td class="hits"></td><td class="code"><pre>  Widget build(BuildContext context) {</pre></td></tr>
-<tr class="hit"><td class="ln">493</td><td class="hits">2</td><td class="code"><pre>    final scheme = Theme.of(context).colorScheme;</pre></td></tr>
-<tr class="hit"><td class="ln">494</td><td class="hits">2</td><td class="code"><pre>    final muted = scheme.onSurface.withValues(alpha: 0.65);</pre></td></tr>
-<tr class=""><td class="ln">495</td><td class="hits"></td><td class="code"><pre></pre></td></tr>
-<tr class="hit"><td class="ln">496</td><td class="hits">1</td><td class="code"><pre>    return Container(</pre></td></tr>
-<tr class=""><td class="ln">497</td><td class="hits"></td><td class="code"><pre>      width: double.infinity,</pre></td></tr>
-<tr class=""><td class="ln">498</td><td class="hits"></td><td class="code"><pre>      padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 10),</pre></td></tr>
-<tr class="hit"><td class="ln">499</td><td class="hits">1</td><td class="code"><pre>      decoration: BoxDecoration(</pre></td></tr>
-<tr class="hit"><td class="ln">500</td><td class="hits">1</td><td class="code"><pre>        color: scheme.surface,</pre></td></tr>
-<tr class="hit"><td class="ln">501</td><td class="hits">3</td><td class="code"><pre>        border: Border(top: BorderSide(color: scheme.outlineVariant)),</pre></td></tr>
-<tr class=""><td class="ln">502</td><td class="hits"></td><td class="code"><pre>      ),</pre></td></tr>
-<tr class="hit"><td class="ln">503</td><td class="hits">1</td><td class="code"><pre>      child: Wrap(</pre></td></tr>
-<tr class=""><td class="ln">504</td><td class="hits"></td><td class="code"><pre>        alignment: WrapAlignment.spaceBetween,</pre></td></tr>
-<tr class=""><td class="ln">505</td><td class="hits"></td><td class="code"><pre>        crossAxisAlignment: WrapCrossAlignment.center,</pre></td></tr>
-<tr class=""><td class="ln">506</td><td class="hits"></td><td class="code"><pre>        spacing: 16,</pre></td></tr>
-<tr class=""><td class="ln">507</td><td class="hits"></td><td class="code"><pre>        runSpacing: 6,</pre></td></tr>
-<tr class="hit"><td class="ln">508</td><td class="hits">1</td><td class="code"><pre>        children: [</pre></td></tr>
-<tr class="hit"><td class="ln">509</td><td class="hits">1</td><td class="code"><pre>          Row(</pre></td></tr>
-<tr class=""><td class="ln">510</td><td class="hits"></td><td class="code"><pre>            mainAxisSize: MainAxisSize.min,</pre></td></tr>
-<tr class="hit"><td class="ln">511</td><td class="hits">1</td><td class="code"><pre>            children: [</pre></td></tr>
-<tr class="hit"><td class="ln">512</td><td class="hits">1</td><td class="code"><pre>              ClipRRect(</pre></td></tr>
-<tr class="hit"><td class="ln">513</td><td class="hits">1</td><td class="code"><pre>                borderRadius: BorderRadius.circular(4),</pre></td></tr>
-<tr class="hit"><td class="ln">514</td><td class="hits">1</td><td class="code"><pre>                child: Image.asset(</pre></td></tr>
-<tr class=""><td class="ln">515</td><td class="hits"></td><td class="code"><pre>                  AppBrand.logoIconAsset,</pre></td></tr>
-<tr class=""><td class="ln">516</td><td class="hits"></td><td class="code"><pre>                  width: 18,</pre></td></tr>
-<tr class=""><td class="ln">517</td><td class="hits"></td><td class="code"><pre>                  height: 18,</pre></td></tr>
-<tr class=""><td class="ln">518</td><td class="hits"></td><td class="code"><pre>                  fit: BoxFit.cover,</pre></td></tr>
-<tr class=""><td class="ln">519</td><td class="hits"></td><td class="code"><pre>                ),</pre></td></tr>
-<tr class=""><td class="ln">520</td><td class="hits"></td><td class="code"><pre>              ),</pre></td></tr>
-<tr class=""><td class="ln">521</td><td class="hits"></td><td class="code"><pre>              const SizedBox(width: 8),</pre></td></tr>
-<tr class="hit"><td class="ln">522</td><td class="hits">1</td><td class="code"><pre>              Flexible(</pre></td></tr>
-<tr class="hit"><td class="ln">523</td><td class="hits">1</td><td class="code"><pre>                child: Text(</pre></td></tr>
-<tr class=""><td class="ln">524</td><td class="hits"></td><td class="code"><pre>                  &#39;© 2026 Rodrigo S. Santos • Imbé, RS • Licença MIT • RSS Flutter Modular&#39;,</pre></td></tr>
-<tr class="hit"><td class="ln">525</td><td class="hits">3</td><td class="code"><pre>                  style: Theme.of(context).textTheme.labelSmall</pre></td></tr>
-<tr class="hit"><td class="ln">526</td><td class="hits">1</td><td class="code"><pre>                      ?.copyWith(color: muted),</pre></td></tr>
-<tr class=""><td class="ln">527</td><td class="hits"></td><td class="code"><pre>                ),</pre></td></tr>
-<tr class=""><td class="ln">528</td><td class="hits"></td><td class="code"><pre>              ),</pre></td></tr>
-<tr class=""><td class="ln">529</td><td class="hits"></td><td class="code"><pre>            ],</pre></td></tr>
-<tr class=""><td class="ln">530</td><td class="hits"></td><td class="code"><pre>          ),</pre></td></tr>
-<tr class="hit"><td class="ln">531</td><td class="hits">1</td><td class="code"><pre>          Row(</pre></td></tr>
-<tr class=""><td class="ln">532</td><td class="hits"></td><td class="code"><pre>            mainAxisSize: MainAxisSize.min,</pre></td></tr>
-<tr class="hit"><td class="ln">533</td><td class="hits">1</td><td class="code"><pre>            children: [</pre></td></tr>
-<tr class="hit"><td class="ln">534</td><td class="hits">1</td><td class="code"><pre>              TextButton(</pre></td></tr>
-<tr class="miss"><td class="ln">535</td><td class="hits">0</td><td class="code"><pre>                onPressed: () =&gt; openExternalUrl(AppConfig.modularDocsUrl),</pre></td></tr>
-<tr class="hit"><td class="ln">536</td><td class="hits">1</td><td class="code"><pre>                style: TextButton.styleFrom(</pre></td></tr>
-<tr class=""><td class="ln">537</td><td class="hits"></td><td class="code"><pre>                  visualDensity: VisualDensity.compact,</pre></td></tr>
-<tr class=""><td class="ln">538</td><td class="hits"></td><td class="code"><pre>                  padding: const EdgeInsets.symmetric(horizontal: 8),</pre></td></tr>
-<tr class=""><td class="ln">539</td><td class="hits"></td><td class="code"><pre>                ),</pre></td></tr>
-<tr class=""><td class="ln">540</td><td class="hits"></td><td class="code"><pre>                child: const Text(</pre></td></tr>
-<tr class=""><td class="ln">541</td><td class="hits"></td><td class="code"><pre>                  &#39;Docs Modular&#39;,</pre></td></tr>
-<tr class=""><td class="ln">542</td><td class="hits"></td><td class="code"><pre>                  style: TextStyle(fontSize: 12),</pre></td></tr>
-<tr class=""><td class="ln">543</td><td class="hits"></td><td class="code"><pre>                ),</pre></td></tr>
-<tr class=""><td class="ln">544</td><td class="hits"></td><td class="code"><pre>              ),</pre></td></tr>
-<tr class=""><td class="ln">545</td><td class="hits"></td><td class="code"><pre>              const SizedBox(width: 6),</pre></td></tr>
-<tr class="hit"><td class="ln">546</td><td class="hits">1</td><td class="code"><pre>              Container(</pre></td></tr>
-<tr class=""><td class="ln">547</td><td class="hits"></td><td class="code"><pre>                padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 3),</pre></td></tr>
-<tr class="hit"><td class="ln">548</td><td class="hits">1</td><td class="code"><pre>                decoration: BoxDecoration(</pre></td></tr>
-<tr class=""><td class="ln">549</td><td class="hits"></td><td class="code"><pre>                  gradient: AppBrand.brandGradient,</pre></td></tr>
-<tr class="hit"><td class="ln">550</td><td class="hits">1</td><td class="code"><pre>                  borderRadius: BorderRadius.circular(6),</pre></td></tr>
-<tr class=""><td class="ln">551</td><td class="hits"></td><td class="code"><pre>                ),</pre></td></tr>
-<tr class="hit"><td class="ln">552</td><td class="hits">1</td><td class="code"><pre>                child: Text(</pre></td></tr>
-<tr class=""><td class="ln">553</td><td class="hits"></td><td class="code"><pre>                  &#39;v${AppConfig.appVersion}&#39;,</pre></td></tr>
-<tr class="hit"><td class="ln">554</td><td class="hits">4</td><td class="code"><pre>                  style: Theme.of(context).textTheme.labelSmall?.copyWith(</pre></td></tr>
-<tr class=""><td class="ln">555</td><td class="hits"></td><td class="code"><pre>                    color: Colors.white,</pre></td></tr>
-<tr class=""><td class="ln">556</td><td class="hits"></td><td class="code"><pre>                    fontWeight: FontWeight.w700,</pre></td></tr>
-<tr class=""><td class="ln">557</td><td class="hits"></td><td class="code"><pre>                  ),</pre></td></tr>
-<tr class=""><td class="ln">558</td><td class="hits"></td><td class="code"><pre>                ),</pre></td></tr>
-<tr class=""><td class="ln">559</td><td class="hits"></td><td class="code"><pre>              ),</pre></td></tr>
-<tr class=""><td class="ln">560</td><td class="hits"></td><td class="code"><pre>            ],</pre></td></tr>
-<tr class=""><td class="ln">561</td><td class="hits"></td><td class="code"><pre>          ),</pre></td></tr>
-<tr class=""><td class="ln">562</td><td class="hits"></td><td class="code"><pre>        ],</pre></td></tr>
-<tr class=""><td class="ln">563</td><td class="hits"></td><td class="code"><pre>      ),</pre></td></tr>
-<tr class=""><td class="ln">564</td><td class="hits"></td><td class="code"><pre>    );</pre></td></tr>
-<tr class=""><td class="ln">565</td><td class="hits"></td><td class="code"><pre>  }</pre></td></tr>
-<tr class=""><td class="ln">566</td><td class="hits"></td><td class="code"><pre>}</pre></td></tr>
+<tr class="hit"><td class="ln">29</td><td class="hits">2</td><td class="code"><pre>  void reset() {</pre></td></tr>
+<tr class="hit"><td class="ln">30</td><td class="hits">2</td><td class="code"><pre>    _count = 0;</pre></td></tr>
+<tr class="hit"><td class="ln">31</td><td class="hits">2</td><td class="code"><pre>    _label = &#39;Estado inicial&#39;;</pre></td></tr>
+<tr class="hit"><td class="ln">32</td><td class="hits">2</td><td class="code"><pre>    notifyListeners();</pre></td></tr>
+<tr class=""><td class="ln">33</td><td class="hits"></td><td class="code"><pre>  }</pre></td></tr>
+<tr class=""><td class="ln">34</td><td class="hits"></td><td class="code"><pre>}</pre></td></tr>
+<tr class=""><td class="ln">35</td><td class="hits"></td><td class="code"><pre></pre></td></tr>
+<tr class=""><td class="ln">36</td><td class="hits"></td><td class="code"><pre>&#47;&#47;&#47; Non-reactive page-scoped resource implementing [Disposable].</pre></td></tr>
+<tr class=""><td class="ln">37</td><td class="hits"></td><td class="code"><pre>&#47;&#47;&#47;</pre></td></tr>
+<tr class=""><td class="ln">38</td><td class="hits"></td><td class="code"><pre>&#47;&#47;&#47; Registered with `s.add&lt;PageResource&gt;(PageResource.new)` and cleaned up</pre></td></tr>
+<tr class=""><td class="ln">39</td><td class="hits"></td><td class="code"><pre>&#47;&#47;&#47; automatically on route unmount without needing a ChangeNotifier.</pre></td></tr>
+<tr class=""><td class="ln">40</td><td class="hits"></td><td class="code"><pre>class PageResource implements Disposable {</pre></td></tr>
+<tr class="hit"><td class="ln">41</td><td class="hits">6</td><td class="code"><pre>  PageResource(this._session) : resourceId = &#39;res-${++_sequence}&#39; {</pre></td></tr>
+<tr class="hit"><td class="ln">42</td><td class="hits">4</td><td class="code"><pre>    _session.record(</pre></td></tr>
+<tr class=""><td class="ln">43</td><td class="hits"></td><td class="code"><pre>      category: TelemetryCategory.state,</pre></td></tr>
+<tr class="hit"><td class="ln">44</td><td class="hits">4</td><td class="code"><pre>      title: &#39;PageResource montado ($resourceId)&#39;,</pre></td></tr>
+<tr class=""><td class="ln">45</td><td class="hits"></td><td class="code"><pre>      detail: &#39;provide: s.add&lt;PageResource&gt;() vinculado ao ciclo da página&#39;,</pre></td></tr>
+<tr class=""><td class="ln">46</td><td class="hits"></td><td class="code"><pre>    );</pre></td></tr>
+<tr class=""><td class="ln">47</td><td class="hits"></td><td class="code"><pre>  }</pre></td></tr>
+<tr class=""><td class="ln">48</td><td class="hits"></td><td class="code"><pre></pre></td></tr>
+<tr class=""><td class="ln">49</td><td class="hits"></td><td class="code"><pre>  static int _sequence = 0;</pre></td></tr>
+<tr class=""><td class="ln">50</td><td class="hits"></td><td class="code"><pre></pre></td></tr>
+<tr class=""><td class="ln">51</td><td class="hits"></td><td class="code"><pre>  final SandboxSessionService _session;</pre></td></tr>
+<tr class=""><td class="ln">52</td><td class="hits"></td><td class="code"><pre>  final String resourceId;</pre></td></tr>
+<tr class=""><td class="ln">53</td><td class="hits"></td><td class="code"><pre>  bool disposed = false;</pre></td></tr>
+<tr class=""><td class="ln">54</td><td class="hits"></td><td class="code"><pre></pre></td></tr>
+<tr class="hit"><td class="ln">55</td><td class="hits">2</td><td class="code"><pre>  @override</pre></td></tr>
+<tr class=""><td class="ln">56</td><td class="hits"></td><td class="code"><pre>  void dispose() {</pre></td></tr>
+<tr class="hit"><td class="ln">57</td><td class="hits">2</td><td class="code"><pre>    disposed = true;</pre></td></tr>
+<tr class="hit"><td class="ln">58</td><td class="hits">4</td><td class="code"><pre>    _session.record(</pre></td></tr>
+<tr class=""><td class="ln">59</td><td class="hits"></td><td class="code"><pre>      category: TelemetryCategory.diDispose,</pre></td></tr>
+<tr class="hit"><td class="ln">60</td><td class="hits">4</td><td class="code"><pre>      title: &#39;PageResource descartado ($resourceId)&#39;,</pre></td></tr>
+<tr class=""><td class="ln">61</td><td class="hits"></td><td class="code"><pre>      detail: &#39;dispose() chamado automaticamente ao desmontar &#47;guide&#47;state&#39;,</pre></td></tr>
+<tr class=""><td class="ln">62</td><td class="hits"></td><td class="code"><pre>    );</pre></td></tr>
+<tr class=""><td class="ln">63</td><td class="hits"></td><td class="code"><pre>  }</pre></td></tr>
+<tr class=""><td class="ln">64</td><td class="hits"></td><td class="code"><pre>}</pre></td></tr>
 </table>
 </body>
 </html>

@@ -21,11 +21,11 @@ class CatalogDetailsPage extends StatelessWidget {
         borderRadius: BorderRadius.circular(14),
         side: BorderSide(color: scheme.primary.withValues(alpha: 0.4)),
       ),
-      child: Padding(
+      child: SingleChildScrollView(
         padding: const EdgeInsets.all(18),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
-          mainAxisAlignment: MainAxisAlignment.center,
+          mainAxisSize: MainAxisSize.min,
           children: [
             const StatusBadge(
               label: 'Rota Filha Aninhada (Inner RouterOutlet)',

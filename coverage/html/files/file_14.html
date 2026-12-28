@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8" />
-  <title>lib&#47;core&#47;models&#47;catalog_item.dart — Cobertura</title>
+  <title>lib&#47;features&#47;catalog&#47;catalog_module.dart — Cobertura</title>
   <style>
     body { font-family: system-ui, -apple-system, sans-serif; background:#090f1d; color:#e2e8f0; margin:0; padding:20px; }
     a { color:#38bdf8; text-decoration:none; }
@@ -18,76 +18,34 @@
 </head>
 <body>
   <a href="../index.html">← Voltar ao resumo</a>
-  <h2>lib&#47;core&#47;models&#47;catalog_item.dart</h2>
-  <div class="meta">100.0% (7/7 linhas)</div>
-  <table><tr class=""><td class="ln">1</td><td class="hits"></td><td class="code"><pre>class CatalogItem {</pre></td></tr>
-<tr class="hit"><td class="ln">2</td><td class="hits">1</td><td class="code"><pre>  const CatalogItem({</pre></td></tr>
-<tr class=""><td class="ln">3</td><td class="hits"></td><td class="code"><pre>    required this.id,</pre></td></tr>
-<tr class=""><td class="ln">4</td><td class="hits"></td><td class="code"><pre>    required this.name,</pre></td></tr>
-<tr class=""><td class="ln">5</td><td class="hits"></td><td class="code"><pre>    required this.category,</pre></td></tr>
-<tr class=""><td class="ln">6</td><td class="hits"></td><td class="code"><pre>    required this.priceBrl,</pre></td></tr>
-<tr class=""><td class="ln">7</td><td class="hits"></td><td class="code"><pre>    required this.priceUsd,</pre></td></tr>
-<tr class=""><td class="ln">8</td><td class="hits"></td><td class="code"><pre>    required this.summary,</pre></td></tr>
-<tr class=""><td class="ln">9</td><td class="hits"></td><td class="code"><pre>    required this.specs,</pre></td></tr>
-<tr class=""><td class="ln">10</td><td class="hits"></td><td class="code"><pre>  });</pre></td></tr>
-<tr class=""><td class="ln">11</td><td class="hits"></td><td class="code"><pre></pre></td></tr>
-<tr class=""><td class="ln">12</td><td class="hits"></td><td class="code"><pre>  final String id;</pre></td></tr>
-<tr class=""><td class="ln">13</td><td class="hits"></td><td class="code"><pre>  final String name;</pre></td></tr>
-<tr class=""><td class="ln">14</td><td class="hits"></td><td class="code"><pre>  final String category;</pre></td></tr>
-<tr class=""><td class="ln">15</td><td class="hits"></td><td class="code"><pre>  final double priceBrl;</pre></td></tr>
-<tr class=""><td class="ln">16</td><td class="hits"></td><td class="code"><pre>  final double priceUsd;</pre></td></tr>
-<tr class=""><td class="ln">17</td><td class="hits"></td><td class="code"><pre>  final String summary;</pre></td></tr>
-<tr class=""><td class="ln">18</td><td class="hits"></td><td class="code"><pre>  final List&lt;String&gt; specs;</pre></td></tr>
-<tr class=""><td class="ln">19</td><td class="hits"></td><td class="code"><pre></pre></td></tr>
-<tr class="hit"><td class="ln">20</td><td class="hits">2</td><td class="code"><pre>  double priceFor(String currency) =&gt;</pre></td></tr>
-<tr class="hit"><td class="ln">21</td><td class="hits">8</td><td class="code"><pre>      currency.toUpperCase() == &#39;USD&#39; ? priceUsd : priceBrl;</pre></td></tr>
-<tr class=""><td class="ln">22</td><td class="hits"></td><td class="code"><pre></pre></td></tr>
-<tr class="hit"><td class="ln">23</td><td class="hits">2</td><td class="code"><pre>  String formattedPrice(String currency) {</pre></td></tr>
-<tr class="hit"><td class="ln">24</td><td class="hits">4</td><td class="code"><pre>    final isUsd = currency.toUpperCase() == &#39;USD&#39;;</pre></td></tr>
-<tr class="hit"><td class="ln">25</td><td class="hits">4</td><td class="code"><pre>    final value = priceFor(currency).toStringAsFixed(2);</pre></td></tr>
-<tr class="hit"><td class="ln">26</td><td class="hits">6</td><td class="code"><pre>    return isUsd ? &#39;US\$ $value&#39; : &#39;R\$ ${value.replaceAll(&#39;.&#39;, &#39;,&#39;)}&#39;;</pre></td></tr>
-<tr class=""><td class="ln">27</td><td class="hits"></td><td class="code"><pre>  }</pre></td></tr>
-<tr class=""><td class="ln">28</td><td class="hits"></td><td class="code"><pre>}</pre></td></tr>
-<tr class=""><td class="ln">29</td><td class="hits"></td><td class="code"><pre></pre></td></tr>
-<tr class=""><td class="ln">30</td><td class="hits"></td><td class="code"><pre>const List&lt;CatalogItem&gt; sampleCatalogItems = [</pre></td></tr>
-<tr class=""><td class="ln">31</td><td class="hits"></td><td class="code"><pre>  CatalogItem(</pre></td></tr>
-<tr class=""><td class="ln">32</td><td class="hits"></td><td class="code"><pre>    id: &#39;1&#39;,</pre></td></tr>
-<tr class=""><td class="ln">33</td><td class="hits"></td><td class="code"><pre>    name: &#39;Notebook Dev Pro 16&#39;,</pre></td></tr>
-<tr class=""><td class="ln">34</td><td class="hits"></td><td class="code"><pre>    category: &#39;Computadores&#39;,</pre></td></tr>
-<tr class=""><td class="ln">35</td><td class="hits"></td><td class="code"><pre>    priceBrl: 8499.90,</pre></td></tr>
-<tr class=""><td class="ln">36</td><td class="hits"></td><td class="code"><pre>    priceUsd: 1699.90,</pre></td></tr>
-<tr class=""><td class="ln">37</td><td class="hits"></td><td class="code"><pre>    summary: &#39;Item fictício de catálogo usado para demonstrar path params (:id), query params (?currency) e RouterOutlet aninhado.&#39;,</pre></td></tr>
-<tr class=""><td class="ln">38</td><td class="hits"></td><td class="code"><pre>    specs: [</pre></td></tr>
-<tr class=""><td class="ln">39</td><td class="hits"></td><td class="code"><pre>      &#39;32 GB RAM&#39;,</pre></td></tr>
-<tr class=""><td class="ln">40</td><td class="hits"></td><td class="code"><pre>      &#39;SSD NVMe 1 TB&#39;,</pre></td></tr>
-<tr class=""><td class="ln">41</td><td class="hits"></td><td class="code"><pre>      &#39;Tela 16 pol. QHD&#39;,</pre></td></tr>
-<tr class=""><td class="ln">42</td><td class="hits"></td><td class="code"><pre>      &#39;Teclado Retroiluminado&#39;,</pre></td></tr>
-<tr class=""><td class="ln">43</td><td class="hits"></td><td class="code"><pre>    ],</pre></td></tr>
-<tr class=""><td class="ln">44</td><td class="hits"></td><td class="code"><pre>  ),</pre></td></tr>
-<tr class=""><td class="ln">45</td><td class="hits"></td><td class="code"><pre>  CatalogItem(</pre></td></tr>
-<tr class=""><td class="ln">46</td><td class="hits"></td><td class="code"><pre>    id: &#39;2&#39;,</pre></td></tr>
-<tr class=""><td class="ln">47</td><td class="hits"></td><td class="code"><pre>    name: &#39;Monitor Ultrawide 34 QHD&#39;,</pre></td></tr>
-<tr class=""><td class="ln">48</td><td class="hits"></td><td class="code"><pre>    category: &#39;Monitores&#39;,</pre></td></tr>
-<tr class=""><td class="ln">49</td><td class="hits"></td><td class="code"><pre>    priceBrl: 2899.00,</pre></td></tr>
-<tr class=""><td class="ln">50</td><td class="hits"></td><td class="code"><pre>    priceUsd: 579.00,</pre></td></tr>
-<tr class=""><td class="ln">51</td><td class="hits"></td><td class="code"><pre>    summary: &#39;Item fictício de catálogo usado para demonstrar troca de parâmetros sem desmontar o shell.&#39;,</pre></td></tr>
-<tr class=""><td class="ln">52</td><td class="hits"></td><td class="code"><pre>    specs: [&#39;3440 × 1440 px&#39;, &#39;144 Hz IPS&#39;, &#39;USB-C 90 W&#39;, &#39;Suporte Ergonômico&#39;],</pre></td></tr>
-<tr class=""><td class="ln">53</td><td class="hits"></td><td class="code"><pre>  ),</pre></td></tr>
-<tr class=""><td class="ln">54</td><td class="hits"></td><td class="code"><pre>  CatalogItem(</pre></td></tr>
-<tr class=""><td class="ln">55</td><td class="hits"></td><td class="code"><pre>    id: &#39;3&#39;,</pre></td></tr>
-<tr class=""><td class="ln">56</td><td class="hits"></td><td class="code"><pre>    name: &#39;Teclado Mecânico Low-Profile&#39;,</pre></td></tr>
-<tr class=""><td class="ln">57</td><td class="hits"></td><td class="code"><pre>    category: &#39;Periféricos&#39;,</pre></td></tr>
-<tr class=""><td class="ln">58</td><td class="hits"></td><td class="code"><pre>    priceBrl: 649.50,</pre></td></tr>
-<tr class=""><td class="ln">59</td><td class="hits"></td><td class="code"><pre>    priceUsd: 129.90,</pre></td></tr>
-<tr class=""><td class="ln">60</td><td class="hits"></td><td class="code"><pre>    summary: &#39;Item fictício de catálogo usado para testar rotas filhas (&#47;details) e resolução upward do CoreModule.&#39;,</pre></td></tr>
-<tr class=""><td class="ln">61</td><td class="hits"></td><td class="code"><pre>    specs: [</pre></td></tr>
-<tr class=""><td class="ln">62</td><td class="hits"></td><td class="code"><pre>      &#39;Switches Táteis&#39;,</pre></td></tr>
-<tr class=""><td class="ln">63</td><td class="hits"></td><td class="code"><pre>      &#39;Layout ABNT2&#39;,</pre></td></tr>
-<tr class=""><td class="ln">64</td><td class="hits"></td><td class="code"><pre>      &#39;Bluetooth + USB-C&#39;,</pre></td></tr>
-<tr class=""><td class="ln">65</td><td class="hits"></td><td class="code"><pre>      &#39;Chassi em Alumínio&#39;,</pre></td></tr>
-<tr class=""><td class="ln">66</td><td class="hits"></td><td class="code"><pre>    ],</pre></td></tr>
-<tr class=""><td class="ln">67</td><td class="hits"></td><td class="code"><pre>  ),</pre></td></tr>
-<tr class=""><td class="ln">68</td><td class="hits"></td><td class="code"><pre>];</pre></td></tr>
+  <h2>lib&#47;features&#47;catalog&#47;catalog_module.dart</h2>
+  <div class="meta">100.0% (8/8 linhas)</div>
+  <table><tr class=""><td class="ln">1</td><td class="hits"></td><td class="code"><pre>import &#39;package:flutter_modular&#47;flutter_modular.dart&#39;;</pre></td></tr>
+<tr class=""><td class="ln">2</td><td class="hits"></td><td class="code"><pre></pre></td></tr>
+<tr class=""><td class="ln">3</td><td class="hits"></td><td class="code"><pre>import &#39;catalog_details_page.dart&#39;;</pre></td></tr>
+<tr class=""><td class="ln">4</td><td class="hits"></td><td class="code"><pre>import &#39;catalog_page.dart&#39;;</pre></td></tr>
+<tr class=""><td class="ln">5</td><td class="hits"></td><td class="code"><pre></pre></td></tr>
+<tr class=""><td class="ln">6</td><td class="hits"></td><td class="code"><pre>&#47;&#47;&#47; Feature module mounted at `&#47;catalog` inside `&#47;guide`.</pre></td></tr>
+<tr class=""><td class="ln">7</td><td class="hits"></td><td class="code"><pre>&#47;&#47;&#47;</pre></td></tr>
+<tr class=""><td class="ln">8</td><td class="hits"></td><td class="code"><pre>&#47;&#47;&#47; Demonstrates dynamic path params (`:id`), query strings (`?currency=USD`),</pre></td></tr>
+<tr class=""><td class="ln">9</td><td class="hits"></td><td class="code"><pre>&#47;&#47;&#47; and nested child routes rendered inside a child [RouterOutlet].</pre></td></tr>
+<tr class="hit"><td class="ln">10</td><td class="hits">6</td><td class="code"><pre>final Module catalogModule = createModule(</pre></td></tr>
+<tr class=""><td class="ln">11</td><td class="hits"></td><td class="code"><pre>  path: &#39;&#47;catalog&#39;,</pre></td></tr>
+<tr class="hit"><td class="ln">12</td><td class="hits">2</td><td class="code"><pre>  register: (c) {</pre></td></tr>
+<tr class="hit"><td class="ln">13</td><td class="hits">2</td><td class="code"><pre>    c.route(</pre></td></tr>
+<tr class=""><td class="ln">14</td><td class="hits"></td><td class="code"><pre>      &#39;&#47;:id&#39;,</pre></td></tr>
+<tr class="hit"><td class="ln">15</td><td class="hits">2</td><td class="code"><pre>      child: (ctx, state) =&gt; CatalogPage(routeState: state),</pre></td></tr>
+<tr class="hit"><td class="ln">16</td><td class="hits">2</td><td class="code"><pre>      children: (c) {</pre></td></tr>
+<tr class="hit"><td class="ln">17</td><td class="hits">2</td><td class="code"><pre>        c.route(</pre></td></tr>
+<tr class=""><td class="ln">18</td><td class="hits"></td><td class="code"><pre>          &#39;&#47;details&#39;,</pre></td></tr>
+<tr class=""><td class="ln">19</td><td class="hits"></td><td class="code"><pre>          transition: TransitionType.fade,</pre></td></tr>
+<tr class="hit"><td class="ln">20</td><td class="hits">1</td><td class="code"><pre>          child: (ctx, state) =&gt;</pre></td></tr>
+<tr class="hit"><td class="ln">21</td><td class="hits">3</td><td class="code"><pre>              CatalogDetailsPage(itemId: state.params[&#39;id&#39;] ?? &#39;1&#39;),</pre></td></tr>
+<tr class=""><td class="ln">22</td><td class="hits"></td><td class="code"><pre>        );</pre></td></tr>
+<tr class=""><td class="ln">23</td><td class="hits"></td><td class="code"><pre>      },</pre></td></tr>
+<tr class=""><td class="ln">24</td><td class="hits"></td><td class="code"><pre>    );</pre></td></tr>
+<tr class=""><td class="ln">25</td><td class="hits"></td><td class="code"><pre>  },</pre></td></tr>
+<tr class=""><td class="ln">26</td><td class="hits"></td><td class="code"><pre>);</pre></td></tr>
 </table>
 </body>
 </html>

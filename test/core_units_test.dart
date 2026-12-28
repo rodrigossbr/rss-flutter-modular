@@ -73,6 +73,14 @@ void main() {
 
       session.clearEvents();
       expect(session.events, isEmpty);
+
+      session.dispose();
+      // Recording after dispose safely ignores notifications.
+      session.record(
+        category: TelemetryCategory.state,
+        title: 'Post-dispose',
+        detail: 'safe',
+      );
     });
 
     test('ThemeController persists and restores dark/light modes', () async {

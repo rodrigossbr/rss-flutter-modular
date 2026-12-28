@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8" />
-  <title>lib&#47;core&#47;utils&#47;url_launcher_stub.dart — Cobertura</title>
+  <title>lib&#47;shared&#47;widgets&#47;code_snippet_card.dart — Cobertura</title>
   <style>
     body { font-family: system-ui, -apple-system, sans-serif; background:#090f1d; color:#e2e8f0; margin:0; padding:20px; }
     a { color:#38bdf8; text-decoration:none; }
@@ -18,10 +18,132 @@
 </head>
 <body>
   <a href="../index.html">← Voltar ao resumo</a>
-  <h2>lib&#47;core&#47;utils&#47;url_launcher_stub.dart</h2>
-  <div class="meta">100.0% (1/1 linhas)</div>
-  <table><tr class=""><td class="ln">1</td><td class="hits"></td><td class="code"><pre>&#47;&#47;&#47; No-op external URL launcher on non-web targets (e.g. VM unit&#47;widget tests).</pre></td></tr>
-<tr class="hit"><td class="ln">2</td><td class="hits">1</td><td class="code"><pre>void openExternalUrl(String url) {}</pre></td></tr>
+  <h2>lib&#47;shared&#47;widgets&#47;code_snippet_card.dart</h2>
+  <div class="meta">100.0% (39/39 linhas)</div>
+  <table><tr class=""><td class="ln">1</td><td class="hits"></td><td class="code"><pre>import &#39;package:flutter&#47;services.dart&#39;;</pre></td></tr>
+<tr class=""><td class="ln">2</td><td class="hits"></td><td class="code"><pre>import &#39;package:material_ui&#47;material_ui.dart&#39;;</pre></td></tr>
+<tr class=""><td class="ln">3</td><td class="hits"></td><td class="code"><pre></pre></td></tr>
+<tr class=""><td class="ln">4</td><td class="hits"></td><td class="code"><pre>class CodeSnippetCard extends StatefulWidget {</pre></td></tr>
+<tr class="hit"><td class="ln">5</td><td class="hits">1</td><td class="code"><pre>  const CodeSnippetCard({</pre></td></tr>
+<tr class=""><td class="ln">6</td><td class="hits"></td><td class="code"><pre>    super.key,</pre></td></tr>
+<tr class=""><td class="ln">7</td><td class="hits"></td><td class="code"><pre>    required this.title,</pre></td></tr>
+<tr class=""><td class="ln">8</td><td class="hits"></td><td class="code"><pre>    required this.code,</pre></td></tr>
+<tr class=""><td class="ln">9</td><td class="hits"></td><td class="code"><pre>    this.language = &#39;dart&#39;,</pre></td></tr>
+<tr class=""><td class="ln">10</td><td class="hits"></td><td class="code"><pre>  });</pre></td></tr>
+<tr class=""><td class="ln">11</td><td class="hits"></td><td class="code"><pre></pre></td></tr>
+<tr class=""><td class="ln">12</td><td class="hits"></td><td class="code"><pre>  final String title;</pre></td></tr>
+<tr class=""><td class="ln">13</td><td class="hits"></td><td class="code"><pre>  final String code;</pre></td></tr>
+<tr class=""><td class="ln">14</td><td class="hits"></td><td class="code"><pre>  final String language;</pre></td></tr>
+<tr class=""><td class="ln">15</td><td class="hits"></td><td class="code"><pre></pre></td></tr>
+<tr class="hit"><td class="ln">16</td><td class="hits">1</td><td class="code"><pre>  @override</pre></td></tr>
+<tr class="hit"><td class="ln">17</td><td class="hits">1</td><td class="code"><pre>  State&lt;CodeSnippetCard&gt; createState() =&gt; _CodeSnippetCardState();</pre></td></tr>
+<tr class=""><td class="ln">18</td><td class="hits"></td><td class="code"><pre>}</pre></td></tr>
+<tr class=""><td class="ln">19</td><td class="hits"></td><td class="code"><pre></pre></td></tr>
+<tr class=""><td class="ln">20</td><td class="hits"></td><td class="code"><pre>class _CodeSnippetCardState extends State&lt;CodeSnippetCard&gt; {</pre></td></tr>
+<tr class=""><td class="ln">21</td><td class="hits"></td><td class="code"><pre>  bool _copied = false;</pre></td></tr>
+<tr class=""><td class="ln">22</td><td class="hits"></td><td class="code"><pre></pre></td></tr>
+<tr class="hit"><td class="ln">23</td><td class="hits">1</td><td class="code"><pre>  Future&lt;void&gt; _copyCode() async {</pre></td></tr>
+<tr class="hit"><td class="ln">24</td><td class="hits">4</td><td class="code"><pre>    await Clipboard.setData(ClipboardData(text: widget.code));</pre></td></tr>
+<tr class="hit"><td class="ln">25</td><td class="hits">1</td><td class="code"><pre>    if (!mounted) return;</pre></td></tr>
+<tr class="hit"><td class="ln">26</td><td class="hits">3</td><td class="code"><pre>    setState(() =&gt; _copied = true);</pre></td></tr>
+<tr class="hit"><td class="ln">27</td><td class="hits">2</td><td class="code"><pre>    Future&lt;void&gt;.delayed(const Duration(seconds: 2), () {</pre></td></tr>
+<tr class="hit"><td class="ln">28</td><td class="hits">4</td><td class="code"><pre>      if (mounted) setState(() =&gt; _copied = false);</pre></td></tr>
+<tr class=""><td class="ln">29</td><td class="hits"></td><td class="code"><pre>    });</pre></td></tr>
+<tr class=""><td class="ln">30</td><td class="hits"></td><td class="code"><pre>  }</pre></td></tr>
+<tr class=""><td class="ln">31</td><td class="hits"></td><td class="code"><pre></pre></td></tr>
+<tr class="hit"><td class="ln">32</td><td class="hits">1</td><td class="code"><pre>  @override</pre></td></tr>
+<tr class=""><td class="ln">33</td><td class="hits"></td><td class="code"><pre>  Widget build(BuildContext context) {</pre></td></tr>
+<tr class="hit"><td class="ln">34</td><td class="hits">1</td><td class="code"><pre>    return Container(</pre></td></tr>
+<tr class="hit"><td class="ln">35</td><td class="hits">1</td><td class="code"><pre>      decoration: BoxDecoration(</pre></td></tr>
+<tr class=""><td class="ln">36</td><td class="hits"></td><td class="code"><pre>        color: const Color(0xFF080E1C),</pre></td></tr>
+<tr class="hit"><td class="ln">37</td><td class="hits">1</td><td class="code"><pre>        borderRadius: BorderRadius.circular(12),</pre></td></tr>
+<tr class="hit"><td class="ln">38</td><td class="hits">1</td><td class="code"><pre>        border: Border.all(color: const Color(0xFF23334F)),</pre></td></tr>
+<tr class=""><td class="ln">39</td><td class="hits"></td><td class="code"><pre>      ),</pre></td></tr>
+<tr class="hit"><td class="ln">40</td><td class="hits">1</td><td class="code"><pre>      child: Column(</pre></td></tr>
+<tr class=""><td class="ln">41</td><td class="hits"></td><td class="code"><pre>        crossAxisAlignment: CrossAxisAlignment.stretch,</pre></td></tr>
+<tr class="hit"><td class="ln">42</td><td class="hits">1</td><td class="code"><pre>        children: [</pre></td></tr>
+<tr class="hit"><td class="ln">43</td><td class="hits">1</td><td class="code"><pre>          Container(</pre></td></tr>
+<tr class=""><td class="ln">44</td><td class="hits"></td><td class="code"><pre>            padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),</pre></td></tr>
+<tr class=""><td class="ln">45</td><td class="hits"></td><td class="code"><pre>            decoration: const BoxDecoration(</pre></td></tr>
+<tr class=""><td class="ln">46</td><td class="hits"></td><td class="code"><pre>              color: Color(0xFF0F172A),</pre></td></tr>
+<tr class=""><td class="ln">47</td><td class="hits"></td><td class="code"><pre>              borderRadius: BorderRadius.vertical(top: Radius.circular(11)),</pre></td></tr>
+<tr class=""><td class="ln">48</td><td class="hits"></td><td class="code"><pre>              border: Border(bottom: BorderSide(color: Color(0xFF23334F))),</pre></td></tr>
+<tr class=""><td class="ln">49</td><td class="hits"></td><td class="code"><pre>            ),</pre></td></tr>
+<tr class="hit"><td class="ln">50</td><td class="hits">1</td><td class="code"><pre>            child: Row(</pre></td></tr>
+<tr class="hit"><td class="ln">51</td><td class="hits">1</td><td class="code"><pre>              children: [</pre></td></tr>
+<tr class="hit"><td class="ln">52</td><td class="hits">1</td><td class="code"><pre>                Container(</pre></td></tr>
+<tr class=""><td class="ln">53</td><td class="hits"></td><td class="code"><pre>                  padding: const EdgeInsets.symmetric(</pre></td></tr>
+<tr class=""><td class="ln">54</td><td class="hits"></td><td class="code"><pre>                    horizontal: 7,</pre></td></tr>
+<tr class=""><td class="ln">55</td><td class="hits"></td><td class="code"><pre>                    vertical: 2,</pre></td></tr>
+<tr class=""><td class="ln">56</td><td class="hits"></td><td class="code"><pre>                  ),</pre></td></tr>
+<tr class="hit"><td class="ln">57</td><td class="hits">1</td><td class="code"><pre>                  decoration: BoxDecoration(</pre></td></tr>
+<tr class="hit"><td class="ln">58</td><td class="hits">1</td><td class="code"><pre>                    color: const Color(0xFF0EA5E9).withValues(alpha: 0.16),</pre></td></tr>
+<tr class="hit"><td class="ln">59</td><td class="hits">1</td><td class="code"><pre>                    borderRadius: BorderRadius.circular(5),</pre></td></tr>
+<tr class=""><td class="ln">60</td><td class="hits"></td><td class="code"><pre>                  ),</pre></td></tr>
+<tr class="hit"><td class="ln">61</td><td class="hits">1</td><td class="code"><pre>                  child: Text(</pre></td></tr>
+<tr class="hit"><td class="ln">62</td><td class="hits">2</td><td class="code"><pre>                    widget.language,</pre></td></tr>
+<tr class=""><td class="ln">63</td><td class="hits"></td><td class="code"><pre>                    style: const TextStyle(</pre></td></tr>
+<tr class=""><td class="ln">64</td><td class="hits"></td><td class="code"><pre>                      fontFamily: &#39;monospace&#39;,</pre></td></tr>
+<tr class=""><td class="ln">65</td><td class="hits"></td><td class="code"><pre>                      fontSize: 11,</pre></td></tr>
+<tr class=""><td class="ln">66</td><td class="hits"></td><td class="code"><pre>                      fontWeight: FontWeight.w700,</pre></td></tr>
+<tr class=""><td class="ln">67</td><td class="hits"></td><td class="code"><pre>                      color: Color(0xFF38BDF8),</pre></td></tr>
+<tr class=""><td class="ln">68</td><td class="hits"></td><td class="code"><pre>                    ),</pre></td></tr>
+<tr class=""><td class="ln">69</td><td class="hits"></td><td class="code"><pre>                  ),</pre></td></tr>
+<tr class=""><td class="ln">70</td><td class="hits"></td><td class="code"><pre>                ),</pre></td></tr>
+<tr class=""><td class="ln">71</td><td class="hits"></td><td class="code"><pre>                const SizedBox(width: 10),</pre></td></tr>
+<tr class="hit"><td class="ln">72</td><td class="hits">1</td><td class="code"><pre>                Expanded(</pre></td></tr>
+<tr class="hit"><td class="ln">73</td><td class="hits">1</td><td class="code"><pre>                  child: Text(</pre></td></tr>
+<tr class="hit"><td class="ln">74</td><td class="hits">2</td><td class="code"><pre>                    widget.title,</pre></td></tr>
+<tr class=""><td class="ln">75</td><td class="hits"></td><td class="code"><pre>                    overflow: TextOverflow.ellipsis,</pre></td></tr>
+<tr class=""><td class="ln">76</td><td class="hits"></td><td class="code"><pre>                    style: const TextStyle(</pre></td></tr>
+<tr class=""><td class="ln">77</td><td class="hits"></td><td class="code"><pre>                      fontSize: 12,</pre></td></tr>
+<tr class=""><td class="ln">78</td><td class="hits"></td><td class="code"><pre>                      fontWeight: FontWeight.w600,</pre></td></tr>
+<tr class=""><td class="ln">79</td><td class="hits"></td><td class="code"><pre>                      color: Color(0xFFCBD5E1),</pre></td></tr>
+<tr class=""><td class="ln">80</td><td class="hits"></td><td class="code"><pre>                    ),</pre></td></tr>
+<tr class=""><td class="ln">81</td><td class="hits"></td><td class="code"><pre>                  ),</pre></td></tr>
+<tr class=""><td class="ln">82</td><td class="hits"></td><td class="code"><pre>                ),</pre></td></tr>
+<tr class="hit"><td class="ln">83</td><td class="hits">1</td><td class="code"><pre>                TextButton.icon(</pre></td></tr>
+<tr class="hit"><td class="ln">84</td><td class="hits">1</td><td class="code"><pre>                  onPressed: _copyCode,</pre></td></tr>
+<tr class="hit"><td class="ln">85</td><td class="hits">1</td><td class="code"><pre>                  style: TextButton.styleFrom(</pre></td></tr>
+<tr class="hit"><td class="ln">86</td><td class="hits">1</td><td class="code"><pre>                    foregroundColor: _copied</pre></td></tr>
+<tr class=""><td class="ln">87</td><td class="hits"></td><td class="code"><pre>                        ? const Color(0xFF34D399)</pre></td></tr>
+<tr class=""><td class="ln">88</td><td class="hits"></td><td class="code"><pre>                        : const Color(0xFF94A3B8),</pre></td></tr>
+<tr class=""><td class="ln">89</td><td class="hits"></td><td class="code"><pre>                    visualDensity: VisualDensity.compact,</pre></td></tr>
+<tr class=""><td class="ln">90</td><td class="hits"></td><td class="code"><pre>                    padding: const EdgeInsets.symmetric(</pre></td></tr>
+<tr class=""><td class="ln">91</td><td class="hits"></td><td class="code"><pre>                      horizontal: 10,</pre></td></tr>
+<tr class=""><td class="ln">92</td><td class="hits"></td><td class="code"><pre>                      vertical: 4,</pre></td></tr>
+<tr class=""><td class="ln">93</td><td class="hits"></td><td class="code"><pre>                    ),</pre></td></tr>
+<tr class=""><td class="ln">94</td><td class="hits"></td><td class="code"><pre>                  ),</pre></td></tr>
+<tr class="hit"><td class="ln">95</td><td class="hits">1</td><td class="code"><pre>                  icon: Icon(</pre></td></tr>
+<tr class="hit"><td class="ln">96</td><td class="hits">1</td><td class="code"><pre>                    _copied ? Icons.check_rounded : Icons.copy_rounded,</pre></td></tr>
+<tr class=""><td class="ln">97</td><td class="hits"></td><td class="code"><pre>                    size: 15,</pre></td></tr>
+<tr class=""><td class="ln">98</td><td class="hits"></td><td class="code"><pre>                  ),</pre></td></tr>
+<tr class="hit"><td class="ln">99</td><td class="hits">1</td><td class="code"><pre>                  label: Text(</pre></td></tr>
+<tr class="hit"><td class="ln">100</td><td class="hits">1</td><td class="code"><pre>                    _copied ? &#39;Copiado!&#39; : &#39;Copiar&#39;,</pre></td></tr>
+<tr class=""><td class="ln">101</td><td class="hits"></td><td class="code"><pre>                    style: const TextStyle(fontSize: 12),</pre></td></tr>
+<tr class=""><td class="ln">102</td><td class="hits"></td><td class="code"><pre>                  ),</pre></td></tr>
+<tr class=""><td class="ln">103</td><td class="hits"></td><td class="code"><pre>                ),</pre></td></tr>
+<tr class=""><td class="ln">104</td><td class="hits"></td><td class="code"><pre>              ],</pre></td></tr>
+<tr class=""><td class="ln">105</td><td class="hits"></td><td class="code"><pre>            ),</pre></td></tr>
+<tr class=""><td class="ln">106</td><td class="hits"></td><td class="code"><pre>          ),</pre></td></tr>
+<tr class="hit"><td class="ln">107</td><td class="hits">1</td><td class="code"><pre>          SingleChildScrollView(</pre></td></tr>
+<tr class=""><td class="ln">108</td><td class="hits"></td><td class="code"><pre>            scrollDirection: Axis.horizontal,</pre></td></tr>
+<tr class=""><td class="ln">109</td><td class="hits"></td><td class="code"><pre>            padding: const EdgeInsets.all(14),</pre></td></tr>
+<tr class="hit"><td class="ln">110</td><td class="hits">1</td><td class="code"><pre>            child: SelectableText(</pre></td></tr>
+<tr class="hit"><td class="ln">111</td><td class="hits">2</td><td class="code"><pre>              widget.code,</pre></td></tr>
+<tr class=""><td class="ln">112</td><td class="hits"></td><td class="code"><pre>              style: const TextStyle(</pre></td></tr>
+<tr class=""><td class="ln">113</td><td class="hits"></td><td class="code"><pre>                fontFamily: &#39;monospace&#39;,</pre></td></tr>
+<tr class=""><td class="ln">114</td><td class="hits"></td><td class="code"><pre>                fontSize: 12.5,</pre></td></tr>
+<tr class=""><td class="ln">115</td><td class="hits"></td><td class="code"><pre>                height: 1.55,</pre></td></tr>
+<tr class=""><td class="ln">116</td><td class="hits"></td><td class="code"><pre>                color: Color(0xFFE2E8F0),</pre></td></tr>
+<tr class=""><td class="ln">117</td><td class="hits"></td><td class="code"><pre>              ),</pre></td></tr>
+<tr class=""><td class="ln">118</td><td class="hits"></td><td class="code"><pre>            ),</pre></td></tr>
+<tr class=""><td class="ln">119</td><td class="hits"></td><td class="code"><pre>          ),</pre></td></tr>
+<tr class=""><td class="ln">120</td><td class="hits"></td><td class="code"><pre>        ],</pre></td></tr>
+<tr class=""><td class="ln">121</td><td class="hits"></td><td class="code"><pre>      ),</pre></td></tr>
+<tr class=""><td class="ln">122</td><td class="hits"></td><td class="code"><pre>    );</pre></td></tr>
+<tr class=""><td class="ln">123</td><td class="hits"></td><td class="code"><pre>  }</pre></td></tr>
+<tr class=""><td class="ln">124</td><td class="hits"></td><td class="code"><pre>}</pre></td></tr>
 </table>
 </body>
 </html>

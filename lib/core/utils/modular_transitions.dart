@@ -2,9 +2,7 @@ import 'package:flutter_modular/flutter_modular.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// Reusable [CustomTransition] presets for Flutter Modular v7 routes.
-class ModularTransitions {
-  const ModularTransitions._();
-
+abstract final class ModularTransitions {
   static final PageTransition slideFromRight = CustomTransition(
     duration: const Duration(milliseconds: 240),
     transitionsBuilder: (context, animation, secondaryAnimation, child) {

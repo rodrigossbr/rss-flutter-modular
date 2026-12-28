@@ -37,7 +37,7 @@ void main() {
     await tester.pumpWidget(buildRssModularApp(prefs: prefs));
     await tester.pumpAndSettle();
 
-    // 1. Overview page + theme toggle + copy snippet
+    // 1. Overview page + theme toggle + copy snippet + CTA buttons + footer links
     expect(
       find.text('Guia Interativo Avançado de Flutter Modular v7'),
       findsOneWidget,
@@ -47,14 +47,28 @@ void main() {
     await tester.tap(find.byTooltip('Alternar para tema escuro'));
     await tester.pumpAndSettle();
 
+    await tester.tap(find.text('GitHub'));
+    await tester.pump();
+    await tester.tap(find.text('Docs Modular'));
+    await tester.pump();
+    await tester.tap(find.text('Abrir Inspetor'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byTooltip('Fechar inspetor'));
+    await tester.pumpAndSettle();
+
     await tester.ensureVisible(find.text('Copiar').first);
     await tester.tap(find.text('Copiar').first);
     await tester.pump();
     expect(find.text('Copiado!'), findsOneWidget);
     await tester.pump(const Duration(seconds: 3));
 
-    // 2. DI & Lifecycle module (/guide/di) — auto-bind & auto-dispose
-    await tester.tap(find.text('DI & Ciclo de Vida'));
+    // Topic card navigation + sidebar brand header tap
+    await tester.ensureVisible(find.text('DI Modular & Auto-Dispose'));
+    await tester.tap(find.text('DI Modular & Auto-Dispose'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('RSS Flutter Modular'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Começar por DI & Lifecycle'));
     await tester.pumpAndSettle();
     expect(
       find.text('Injeção de Dependência & Ciclo de Vida de Módulos'),
@@ -63,7 +77,16 @@ void main() {
     await tester.tap(find.text('Reutilizar Singleton'));
     await tester.pumpAndSettle();
     expect(find.textContaining('Acessos nesta sessão: 1'), findsOneWidget);
-    await tester.tap(find.text('Resolver Nova Factory'));
+    for (var i = 0; i < 6; i++) {
+      await tester.tap(find.text('Resolver Nova Factory'));
+      await tester.pump();
+    }
+    await tester.tap(find.text('Sair e testar Auto-Dispose'));
+    await tester.pumpAndSettle();
+
+    // Re-enter DI after clearing events to cover empty DI feed state too
+    inject<SandboxSessionService>().clearEvents();
+    await tester.tap(find.text('DI & Ciclo de Vida'));
     await tester.pumpAndSettle();
 
     // 3. Scoped State module (/guide/state) — watch vs select + stream + dispose
@@ -112,11 +135,30 @@ void main() {
     await tester.tap(find.byTooltip('Voltar sem selecionar'));
     await tester.pumpAndSettle();
 
+    // Test navigation shortcut buttons
+    await tester.tap(find.text('Catálogo #3 (/details)'));
+    await tester.pumpAndSettle();
+    expect(find.text('Teclado Mecânico Low-Profile'), findsOneWidget);
+
+    await tester.tap(find.text('Navegação & Transições'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Ir para Route Guards'));
+    await tester.pumpAndSettle();
+    expect(find.text('Route Guards Funcionais & RBAC'), findsOneWidget);
+
+    await tester.tap(find.text('Navegação & Transições'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Catálogo #2 (USD + Highlight)'));
+    await tester.pumpAndSettle();
+    expect(find.text('Monitor Ultrawide 34 QHD'), findsOneWidget);
+
     // 5. Catalog + Nested RouterOutlet (/guide/catalog/1 -> /details)
     await tester.tap(find.text('Parâmetros & Outlet'));
     await tester.pumpAndSettle();
     expect(find.text('Notebook Dev Pro 16'), findsOneWidget);
     expect(find.text('Dados Fictícios de Exemplo'), findsOneWidget);
+    await tester.tap(find.text('Produto #1'));
+    await tester.pumpAndSettle();
 
     await tester.tap(find.text('Produto #2'));
     await tester.pumpAndSettle();
@@ -140,6 +182,17 @@ void main() {
       find.text('Detalhes herdados de /guide/catalog/2/details'),
       findsOneWidget,
     );
+
+    // Open Telemetry Drawer while on a route with both :id params and ?query
+    await tester.tap(find.textContaining('Inspetor ('));
+    await tester.pumpAndSettle();
+    expect(find.text('params: {id: 2}'), findsOneWidget);
+    expect(
+      find.text('query: {currency: USD, highlight: true}'),
+      findsOneWidget,
+    );
+    await tester.tap(find.byTooltip('Fechar inspetor'));
+    await tester.pumpAndSettle();
 
     await tester.tap(find.text('Fechar Rota Filha /details'));
     await tester.pumpAndSettle();
@@ -167,9 +220,23 @@ void main() {
     // Switch to admin -> unlocked!
     await tester.tap(find.text('admin'));
     await tester.pumpAndSettle();
+    await tester.tap(find.text('viewer'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('admin'));
+    await tester.pumpAndSettle();
     await tester.tap(find.text('Testar Navegação para /vault (Guard)'));
     await tester.pumpAndSettle();
     expect(find.text('Acesso autorizado à rota /vault!'), findsOneWidget);
+
+    // Test AppBar back arrow & primary back button on /vault
+    await tester.tap(find.byTooltip('Voltar ao Guia de Guards'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Testar Navegação para /vault (Guard)'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Voltar para Route Guards'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Testar Navegação para /vault (Guard)'));
+    await tester.pumpAndSettle();
 
     // Revoke & retest guard -> redirected back to /guide/guards
     await tester.tap(find.text('Revogar acesso e retestar Guard'));
@@ -225,12 +292,19 @@ void main() {
         findsOneWidget,
       );
 
-      // Navigate to unknown catalog item ID directly
+      // Open compact mobile inspector IconButton
+      await tester.tap(find.byIcon(Icons.monitor_heart_outlined));
+      await tester.pumpAndSettle();
+      expect(find.text('Inspetor Modular ao Vivo'), findsOneWidget);
+      await tester.tap(find.byTooltip('Fechar inspetor'));
+      await tester.pumpAndSettle();
+
+      // Navigate to unknown catalog item ID + details directly
       await tester.pumpWidget(
         buildRssModularApp(
           key: const ValueKey('catalog-999'),
           prefs: prefs,
-          initialRoute: '/guide/catalog/999',
+          initialRoute: '/guide/catalog/999/details',
         ),
       );
       await tester.pumpAndSettle();
@@ -238,6 +312,7 @@ void main() {
         find.textContaining('Nenhum item fictício encontrado'),
         findsOneWidget,
       );
+      expect(find.textContaining('Item #999 não localizado'), findsOneWidget);
     },
   );
 

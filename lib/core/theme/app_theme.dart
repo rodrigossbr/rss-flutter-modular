@@ -1,8 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
-class AppBrand {
-  const AppBrand._();
-
+abstract final class AppBrand {
   // RSS Dev palette (Royal Cobalt -> Ocean Cyan -> Emerald)
   static const Color cobaltBlue = Color(0xFF1D4ED8);
   static const Color brightBlue = Color(0xFF3B82F6);
@@ -26,9 +24,7 @@ class AppBrand {
   );
 }
 
-class AppTheme {
-  const AppTheme._();
-
+abstract final class AppTheme {
   static const Color _bgDark = Color(0xFF090F1D);
   static const Color _surfaceDark = Color(0xFF0F172A);
   static const Color _surfaceAltDark = Color(0xFF162238);
