@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <title>lib&#47;features&#47;navigation&#47;navigation_page.dart — Cobertura</title>
+  <style>
+    body { font-family: system-ui, -apple-system, sans-serif; background:#090f1d; color:#e2e8f0; margin:0; padding:20px; }
+    a { color:#38bdf8; text-decoration:none; }
+    h2 { margin:8px 0 4px; font-size:18px; }
+    .meta { color:#94a3b8; font-size:13px; margin-bottom:16px; }
+    table { width:100%; border-collapse:collapse; font-family: ui-monospace, Consolas, monospace; font-size:12px; }
+    td { padding:2px 8px; vertical-align:top; }
+    .ln, .hits { width:48px; text-align:right; color:#64748b; user-select:none; border-right:1px solid #1e293b; }
+    pre { margin:0; white-space:pre-wrap; word-break:break-word; }
+    tr.hit { background:rgba(16,185,129,0.14); }
+    tr.miss { background:rgba(239,68,68,0.22); }
+  </style>
+</head>
+<body>
+  <a href="../index.html">← Voltar ao resumo</a>
+  <h2>lib&#47;features&#47;navigation&#47;navigation_page.dart</h2>
+  <div class="meta">94.5% (69/73 linhas)</div>
+  <table><tr class=""><td class="ln">1</td><td class="hits"></td><td class="code"><pre>import &#39;package:flutter_modular&#47;flutter_modular.dart&#39;;</pre></td></tr>
+<tr class=""><td class="ln">2</td><td class="hits"></td><td class="code"><pre>import &#39;package:material_ui&#47;material_ui.dart&#39;;</pre></td></tr>
+<tr class=""><td class="ln">3</td><td class="hits"></td><td class="code"><pre></pre></td></tr>
+<tr class=""><td class="ln">4</td><td class="hits"></td><td class="code"><pre>import &#39;..&#47;..&#47;core&#47;models&#47;telemetry_event.dart&#39;;</pre></td></tr>
+<tr class=""><td class="ln">5</td><td class="hits"></td><td class="code"><pre>import &#39;..&#47;..&#47;core&#47;services&#47;sandbox_session_service.dart&#39;;</pre></td></tr>
+<tr class=""><td class="ln">6</td><td class="hits"></td><td class="code"><pre>import &#39;..&#47;..&#47;shared&#47;widgets&#47;code_snippet_card.dart&#39;;</pre></td></tr>
+<tr class=""><td class="ln">7</td><td class="hits"></td><td class="code"><pre>import &#39;..&#47;..&#47;shared&#47;widgets&#47;section_header.dart&#39;;</pre></td></tr>
+<tr class=""><td class="ln">8</td><td class="hits"></td><td class="code"><pre>import &#39;..&#47;..&#47;shared&#47;widgets&#47;status_badge.dart&#39;;</pre></td></tr>
+<tr class=""><td class="ln">9</td><td class="hits"></td><td class="code"><pre></pre></td></tr>
+<tr class=""><td class="ln">10</td><td class="hits"></td><td class="code"><pre>const String _navigationSnippet = &#39;&#39;&#39;</pre></td></tr>
+<tr class=""><td class="ln">11</td><td class="hits"></td><td class="code"><pre>&#47;&#47; 1. Substitui a pilha e atualiza a URL do navegador</pre></td></tr>
+<tr class=""><td class="ln">12</td><td class="hits"></td><td class="code"><pre>context.navigate(&#39;&#47;guide&#47;catalog&#47;2?currency=USD&#39;);</pre></td></tr>
+<tr class=""><td class="ln">13</td><td class="hits"></td><td class="code"><pre></pre></td></tr>
+<tr class=""><td class="ln">14</td><td class="hits"></td><td class="code"><pre>&#47;&#47; 2. Empilha uma rota modal passando arguments e aguardando retorno tipado</pre></td></tr>
+<tr class=""><td class="ln">15</td><td class="hits"></td><td class="code"><pre>final picked = await context.pushNamed&lt;String&gt;(</pre></td></tr>
+<tr class=""><td class="ln">16</td><td class="hits"></td><td class="code"><pre>  &#39;&#47;picker&#39;,</pre></td></tr>
+<tr class=""><td class="ln">17</td><td class="hits"></td><td class="code"><pre>  arguments: &#39;Origem: NavigationPage&#39;,</pre></td></tr>
+<tr class=""><td class="ln">18</td><td class="hits"></td><td class="code"><pre>);</pre></td></tr>
+<tr class=""><td class="ln">19</td><td class="hits"></td><td class="code"><pre></pre></td></tr>
+<tr class=""><td class="ln">20</td><td class="hits"></td><td class="code"><pre>&#47;&#47; 3. Na rota empilhada, devolve o resultado para quem chamou:</pre></td></tr>
+<tr class=""><td class="ln">21</td><td class="hits"></td><td class="code"><pre>context.pop(&#39;TransitionType.fade&#39;);&#39;&#39;&#39;;</pre></td></tr>
+<tr class=""><td class="ln">22</td><td class="hits"></td><td class="code"><pre></pre></td></tr>
+<tr class=""><td class="ln">23</td><td class="hits"></td><td class="code"><pre>class NavigationPage extends StatefulWidget {</pre></td></tr>
+<tr class="hit"><td class="ln">24</td><td class="hits">1</td><td class="code"><pre>  const NavigationPage({super.key});</pre></td></tr>
+<tr class=""><td class="ln">25</td><td class="hits"></td><td class="code"><pre></pre></td></tr>
+<tr class="hit"><td class="ln">26</td><td class="hits">1</td><td class="code"><pre>  @override</pre></td></tr>
+<tr class="hit"><td class="ln">27</td><td class="hits">1</td><td class="code"><pre>  State&lt;NavigationPage&gt; createState() =&gt; _NavigationPageState();</pre></td></tr>
+<tr class=""><td class="ln">28</td><td class="hits"></td><td class="code"><pre>}</pre></td></tr>
+<tr class=""><td class="ln">29</td><td class="hits"></td><td class="code"><pre></pre></td></tr>
+<tr class=""><td class="ln">30</td><td class="hits"></td><td class="code"><pre>class _NavigationPageState extends State&lt;NavigationPage&gt; {</pre></td></tr>
+<tr class=""><td class="ln">31</td><td class="hits"></td><td class="code"><pre>  String? _lastPickerResult;</pre></td></tr>
+<tr class=""><td class="ln">32</td><td class="hits"></td><td class="code"><pre></pre></td></tr>
+<tr class="hit"><td class="ln">33</td><td class="hits">1</td><td class="code"><pre>  Future&lt;void&gt; _openPicker(String path, String label) async {</pre></td></tr>
+<tr class="hit"><td class="ln">34</td><td class="hits">1</td><td class="code"><pre>    final session = inject&lt;SandboxSessionService&gt;();</pre></td></tr>
+<tr class="hit"><td class="ln">35</td><td class="hits">1</td><td class="code"><pre>    session.record(</pre></td></tr>
+<tr class=""><td class="ln">36</td><td class="hits"></td><td class="code"><pre>      category: TelemetryCategory.route,</pre></td></tr>
+<tr class="hit"><td class="ln">37</td><td class="hits">1</td><td class="code"><pre>      title: &#39;pushNamed($path)&#39;,</pre></td></tr>
+<tr class=""><td class="ln">38</td><td class="hits"></td><td class="code"><pre>      detail: &#39;Empilhando modal com arguments e aguardando pop(result)&#39;,</pre></td></tr>
+<tr class=""><td class="ln">39</td><td class="hits"></td><td class="code"><pre>    );</pre></td></tr>
+<tr class="hit"><td class="ln">40</td><td class="hits">2</td><td class="code"><pre>    final result = await context.pushNamed&lt;String&gt;(</pre></td></tr>
+<tr class=""><td class="ln">41</td><td class="hits"></td><td class="code"><pre>      path,</pre></td></tr>
+<tr class="hit"><td class="ln">42</td><td class="hits">1</td><td class="code"><pre>      arguments: &#39;Solicitado via $label&#39;,</pre></td></tr>
+<tr class=""><td class="ln">43</td><td class="hits"></td><td class="code"><pre>    );</pre></td></tr>
+<tr class="hit"><td class="ln">44</td><td class="hits">1</td><td class="code"><pre>    if (!mounted) return;</pre></td></tr>
+<tr class=""><td class="ln">45</td><td class="hits"></td><td class="code"><pre>    if (result != null) {</pre></td></tr>
+<tr class="hit"><td class="ln">46</td><td class="hits">1</td><td class="code"><pre>      session.record(</pre></td></tr>
+<tr class=""><td class="ln">47</td><td class="hits"></td><td class="code"><pre>        category: TelemetryCategory.route,</pre></td></tr>
+<tr class=""><td class="ln">48</td><td class="hits"></td><td class="code"><pre>        title: &#39;pop(result) recebido&#39;,</pre></td></tr>
+<tr class="hit"><td class="ln">49</td><td class="hits">1</td><td class="code"><pre>        detail: &#39;Valor devolvido: &quot;$result&quot;&#39;,</pre></td></tr>
+<tr class=""><td class="ln">50</td><td class="hits"></td><td class="code"><pre>      );</pre></td></tr>
+<tr class="hit"><td class="ln">51</td><td class="hits">3</td><td class="code"><pre>      setState(() =&gt; _lastPickerResult = result);</pre></td></tr>
+<tr class=""><td class="ln">52</td><td class="hits"></td><td class="code"><pre>    }</pre></td></tr>
+<tr class=""><td class="ln">53</td><td class="hits"></td><td class="code"><pre>  }</pre></td></tr>
+<tr class=""><td class="ln">54</td><td class="hits"></td><td class="code"><pre></pre></td></tr>
+<tr class="hit"><td class="ln">55</td><td class="hits">1</td><td class="code"><pre>  @override</pre></td></tr>
+<tr class=""><td class="ln">56</td><td class="hits"></td><td class="code"><pre>  Widget build(BuildContext context) {</pre></td></tr>
+<tr class="hit"><td class="ln">57</td><td class="hits">2</td><td class="code"><pre>    final scheme = Theme.of(context).colorScheme;</pre></td></tr>
+<tr class="hit"><td class="ln">58</td><td class="hits">1</td><td class="code"><pre>    return SingleChildScrollView(</pre></td></tr>
+<tr class=""><td class="ln">59</td><td class="hits"></td><td class="code"><pre>      padding: const EdgeInsets.all(24),</pre></td></tr>
+<tr class="hit"><td class="ln">60</td><td class="hits">1</td><td class="code"><pre>      child: Center(</pre></td></tr>
+<tr class="hit"><td class="ln">61</td><td class="hits">1</td><td class="code"><pre>        child: ConstrainedBox(</pre></td></tr>
+<tr class=""><td class="ln">62</td><td class="hits"></td><td class="code"><pre>          constraints: const BoxConstraints(maxWidth: 1060),</pre></td></tr>
+<tr class="hit"><td class="ln">63</td><td class="hits">1</td><td class="code"><pre>          child: Column(</pre></td></tr>
+<tr class=""><td class="ln">64</td><td class="hits"></td><td class="code"><pre>            crossAxisAlignment: CrossAxisAlignment.stretch,</pre></td></tr>
+<tr class="hit"><td class="ln">65</td><td class="hits">1</td><td class="code"><pre>            children: [</pre></td></tr>
+<tr class=""><td class="ln">66</td><td class="hits"></td><td class="code"><pre>              const SectionHeader(</pre></td></tr>
+<tr class=""><td class="ln">67</td><td class="hits"></td><td class="code"><pre>                title: &#39;Navegação Declarativa, Arguments &amp; Transições&#39;,</pre></td></tr>
+<tr class=""><td class="ln">68</td><td class="hits"></td><td class="code"><pre>                subtitle: &#39;No Flutter Modular v7, navigate() substitui o histórico e assume a URL do navegador, enquanto pushNamed&lt;T&gt;() empilha telas modais com arguments e retorno tipado via Future.&#39;,</pre></td></tr>
+<tr class=""><td class="ln">69</td><td class="hits"></td><td class="code"><pre>                badgeLabel: &#39;navigate • pushNamed • CustomTransition&#39;,</pre></td></tr>
+<tr class=""><td class="ln">70</td><td class="hits"></td><td class="code"><pre>                badgeTone: BadgeTone.info,</pre></td></tr>
+<tr class=""><td class="ln">71</td><td class="hits"></td><td class="code"><pre>              ),</pre></td></tr>
+<tr class=""><td class="ln">72</td><td class="hits"></td><td class="code"><pre>              const SizedBox(height: 20),</pre></td></tr>
+<tr class="hit"><td class="ln">73</td><td class="hits">1</td><td class="code"><pre>              Card(</pre></td></tr>
+<tr class="hit"><td class="ln">74</td><td class="hits">1</td><td class="code"><pre>                child: Padding(</pre></td></tr>
+<tr class=""><td class="ln">75</td><td class="hits"></td><td class="code"><pre>                  padding: const EdgeInsets.all(20),</pre></td></tr>
+<tr class="hit"><td class="ln">76</td><td class="hits">1</td><td class="code"><pre>                  child: Column(</pre></td></tr>
+<tr class=""><td class="ln">77</td><td class="hits"></td><td class="code"><pre>                    crossAxisAlignment: CrossAxisAlignment.start,</pre></td></tr>
+<tr class="hit"><td class="ln">78</td><td class="hits">1</td><td class="code"><pre>                    children: [</pre></td></tr>
+<tr class="hit"><td class="ln">79</td><td class="hits">1</td><td class="code"><pre>                      Text(</pre></td></tr>
+<tr class=""><td class="ln">80</td><td class="hits"></td><td class="code"><pre>                        &#39;1. pushNamed&lt;String&gt;() com arguments + pop(result) + Transições&#39;,</pre></td></tr>
+<tr class="hit"><td class="ln">81</td><td class="hits">3</td><td class="code"><pre>                        style: Theme.of(context).textTheme.titleMedium</pre></td></tr>
+<tr class="hit"><td class="ln">82</td><td class="hits">1</td><td class="code"><pre>                            ?.copyWith(fontWeight: FontWeight.w700),</pre></td></tr>
+<tr class=""><td class="ln">83</td><td class="hits"></td><td class="code"><pre>                      ),</pre></td></tr>
+<tr class=""><td class="ln">84</td><td class="hits"></td><td class="code"><pre>                      const SizedBox(height: 4),</pre></td></tr>
+<tr class="hit"><td class="ln">85</td><td class="hits">1</td><td class="code"><pre>                      Text(</pre></td></tr>
+<tr class=""><td class="ln">86</td><td class="hits"></td><td class="code"><pre>                        &#39;Abra a mesma página seletora usando diferentes PageTransitions registradas no AppModule e veja o valor retornado pelo context.pop(result):&#39;,</pre></td></tr>
+<tr class="hit"><td class="ln">87</td><td class="hits">4</td><td class="code"><pre>                        style: Theme.of(context).textTheme.bodySmall?.copyWith(</pre></td></tr>
+<tr class="hit"><td class="ln">88</td><td class="hits">2</td><td class="code"><pre>                          color: scheme.onSurface.withValues(alpha: 0.74),</pre></td></tr>
+<tr class=""><td class="ln">89</td><td class="hits"></td><td class="code"><pre>                        ),</pre></td></tr>
+<tr class=""><td class="ln">90</td><td class="hits"></td><td class="code"><pre>                      ),</pre></td></tr>
+<tr class=""><td class="ln">91</td><td class="hits"></td><td class="code"><pre>                      const SizedBox(height: 14),</pre></td></tr>
+<tr class="hit"><td class="ln">92</td><td class="hits">1</td><td class="code"><pre>                      Wrap(</pre></td></tr>
+<tr class=""><td class="ln">93</td><td class="hits"></td><td class="code"><pre>                        spacing: 10,</pre></td></tr>
+<tr class=""><td class="ln">94</td><td class="hits"></td><td class="code"><pre>                        runSpacing: 10,</pre></td></tr>
+<tr class="hit"><td class="ln">95</td><td class="hits">1</td><td class="code"><pre>                        children: [</pre></td></tr>
+<tr class="hit"><td class="ln">96</td><td class="hits">1</td><td class="code"><pre>                          FilledButton.icon(</pre></td></tr>
+<tr class="hit"><td class="ln">97</td><td class="hits">2</td><td class="code"><pre>                            onPressed: () =&gt; _openPicker(</pre></td></tr>
+<tr class=""><td class="ln">98</td><td class="hits"></td><td class="code"><pre>                              &#39;&#47;picker&#39;,</pre></td></tr>
+<tr class=""><td class="ln">99</td><td class="hits"></td><td class="code"><pre>                              &#39;CustomTransition Slide&#39;,</pre></td></tr>
+<tr class=""><td class="ln">100</td><td class="hits"></td><td class="code"><pre>                            ),</pre></td></tr>
+<tr class=""><td class="ln">101</td><td class="hits"></td><td class="code"><pre>                            icon: const Icon(Icons.slideshow_rounded),</pre></td></tr>
+<tr class=""><td class="ln">102</td><td class="hits"></td><td class="code"><pre>                            label: const Text(&#39;Slide + Fade (&#47;picker)&#39;),</pre></td></tr>
+<tr class=""><td class="ln">103</td><td class="hits"></td><td class="code"><pre>                          ),</pre></td></tr>
+<tr class="hit"><td class="ln">104</td><td class="hits">1</td><td class="code"><pre>                          OutlinedButton.icon(</pre></td></tr>
+<tr class="hit"><td class="ln">105</td><td class="hits">2</td><td class="code"><pre>                            onPressed: () =&gt; _openPicker(</pre></td></tr>
+<tr class=""><td class="ln">106</td><td class="hits"></td><td class="code"><pre>                              &#39;&#47;picker-scale&#39;,</pre></td></tr>
+<tr class=""><td class="ln">107</td><td class="hits"></td><td class="code"><pre>                              &#39;CustomTransition Scale&#39;,</pre></td></tr>
+<tr class=""><td class="ln">108</td><td class="hits"></td><td class="code"><pre>                            ),</pre></td></tr>
+<tr class=""><td class="ln">109</td><td class="hits"></td><td class="code"><pre>                            icon: const Icon(Icons.zoom_out_map_rounded),</pre></td></tr>
+<tr class=""><td class="ln">110</td><td class="hits"></td><td class="code"><pre>                            label: const Text(&#39;Scale + Fade (&#47;picker-scale)&#39;),</pre></td></tr>
+<tr class=""><td class="ln">111</td><td class="hits"></td><td class="code"><pre>                          ),</pre></td></tr>
+<tr class="hit"><td class="ln">112</td><td class="hits">1</td><td class="code"><pre>                          OutlinedButton.icon(</pre></td></tr>
+<tr class="hit"><td class="ln">113</td><td class="hits">2</td><td class="code"><pre>                            onPressed: () =&gt; _openPicker(</pre></td></tr>
+<tr class=""><td class="ln">114</td><td class="hits"></td><td class="code"><pre>                              &#39;&#47;picker-fade&#39;,</pre></td></tr>
+<tr class=""><td class="ln">115</td><td class="hits"></td><td class="code"><pre>                              &#39;TransitionType.fade&#39;,</pre></td></tr>
+<tr class=""><td class="ln">116</td><td class="hits"></td><td class="code"><pre>                            ),</pre></td></tr>
+<tr class=""><td class="ln">117</td><td class="hits"></td><td class="code"><pre>                            icon: const Icon(Icons.blur_on_rounded),</pre></td></tr>
+<tr class=""><td class="ln">118</td><td class="hits"></td><td class="code"><pre>                            label: const Text(&#39;Fade Preset (&#47;picker-fade)&#39;),</pre></td></tr>
+<tr class=""><td class="ln">119</td><td class="hits"></td><td class="code"><pre>                          ),</pre></td></tr>
+<tr class=""><td class="ln">120</td><td class="hits"></td><td class="code"><pre>                        ],</pre></td></tr>
+<tr class=""><td class="ln">121</td><td class="hits"></td><td class="code"><pre>                      ),</pre></td></tr>
+<tr class="hit"><td class="ln">122</td><td class="hits">2</td><td class="code"><pre>                      if (_lastPickerResult != null) ...[</pre></td></tr>
+<tr class=""><td class="ln">123</td><td class="hits"></td><td class="code"><pre>                        const SizedBox(height: 14),</pre></td></tr>
+<tr class="hit"><td class="ln">124</td><td class="hits">1</td><td class="code"><pre>                        Container(</pre></td></tr>
+<tr class=""><td class="ln">125</td><td class="hits"></td><td class="code"><pre>                          width: double.infinity,</pre></td></tr>
+<tr class=""><td class="ln">126</td><td class="hits"></td><td class="code"><pre>                          padding: const EdgeInsets.all(12),</pre></td></tr>
+<tr class="hit"><td class="ln">127</td><td class="hits">1</td><td class="code"><pre>                          decoration: BoxDecoration(</pre></td></tr>
+<tr class="hit"><td class="ln">128</td><td class="hits">2</td><td class="code"><pre>                            color: scheme.secondary.withValues(alpha: 0.12),</pre></td></tr>
+<tr class="hit"><td class="ln">129</td><td class="hits">1</td><td class="code"><pre>                            borderRadius: BorderRadius.circular(10),</pre></td></tr>
+<tr class="hit"><td class="ln">130</td><td class="hits">1</td><td class="code"><pre>                            border: Border.all(</pre></td></tr>
+<tr class="hit"><td class="ln">131</td><td class="hits">2</td><td class="code"><pre>                              color: scheme.secondary.withValues(alpha: 0.35),</pre></td></tr>
+<tr class=""><td class="ln">132</td><td class="hits"></td><td class="code"><pre>                            ),</pre></td></tr>
+<tr class=""><td class="ln">133</td><td class="hits"></td><td class="code"><pre>                          ),</pre></td></tr>
+<tr class="hit"><td class="ln">134</td><td class="hits">1</td><td class="code"><pre>                          child: Row(</pre></td></tr>
+<tr class="hit"><td class="ln">135</td><td class="hits">1</td><td class="code"><pre>                            children: [</pre></td></tr>
+<tr class="hit"><td class="ln">136</td><td class="hits">1</td><td class="code"><pre>                              Icon(</pre></td></tr>
+<tr class=""><td class="ln">137</td><td class="hits"></td><td class="code"><pre>                                Icons.check_circle_outline_rounded,</pre></td></tr>
+<tr class="hit"><td class="ln">138</td><td class="hits">1</td><td class="code"><pre>                                color: scheme.secondary,</pre></td></tr>
+<tr class=""><td class="ln">139</td><td class="hits"></td><td class="code"><pre>                                size: 18,</pre></td></tr>
+<tr class=""><td class="ln">140</td><td class="hits"></td><td class="code"><pre>                              ),</pre></td></tr>
+<tr class=""><td class="ln">141</td><td class="hits"></td><td class="code"><pre>                              const SizedBox(width: 8),</pre></td></tr>
+<tr class="hit"><td class="ln">142</td><td class="hits">1</td><td class="code"><pre>                              Expanded(</pre></td></tr>
+<tr class="hit"><td class="ln">143</td><td class="hits">1</td><td class="code"><pre>                                child: Text(</pre></td></tr>
+<tr class="hit"><td class="ln">144</td><td class="hits">2</td><td class="code"><pre>                                  &#39;Resultado devolvido pelo Future de pushNamed: &quot;$_lastPickerResult&quot;&#39;,</pre></td></tr>
+<tr class="hit"><td class="ln">145</td><td class="hits">3</td><td class="code"><pre>                                  style: Theme.of(context).textTheme.bodySmall</pre></td></tr>
+<tr class="hit"><td class="ln">146</td><td class="hits">1</td><td class="code"><pre>                                      ?.copyWith(fontWeight: FontWeight.w700),</pre></td></tr>
+<tr class=""><td class="ln">147</td><td class="hits"></td><td class="code"><pre>                                ),</pre></td></tr>
+<tr class=""><td class="ln">148</td><td class="hits"></td><td class="code"><pre>                              ),</pre></td></tr>
+<tr class=""><td class="ln">149</td><td class="hits"></td><td class="code"><pre>                            ],</pre></td></tr>
+<tr class=""><td class="ln">150</td><td class="hits"></td><td class="code"><pre>                          ),</pre></td></tr>
+<tr class=""><td class="ln">151</td><td class="hits"></td><td class="code"><pre>                        ),</pre></td></tr>
+<tr class=""><td class="ln">152</td><td class="hits"></td><td class="code"><pre>                      ],</pre></td></tr>
+<tr class=""><td class="ln">153</td><td class="hits"></td><td class="code"><pre>                    ],</pre></td></tr>
+<tr class=""><td class="ln">154</td><td class="hits"></td><td class="code"><pre>                  ),</pre></td></tr>
+<tr class=""><td class="ln">155</td><td class="hits"></td><td class="code"><pre>                ),</pre></td></tr>
+<tr class=""><td class="ln">156</td><td class="hits"></td><td class="code"><pre>              ),</pre></td></tr>
+<tr class=""><td class="ln">157</td><td class="hits"></td><td class="code"><pre>              const SizedBox(height: 16),</pre></td></tr>
+<tr class="hit"><td class="ln">158</td><td class="hits">1</td><td class="code"><pre>              Card(</pre></td></tr>
+<tr class="hit"><td class="ln">159</td><td class="hits">1</td><td class="code"><pre>                child: Padding(</pre></td></tr>
+<tr class=""><td class="ln">160</td><td class="hits"></td><td class="code"><pre>                  padding: const EdgeInsets.all(20),</pre></td></tr>
+<tr class="hit"><td class="ln">161</td><td class="hits">1</td><td class="code"><pre>                  child: Column(</pre></td></tr>
+<tr class=""><td class="ln">162</td><td class="hits"></td><td class="code"><pre>                    crossAxisAlignment: CrossAxisAlignment.start,</pre></td></tr>
+<tr class="hit"><td class="ln">163</td><td class="hits">1</td><td class="code"><pre>                    children: [</pre></td></tr>
+<tr class="hit"><td class="ln">164</td><td class="hits">1</td><td class="code"><pre>                      Text(</pre></td></tr>
+<tr class=""><td class="ln">165</td><td class="hits"></td><td class="code"><pre>                        &#39;2. navigate() dentro do RouterOutlet (URL + Query Params)&#39;,</pre></td></tr>
+<tr class="hit"><td class="ln">166</td><td class="hits">3</td><td class="code"><pre>                        style: Theme.of(context).textTheme.titleMedium</pre></td></tr>
+<tr class="hit"><td class="ln">167</td><td class="hits">1</td><td class="code"><pre>                            ?.copyWith(fontWeight: FontWeight.w700),</pre></td></tr>
+<tr class=""><td class="ln">168</td><td class="hits"></td><td class="code"><pre>                      ),</pre></td></tr>
+<tr class=""><td class="ln">169</td><td class="hits"></td><td class="code"><pre>                      const SizedBox(height: 4),</pre></td></tr>
+<tr class="hit"><td class="ln">170</td><td class="hits">1</td><td class="code"><pre>                      Text(</pre></td></tr>
+<tr class=""><td class="ln">171</td><td class="hits"></td><td class="code"><pre>                        &#39;Estes atalhos trocam o conteúdo do RouterOutlet preservando o AppShell e refletindo a rota diretamente na barra de URL:&#39;,</pre></td></tr>
+<tr class="hit"><td class="ln">172</td><td class="hits">4</td><td class="code"><pre>                        style: Theme.of(context).textTheme.bodySmall?.copyWith(</pre></td></tr>
+<tr class="hit"><td class="ln">173</td><td class="hits">2</td><td class="code"><pre>                          color: scheme.onSurface.withValues(alpha: 0.74),</pre></td></tr>
+<tr class=""><td class="ln">174</td><td class="hits"></td><td class="code"><pre>                        ),</pre></td></tr>
+<tr class=""><td class="ln">175</td><td class="hits"></td><td class="code"><pre>                      ),</pre></td></tr>
+<tr class=""><td class="ln">176</td><td class="hits"></td><td class="code"><pre>                      const SizedBox(height: 14),</pre></td></tr>
+<tr class="hit"><td class="ln">177</td><td class="hits">1</td><td class="code"><pre>                      Wrap(</pre></td></tr>
+<tr class=""><td class="ln">178</td><td class="hits"></td><td class="code"><pre>                        spacing: 10,</pre></td></tr>
+<tr class=""><td class="ln">179</td><td class="hits"></td><td class="code"><pre>                        runSpacing: 10,</pre></td></tr>
+<tr class="hit"><td class="ln">180</td><td class="hits">1</td><td class="code"><pre>                        children: [</pre></td></tr>
+<tr class="hit"><td class="ln">181</td><td class="hits">1</td><td class="code"><pre>                          OutlinedButton(</pre></td></tr>
+<tr class="miss"><td class="ln">182</td><td class="hits">0</td><td class="code"><pre>                            onPressed: () =&gt; context.navigate(</pre></td></tr>
+<tr class=""><td class="ln">183</td><td class="hits"></td><td class="code"><pre>                              &#39;&#47;guide&#47;catalog&#47;2?currency=USD&amp;highlight=true&#39;,</pre></td></tr>
+<tr class=""><td class="ln">184</td><td class="hits"></td><td class="code"><pre>                            ),</pre></td></tr>
+<tr class=""><td class="ln">185</td><td class="hits"></td><td class="code"><pre>                            child: const Text(&#39;Catálogo #2 (USD + Highlight)&#39;),</pre></td></tr>
+<tr class=""><td class="ln">186</td><td class="hits"></td><td class="code"><pre>                          ),</pre></td></tr>
+<tr class="hit"><td class="ln">187</td><td class="hits">1</td><td class="code"><pre>                          OutlinedButton(</pre></td></tr>
+<tr class="miss"><td class="ln">188</td><td class="hits">0</td><td class="code"><pre>                            onPressed: () =&gt;</pre></td></tr>
+<tr class="miss"><td class="ln">189</td><td class="hits">0</td><td class="code"><pre>                                context.navigate(&#39;&#47;guide&#47;catalog&#47;3&#47;details&#39;),</pre></td></tr>
+<tr class=""><td class="ln">190</td><td class="hits"></td><td class="code"><pre>                            child: const Text(&#39;Catálogo #3 (&#47;details)&#39;),</pre></td></tr>
+<tr class=""><td class="ln">191</td><td class="hits"></td><td class="code"><pre>                          ),</pre></td></tr>
+<tr class="hit"><td class="ln">192</td><td class="hits">1</td><td class="code"><pre>                          OutlinedButton(</pre></td></tr>
+<tr class="miss"><td class="ln">193</td><td class="hits">0</td><td class="code"><pre>                            onPressed: () =&gt; context.navigate(&#39;&#47;guide&#47;guards&#39;),</pre></td></tr>
+<tr class=""><td class="ln">194</td><td class="hits"></td><td class="code"><pre>                            child: const Text(&#39;Ir para Route Guards&#39;),</pre></td></tr>
+<tr class=""><td class="ln">195</td><td class="hits"></td><td class="code"><pre>                          ),</pre></td></tr>
+<tr class=""><td class="ln">196</td><td class="hits"></td><td class="code"><pre>                        ],</pre></td></tr>
+<tr class=""><td class="ln">197</td><td class="hits"></td><td class="code"><pre>                      ),</pre></td></tr>
+<tr class=""><td class="ln">198</td><td class="hits"></td><td class="code"><pre>                    ],</pre></td></tr>
+<tr class=""><td class="ln">199</td><td class="hits"></td><td class="code"><pre>                  ),</pre></td></tr>
+<tr class=""><td class="ln">200</td><td class="hits"></td><td class="code"><pre>                ),</pre></td></tr>
+<tr class=""><td class="ln">201</td><td class="hits"></td><td class="code"><pre>              ),</pre></td></tr>
+<tr class=""><td class="ln">202</td><td class="hits"></td><td class="code"><pre>              const SizedBox(height: 20),</pre></td></tr>
+<tr class=""><td class="ln">203</td><td class="hits"></td><td class="code"><pre>              const CodeSnippetCard(</pre></td></tr>
+<tr class=""><td class="ln">204</td><td class="hits"></td><td class="code"><pre>                title: &#39;Navegação tipada com arguments e pop(result)&#39;,</pre></td></tr>
+<tr class=""><td class="ln">205</td><td class="hits"></td><td class="code"><pre>                code: _navigationSnippet,</pre></td></tr>
+<tr class=""><td class="ln">206</td><td class="hits"></td><td class="code"><pre>              ),</pre></td></tr>
+<tr class=""><td class="ln">207</td><td class="hits"></td><td class="code"><pre>            ],</pre></td></tr>
+<tr class=""><td class="ln">208</td><td class="hits"></td><td class="code"><pre>          ),</pre></td></tr>
+<tr class=""><td class="ln">209</td><td class="hits"></td><td class="code"><pre>        ),</pre></td></tr>
+<tr class=""><td class="ln">210</td><td class="hits"></td><td class="code"><pre>      ),</pre></td></tr>
+<tr class=""><td class="ln">211</td><td class="hits"></td><td class="code"><pre>    );</pre></td></tr>
+<tr class=""><td class="ln">212</td><td class="hits"></td><td class="code"><pre>  }</pre></td></tr>
+<tr class=""><td class="ln">213</td><td class="hits"></td><td class="code"><pre>}</pre></td></tr>
+</table>
+</body>
+</html>

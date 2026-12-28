@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <title>lib&#47;features&#47;guards&#47;guards_page.dart — Cobertura</title>
+  <style>
+    body { font-family: system-ui, -apple-system, sans-serif; background:#090f1d; color:#e2e8f0; margin:0; padding:20px; }
+    a { color:#38bdf8; text-decoration:none; }
+    h2 { margin:8px 0 4px; font-size:18px; }
+    .meta { color:#94a3b8; font-size:13px; margin-bottom:16px; }
+    table { width:100%; border-collapse:collapse; font-family: ui-monospace, Consolas, monospace; font-size:12px; }
+    td { padding:2px 8px; vertical-align:top; }
+    .ln, .hits { width:48px; text-align:right; color:#64748b; user-select:none; border-right:1px solid #1e293b; }
+    pre { margin:0; white-space:pre-wrap; word-break:break-word; }
+    tr.hit { background:rgba(16,185,129,0.14); }
+    tr.miss { background:rgba(239,68,68,0.22); }
+  </style>
+</head>
+<body>
+  <a href="../index.html">← Voltar ao resumo</a>
+  <h2>lib&#47;features&#47;guards&#47;guards_page.dart</h2>
+  <div class="meta">98.3% (59/60 linhas)</div>
+  <table><tr class=""><td class="ln">1</td><td class="hits"></td><td class="code"><pre>import &#39;package:flutter_modular&#47;flutter_modular.dart&#39;;</pre></td></tr>
+<tr class=""><td class="ln">2</td><td class="hits"></td><td class="code"><pre>import &#39;package:material_ui&#47;material_ui.dart&#39;;</pre></td></tr>
+<tr class=""><td class="ln">3</td><td class="hits"></td><td class="code"><pre></pre></td></tr>
+<tr class=""><td class="ln">4</td><td class="hits"></td><td class="code"><pre>import &#39;..&#47;..&#47;core&#47;services&#47;sandbox_session_service.dart&#39;;</pre></td></tr>
+<tr class=""><td class="ln">5</td><td class="hits"></td><td class="code"><pre>import &#39;..&#47;..&#47;shared&#47;widgets&#47;code_snippet_card.dart&#39;;</pre></td></tr>
+<tr class=""><td class="ln">6</td><td class="hits"></td><td class="code"><pre>import &#39;..&#47;..&#47;shared&#47;widgets&#47;section_header.dart&#39;;</pre></td></tr>
+<tr class=""><td class="ln">7</td><td class="hits"></td><td class="code"><pre>import &#39;..&#47;..&#47;shared&#47;widgets&#47;status_badge.dart&#39;;</pre></td></tr>
+<tr class=""><td class="ln">8</td><td class="hits"></td><td class="code"><pre></pre></td></tr>
+<tr class=""><td class="ln">9</td><td class="hits"></td><td class="code"><pre>const String _guardSnippet = &#39;&#39;&#39;</pre></td></tr>
+<tr class=""><td class="ln">10</td><td class="hits"></td><td class="code"><pre>String? vaultAccessGuard(RouteState state) {</pre></td></tr>
+<tr class=""><td class="ln">11</td><td class="hits"></td><td class="code"><pre>  final session = inject&lt;SandboxSessionService&gt;();</pre></td></tr>
+<tr class=""><td class="ln">12</td><td class="hits"></td><td class="code"><pre>  if (!session.hasVaultAccess) {</pre></td></tr>
+<tr class=""><td class="ln">13</td><td class="hits"></td><td class="code"><pre>    return &#39;&#47;guide&#47;guards?blocked=true&amp;reason=auth&#39;;</pre></td></tr>
+<tr class=""><td class="ln">14</td><td class="hits"></td><td class="code"><pre>  }</pre></td></tr>
+<tr class=""><td class="ln">15</td><td class="hits"></td><td class="code"><pre>  if (!session.isAdmin) {</pre></td></tr>
+<tr class=""><td class="ln">16</td><td class="hits"></td><td class="code"><pre>    return &#39;&#47;guide&#47;guards?blocked=true&amp;reason=role&#39;;</pre></td></tr>
+<tr class=""><td class="ln">17</td><td class="hits"></td><td class="code"><pre>  }</pre></td></tr>
+<tr class=""><td class="ln">18</td><td class="hits"></td><td class="code"><pre>  return null; &#47;&#47; acesso liberado!</pre></td></tr>
+<tr class=""><td class="ln">19</td><td class="hits"></td><td class="code"><pre>}</pre></td></tr>
+<tr class=""><td class="ln">20</td><td class="hits"></td><td class="code"><pre></pre></td></tr>
+<tr class=""><td class="ln">21</td><td class="hits"></td><td class="code"><pre>&#47;&#47; Registro no AppModule:</pre></td></tr>
+<tr class=""><td class="ln">22</td><td class="hits"></td><td class="code"><pre>c.route(</pre></td></tr>
+<tr class=""><td class="ln">23</td><td class="hits"></td><td class="code"><pre>  &#39;&#47;vault&#39;,</pre></td></tr>
+<tr class=""><td class="ln">24</td><td class="hits"></td><td class="code"><pre>  guards: [vaultAccessGuard],</pre></td></tr>
+<tr class=""><td class="ln">25</td><td class="hits"></td><td class="code"><pre>  transition: ModularTransitions.scaleFade,</pre></td></tr>
+<tr class=""><td class="ln">26</td><td class="hits"></td><td class="code"><pre>  child: (ctx, state) =&gt; const ProtectedVaultPage(),</pre></td></tr>
+<tr class=""><td class="ln">27</td><td class="hits"></td><td class="code"><pre>);&#39;&#39;&#39;;</pre></td></tr>
+<tr class=""><td class="ln">28</td><td class="hits"></td><td class="code"><pre></pre></td></tr>
+<tr class=""><td class="ln">29</td><td class="hits"></td><td class="code"><pre>class GuardsPage extends StatelessWidget {</pre></td></tr>
+<tr class="hit"><td class="ln">30</td><td class="hits">1</td><td class="code"><pre>  const GuardsPage({super.key, required this.routeState});</pre></td></tr>
+<tr class=""><td class="ln">31</td><td class="hits"></td><td class="code"><pre></pre></td></tr>
+<tr class=""><td class="ln">32</td><td class="hits"></td><td class="code"><pre>  final RouteState routeState;</pre></td></tr>
+<tr class=""><td class="ln">33</td><td class="hits"></td><td class="code"><pre></pre></td></tr>
+<tr class="hit"><td class="ln">34</td><td class="hits">1</td><td class="code"><pre>  @override</pre></td></tr>
+<tr class=""><td class="ln">35</td><td class="hits"></td><td class="code"><pre>  Widget build(BuildContext context) {</pre></td></tr>
+<tr class="hit"><td class="ln">36</td><td class="hits">1</td><td class="code"><pre>    final session = inject&lt;SandboxSessionService&gt;();</pre></td></tr>
+<tr class="hit"><td class="ln">37</td><td class="hits">4</td><td class="code"><pre>    final blocked = routeState.query[&#39;blocked&#39;] == &#39;true&#39;;</pre></td></tr>
+<tr class="hit"><td class="ln">38</td><td class="hits">3</td><td class="code"><pre>    final reason = routeState.query[&#39;reason&#39;];</pre></td></tr>
+<tr class="hit"><td class="ln">39</td><td class="hits">2</td><td class="code"><pre>    final scheme = Theme.of(context).colorScheme;</pre></td></tr>
+<tr class=""><td class="ln">40</td><td class="hits"></td><td class="code"><pre></pre></td></tr>
+<tr class="hit"><td class="ln">41</td><td class="hits">1</td><td class="code"><pre>    return SingleChildScrollView(</pre></td></tr>
+<tr class=""><td class="ln">42</td><td class="hits"></td><td class="code"><pre>      padding: const EdgeInsets.all(24),</pre></td></tr>
+<tr class="hit"><td class="ln">43</td><td class="hits">1</td><td class="code"><pre>      child: Center(</pre></td></tr>
+<tr class="hit"><td class="ln">44</td><td class="hits">1</td><td class="code"><pre>        child: ConstrainedBox(</pre></td></tr>
+<tr class=""><td class="ln">45</td><td class="hits"></td><td class="code"><pre>          constraints: const BoxConstraints(maxWidth: 1060),</pre></td></tr>
+<tr class="hit"><td class="ln">46</td><td class="hits">1</td><td class="code"><pre>          child: ListenableBuilder(</pre></td></tr>
+<tr class=""><td class="ln">47</td><td class="hits"></td><td class="code"><pre>            listenable: session,</pre></td></tr>
+<tr class="hit"><td class="ln">48</td><td class="hits">1</td><td class="code"><pre>            builder: (context, _) {</pre></td></tr>
+<tr class="hit"><td class="ln">49</td><td class="hits">2</td><td class="code"><pre>              final canEnter = session.hasVaultAccess &amp;&amp; session.isAdmin;</pre></td></tr>
+<tr class="hit"><td class="ln">50</td><td class="hits">1</td><td class="code"><pre>              return Column(</pre></td></tr>
+<tr class=""><td class="ln">51</td><td class="hits"></td><td class="code"><pre>                crossAxisAlignment: CrossAxisAlignment.stretch,</pre></td></tr>
+<tr class="hit"><td class="ln">52</td><td class="hits">1</td><td class="code"><pre>                children: [</pre></td></tr>
+<tr class=""><td class="ln">53</td><td class="hits"></td><td class="code"><pre>                  const SectionHeader(</pre></td></tr>
+<tr class=""><td class="ln">54</td><td class="hits"></td><td class="code"><pre>                    title: &#39;Route Guards Funcionais &amp; RBAC&#39;,</pre></td></tr>
+<tr class=""><td class="ln">55</td><td class="hits"></td><td class="code"><pre>                    subtitle: &#39;Guards no Flutter Modular v7 são funções puras `String? Function(RouteState)`. Retorne null para permitir a navegação ou uma URL de redirecionamento para bloquear.&#39;,</pre></td></tr>
+<tr class=""><td class="ln">56</td><td class="hits"></td><td class="code"><pre>                    badgeLabel: &#39;ModularGuard • inject&lt;T&gt;()&#39;,</pre></td></tr>
+<tr class=""><td class="ln">57</td><td class="hits"></td><td class="code"><pre>                    badgeTone: BadgeTone.danger,</pre></td></tr>
+<tr class=""><td class="ln">58</td><td class="hits"></td><td class="code"><pre>                  ),</pre></td></tr>
+<tr class=""><td class="ln">59</td><td class="hits"></td><td class="code"><pre>                  const SizedBox(height: 20),</pre></td></tr>
+<tr class="hit"><td class="ln">60</td><td class="hits">1</td><td class="code"><pre>                  if (blocked) ...[</pre></td></tr>
+<tr class="hit"><td class="ln">61</td><td class="hits">1</td><td class="code"><pre>                    Container(</pre></td></tr>
+<tr class=""><td class="ln">62</td><td class="hits"></td><td class="code"><pre>                      padding: const EdgeInsets.all(14),</pre></td></tr>
+<tr class="hit"><td class="ln">63</td><td class="hits">1</td><td class="code"><pre>                      decoration: BoxDecoration(</pre></td></tr>
+<tr class="hit"><td class="ln">64</td><td class="hits">2</td><td class="code"><pre>                        color: scheme.error.withValues(alpha: 0.12),</pre></td></tr>
+<tr class="hit"><td class="ln">65</td><td class="hits">1</td><td class="code"><pre>                        borderRadius: BorderRadius.circular(12),</pre></td></tr>
+<tr class="hit"><td class="ln">66</td><td class="hits">1</td><td class="code"><pre>                        border: Border.all(</pre></td></tr>
+<tr class="hit"><td class="ln">67</td><td class="hits">2</td><td class="code"><pre>                          color: scheme.error.withValues(alpha: 0.4),</pre></td></tr>
+<tr class=""><td class="ln">68</td><td class="hits"></td><td class="code"><pre>                        ),</pre></td></tr>
+<tr class=""><td class="ln">69</td><td class="hits"></td><td class="code"><pre>                      ),</pre></td></tr>
+<tr class="hit"><td class="ln">70</td><td class="hits">1</td><td class="code"><pre>                      child: Row(</pre></td></tr>
+<tr class="hit"><td class="ln">71</td><td class="hits">1</td><td class="code"><pre>                        children: [</pre></td></tr>
+<tr class="hit"><td class="ln">72</td><td class="hits">2</td><td class="code"><pre>                          Icon(Icons.gpp_bad_outlined, color: scheme.error),</pre></td></tr>
+<tr class=""><td class="ln">73</td><td class="hits"></td><td class="code"><pre>                          const SizedBox(width: 10),</pre></td></tr>
+<tr class="hit"><td class="ln">74</td><td class="hits">1</td><td class="code"><pre>                          Expanded(</pre></td></tr>
+<tr class="hit"><td class="ln">75</td><td class="hits">1</td><td class="code"><pre>                            child: Text(</pre></td></tr>
+<tr class="hit"><td class="ln">76</td><td class="hits">1</td><td class="code"><pre>                              reason == &#39;role&#39;</pre></td></tr>
+<tr class=""><td class="ln">77</td><td class="hits"></td><td class="code"><pre>                                  ? &#39;Acesso negado pelo vaultAccessGuard (RBAC): altere a role para &quot;admin&quot; para desbloquear &#47;vault.&#39;</pre></td></tr>
+<tr class=""><td class="ln">78</td><td class="hits"></td><td class="code"><pre>                                  : &#39;Acesso negado pelo vaultAccessGuard: habilite a sessão simulada e a role &quot;admin&quot; para acessar &#47;vault.&#39;,</pre></td></tr>
+<tr class="hit"><td class="ln">79</td><td class="hits">3</td><td class="code"><pre>                              style: Theme.of(context).textTheme.bodySmall</pre></td></tr>
+<tr class="hit"><td class="ln">80</td><td class="hits">1</td><td class="code"><pre>                                  ?.copyWith(fontWeight: FontWeight.w600),</pre></td></tr>
+<tr class=""><td class="ln">81</td><td class="hits"></td><td class="code"><pre>                            ),</pre></td></tr>
+<tr class=""><td class="ln">82</td><td class="hits"></td><td class="code"><pre>                          ),</pre></td></tr>
+<tr class=""><td class="ln">83</td><td class="hits"></td><td class="code"><pre>                        ],</pre></td></tr>
+<tr class=""><td class="ln">84</td><td class="hits"></td><td class="code"><pre>                      ),</pre></td></tr>
+<tr class=""><td class="ln">85</td><td class="hits"></td><td class="code"><pre>                    ),</pre></td></tr>
+<tr class=""><td class="ln">86</td><td class="hits"></td><td class="code"><pre>                    const SizedBox(height: 16),</pre></td></tr>
+<tr class=""><td class="ln">87</td><td class="hits"></td><td class="code"><pre>                  ],</pre></td></tr>
+<tr class="hit"><td class="ln">88</td><td class="hits">1</td><td class="code"><pre>                  Card(</pre></td></tr>
+<tr class="hit"><td class="ln">89</td><td class="hits">1</td><td class="code"><pre>                    child: Padding(</pre></td></tr>
+<tr class=""><td class="ln">90</td><td class="hits"></td><td class="code"><pre>                      padding: const EdgeInsets.all(20),</pre></td></tr>
+<tr class="hit"><td class="ln">91</td><td class="hits">1</td><td class="code"><pre>                      child: Column(</pre></td></tr>
+<tr class=""><td class="ln">92</td><td class="hits"></td><td class="code"><pre>                        crossAxisAlignment: CrossAxisAlignment.start,</pre></td></tr>
+<tr class="hit"><td class="ln">93</td><td class="hits">1</td><td class="code"><pre>                        children: [</pre></td></tr>
+<tr class="hit"><td class="ln">94</td><td class="hits">1</td><td class="code"><pre>                          Wrap(</pre></td></tr>
+<tr class=""><td class="ln">95</td><td class="hits"></td><td class="code"><pre>                            alignment: WrapAlignment.spaceBetween,</pre></td></tr>
+<tr class=""><td class="ln">96</td><td class="hits"></td><td class="code"><pre>                            crossAxisAlignment: WrapCrossAlignment.center,</pre></td></tr>
+<tr class=""><td class="ln">97</td><td class="hits"></td><td class="code"><pre>                            spacing: 12,</pre></td></tr>
+<tr class=""><td class="ln">98</td><td class="hits"></td><td class="code"><pre>                            runSpacing: 8,</pre></td></tr>
+<tr class="hit"><td class="ln">99</td><td class="hits">1</td><td class="code"><pre>                            children: [</pre></td></tr>
+<tr class="hit"><td class="ln">100</td><td class="hits">1</td><td class="code"><pre>                              Text(</pre></td></tr>
+<tr class=""><td class="ln">101</td><td class="hits"></td><td class="code"><pre>                                &#39;Controles de Sessão &amp; Role (SandboxSessionService)&#39;,</pre></td></tr>
+<tr class="hit"><td class="ln">102</td><td class="hits">3</td><td class="code"><pre>                                style: Theme.of(context).textTheme.titleMedium</pre></td></tr>
+<tr class="hit"><td class="ln">103</td><td class="hits">1</td><td class="code"><pre>                                    ?.copyWith(fontWeight: FontWeight.w700),</pre></td></tr>
+<tr class=""><td class="ln">104</td><td class="hits"></td><td class="code"><pre>                              ),</pre></td></tr>
+<tr class="hit"><td class="ln">105</td><td class="hits">1</td><td class="code"><pre>                              StatusBadge(</pre></td></tr>
+<tr class=""><td class="ln">106</td><td class="hits"></td><td class="code"><pre>                                label: canEnter</pre></td></tr>
+<tr class=""><td class="ln">107</td><td class="hits"></td><td class="code"><pre>                                    ? &#39;Acesso &#47;vault Liberado&#39;</pre></td></tr>
+<tr class=""><td class="ln">108</td><td class="hits"></td><td class="code"><pre>                                    : &#39;Acesso &#47;vault Bloqueado&#39;,</pre></td></tr>
+<tr class=""><td class="ln">109</td><td class="hits"></td><td class="code"><pre>                                tone: canEnter</pre></td></tr>
+<tr class=""><td class="ln">110</td><td class="hits"></td><td class="code"><pre>                                    ? BadgeTone.success</pre></td></tr>
+<tr class=""><td class="ln">111</td><td class="hits"></td><td class="code"><pre>                                    : BadgeTone.danger,</pre></td></tr>
+<tr class=""><td class="ln">112</td><td class="hits"></td><td class="code"><pre>                              ),</pre></td></tr>
+<tr class=""><td class="ln">113</td><td class="hits"></td><td class="code"><pre>                            ],</pre></td></tr>
+<tr class=""><td class="ln">114</td><td class="hits"></td><td class="code"><pre>                          ),</pre></td></tr>
+<tr class=""><td class="ln">115</td><td class="hits"></td><td class="code"><pre>                          const SizedBox(height: 14),</pre></td></tr>
+<tr class="hit"><td class="ln">116</td><td class="hits">1</td><td class="code"><pre>                          SwitchListTile.adaptive(</pre></td></tr>
+<tr class=""><td class="ln">117</td><td class="hits"></td><td class="code"><pre>                            contentPadding: EdgeInsets.zero,</pre></td></tr>
+<tr class=""><td class="ln">118</td><td class="hits"></td><td class="code"><pre>                            title: const Text(&#39;Sessão autenticada&#39;),</pre></td></tr>
+<tr class="hit"><td class="ln">119</td><td class="hits">1</td><td class="code"><pre>                            subtitle: Text(</pre></td></tr>
+<tr class="hit"><td class="ln">120</td><td class="hits">1</td><td class="code"><pre>                              session.hasVaultAccess</pre></td></tr>
+<tr class=""><td class="ln">121</td><td class="hits"></td><td class="code"><pre>                                  ? &#39;hasVaultAccess = true (passa na checagem de autenticação)&#39;</pre></td></tr>
+<tr class=""><td class="ln">122</td><td class="hits"></td><td class="code"><pre>                                  : &#39;hasVaultAccess = false (redireciona com ?reason=auth)&#39;,</pre></td></tr>
+<tr class=""><td class="ln">123</td><td class="hits"></td><td class="code"><pre>                            ),</pre></td></tr>
+<tr class="hit"><td class="ln">124</td><td class="hits">1</td><td class="code"><pre>                            value: session.hasVaultAccess,</pre></td></tr>
+<tr class="hit"><td class="ln">125</td><td class="hits">1</td><td class="code"><pre>                            onChanged: session.setVaultAccess,</pre></td></tr>
+<tr class=""><td class="ln">126</td><td class="hits"></td><td class="code"><pre>                          ),</pre></td></tr>
+<tr class=""><td class="ln">127</td><td class="hits"></td><td class="code"><pre>                          const Divider(height: 20),</pre></td></tr>
+<tr class="hit"><td class="ln">128</td><td class="hits">1</td><td class="code"><pre>                          Wrap(</pre></td></tr>
+<tr class=""><td class="ln">129</td><td class="hits"></td><td class="code"><pre>                            spacing: 10,</pre></td></tr>
+<tr class=""><td class="ln">130</td><td class="hits"></td><td class="code"><pre>                            runSpacing: 10,</pre></td></tr>
+<tr class=""><td class="ln">131</td><td class="hits"></td><td class="code"><pre>                            crossAxisAlignment: WrapCrossAlignment.center,</pre></td></tr>
+<tr class="hit"><td class="ln">132</td><td class="hits">1</td><td class="code"><pre>                            children: [</pre></td></tr>
+<tr class="hit"><td class="ln">133</td><td class="hits">1</td><td class="code"><pre>                              Text(</pre></td></tr>
+<tr class=""><td class="ln">134</td><td class="hits"></td><td class="code"><pre>                                &#39;Role ativa:&#39;,</pre></td></tr>
+<tr class="hit"><td class="ln">135</td><td class="hits">3</td><td class="code"><pre>                                style: Theme.of(context).textTheme.bodyMedium</pre></td></tr>
+<tr class="hit"><td class="ln">136</td><td class="hits">1</td><td class="code"><pre>                                    ?.copyWith(fontWeight: FontWeight.w600),</pre></td></tr>
+<tr class=""><td class="ln">137</td><td class="hits"></td><td class="code"><pre>                              ),</pre></td></tr>
+<tr class="hit"><td class="ln">138</td><td class="hits">1</td><td class="code"><pre>                              ChoiceChip(</pre></td></tr>
+<tr class=""><td class="ln">139</td><td class="hits"></td><td class="code"><pre>                                label: const Text(&#39;viewer&#39;),</pre></td></tr>
+<tr class="hit"><td class="ln">140</td><td class="hits">1</td><td class="code"><pre>                                selected: !session.isAdmin,</pre></td></tr>
+<tr class="miss"><td class="ln">141</td><td class="hits">0</td><td class="code"><pre>                                onSelected: (_) =&gt; session.setRole(&#39;viewer&#39;),</pre></td></tr>
+<tr class=""><td class="ln">142</td><td class="hits"></td><td class="code"><pre>                              ),</pre></td></tr>
+<tr class="hit"><td class="ln">143</td><td class="hits">1</td><td class="code"><pre>                              ChoiceChip(</pre></td></tr>
+<tr class=""><td class="ln">144</td><td class="hits"></td><td class="code"><pre>                                label: const Text(&#39;admin&#39;),</pre></td></tr>
+<tr class="hit"><td class="ln">145</td><td class="hits">1</td><td class="code"><pre>                                selected: session.isAdmin,</pre></td></tr>
+<tr class="hit"><td class="ln">146</td><td class="hits">2</td><td class="code"><pre>                                onSelected: (_) =&gt; session.setRole(&#39;admin&#39;),</pre></td></tr>
+<tr class=""><td class="ln">147</td><td class="hits"></td><td class="code"><pre>                              ),</pre></td></tr>
+<tr class=""><td class="ln">148</td><td class="hits"></td><td class="code"><pre>                            ],</pre></td></tr>
+<tr class=""><td class="ln">149</td><td class="hits"></td><td class="code"><pre>                          ),</pre></td></tr>
+<tr class=""><td class="ln">150</td><td class="hits"></td><td class="code"><pre>                          const SizedBox(height: 18),</pre></td></tr>
+<tr class="hit"><td class="ln">151</td><td class="hits">1</td><td class="code"><pre>                          FilledButton.icon(</pre></td></tr>
+<tr class="hit"><td class="ln">152</td><td class="hits">2</td><td class="code"><pre>                            onPressed: () =&gt; context.navigate(&#39;&#47;vault&#39;),</pre></td></tr>
+<tr class="hit"><td class="ln">153</td><td class="hits">1</td><td class="code"><pre>                            icon: Icon(</pre></td></tr>
+<tr class=""><td class="ln">154</td><td class="hits"></td><td class="code"><pre>                              canEnter</pre></td></tr>
+<tr class=""><td class="ln">155</td><td class="hits"></td><td class="code"><pre>                                  ? Icons.lock_open_rounded</pre></td></tr>
+<tr class=""><td class="ln">156</td><td class="hits"></td><td class="code"><pre>                                  : Icons.lock_outline_rounded,</pre></td></tr>
+<tr class=""><td class="ln">157</td><td class="hits"></td><td class="code"><pre>                            ),</pre></td></tr>
+<tr class=""><td class="ln">158</td><td class="hits"></td><td class="code"><pre>                            label: const Text(</pre></td></tr>
+<tr class=""><td class="ln">159</td><td class="hits"></td><td class="code"><pre>                              &#39;Testar Navegação para &#47;vault (Guard)&#39;,</pre></td></tr>
+<tr class=""><td class="ln">160</td><td class="hits"></td><td class="code"><pre>                            ),</pre></td></tr>
+<tr class=""><td class="ln">161</td><td class="hits"></td><td class="code"><pre>                          ),</pre></td></tr>
+<tr class=""><td class="ln">162</td><td class="hits"></td><td class="code"><pre>                        ],</pre></td></tr>
+<tr class=""><td class="ln">163</td><td class="hits"></td><td class="code"><pre>                      ),</pre></td></tr>
+<tr class=""><td class="ln">164</td><td class="hits"></td><td class="code"><pre>                    ),</pre></td></tr>
+<tr class=""><td class="ln">165</td><td class="hits"></td><td class="code"><pre>                  ),</pre></td></tr>
+<tr class="hit"><td class="ln">166</td><td class="hits">1</td><td class="code"><pre>                  const SizedBox(height: 20),</pre></td></tr>
+<tr class="hit"><td class="ln">167</td><td class="hits">1</td><td class="code"><pre>                  const CodeSnippetCard(</pre></td></tr>
+<tr class=""><td class="ln">168</td><td class="hits"></td><td class="code"><pre>                    title: &#39;lib&#47;features&#47;guards&#47;vault_access_guard.dart&#39;,</pre></td></tr>
+<tr class=""><td class="ln">169</td><td class="hits"></td><td class="code"><pre>                    code: _guardSnippet,</pre></td></tr>
+<tr class=""><td class="ln">170</td><td class="hits"></td><td class="code"><pre>                  ),</pre></td></tr>
+<tr class=""><td class="ln">171</td><td class="hits"></td><td class="code"><pre>                ],</pre></td></tr>
+<tr class=""><td class="ln">172</td><td class="hits"></td><td class="code"><pre>              );</pre></td></tr>
+<tr class=""><td class="ln">173</td><td class="hits"></td><td class="code"><pre>            },</pre></td></tr>
+<tr class=""><td class="ln">174</td><td class="hits"></td><td class="code"><pre>          ),</pre></td></tr>
+<tr class=""><td class="ln">175</td><td class="hits"></td><td class="code"><pre>        ),</pre></td></tr>
+<tr class=""><td class="ln">176</td><td class="hits"></td><td class="code"><pre>      ),</pre></td></tr>
+<tr class=""><td class="ln">177</td><td class="hits"></td><td class="code"><pre>    );</pre></td></tr>
+<tr class=""><td class="ln">178</td><td class="hits"></td><td class="code"><pre>  }</pre></td></tr>
+<tr class=""><td class="ln">179</td><td class="hits"></td><td class="code"><pre>}</pre></td></tr>
+</table>
+</body>
+</html>

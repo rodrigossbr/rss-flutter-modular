@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <title>lib&#47;core&#47;state&#47;theme_controller.dart — Cobertura</title>
+  <style>
+    body { font-family: system-ui, -apple-system, sans-serif; background:#090f1d; color:#e2e8f0; margin:0; padding:20px; }
+    a { color:#38bdf8; text-decoration:none; }
+    h2 { margin:8px 0 4px; font-size:18px; }
+    .meta { color:#94a3b8; font-size:13px; margin-bottom:16px; }
+    table { width:100%; border-collapse:collapse; font-family: ui-monospace, Consolas, monospace; font-size:12px; }
+    td { padding:2px 8px; vertical-align:top; }
+    .ln, .hits { width:48px; text-align:right; color:#64748b; user-select:none; border-right:1px solid #1e293b; }
+    pre { margin:0; white-space:pre-wrap; word-break:break-word; }
+    tr.hit { background:rgba(16,185,129,0.14); }
+    tr.miss { background:rgba(239,68,68,0.22); }
+  </style>
+</head>
+<body>
+  <a href="../index.html">← Voltar ao resumo</a>
+  <h2>lib&#47;core&#47;state&#47;theme_controller.dart</h2>
+  <div class="meta">100.0% (15/15 linhas)</div>
+  <table><tr class=""><td class="ln">1</td><td class="hits"></td><td class="code"><pre>import &#39;package:material_ui&#47;material_ui.dart&#39;;</pre></td></tr>
+<tr class=""><td class="ln">2</td><td class="hits"></td><td class="code"><pre>import &#39;package:shared_preferences&#47;shared_preferences.dart&#39;;</pre></td></tr>
+<tr class=""><td class="ln">3</td><td class="hits"></td><td class="code"><pre></pre></td></tr>
+<tr class=""><td class="ln">4</td><td class="hits"></td><td class="code"><pre>&#47;&#47;&#47; App-scoped ChangeNotifier provided above [MaterialApp.router] via</pre></td></tr>
+<tr class=""><td class="ln">5</td><td class="hits"></td><td class="code"><pre>&#47;&#47;&#47; `ModularApp(provide: ...)`.</pre></td></tr>
+<tr class=""><td class="ln">6</td><td class="hits"></td><td class="code"><pre>class ThemeController extends ChangeNotifier {</pre></td></tr>
+<tr class="hit"><td class="ln">7</td><td class="hits">2</td><td class="code"><pre>  ThemeController({this.prefs}) {</pre></td></tr>
+<tr class="hit"><td class="ln">8</td><td class="hits">4</td><td class="code"><pre>    final saved = prefs?.getString(_storageKey);</pre></td></tr>
+<tr class="hit"><td class="ln">9</td><td class="hits">2</td><td class="code"><pre>    if (saved == &#39;light&#39;) {</pre></td></tr>
+<tr class="hit"><td class="ln">10</td><td class="hits">1</td><td class="code"><pre>      _mode = ThemeMode.light;</pre></td></tr>
+<tr class=""><td class="ln">11</td><td class="hits"></td><td class="code"><pre>    }</pre></td></tr>
+<tr class=""><td class="ln">12</td><td class="hits"></td><td class="code"><pre>  }</pre></td></tr>
+<tr class=""><td class="ln">13</td><td class="hits"></td><td class="code"><pre></pre></td></tr>
+<tr class=""><td class="ln">14</td><td class="hits"></td><td class="code"><pre>  static const String _storageKey = &#39;rss_flutter_modular_theme&#39;;</pre></td></tr>
+<tr class=""><td class="ln">15</td><td class="hits"></td><td class="code"><pre></pre></td></tr>
+<tr class=""><td class="ln">16</td><td class="hits"></td><td class="code"><pre>  final SharedPreferences? prefs;</pre></td></tr>
+<tr class=""><td class="ln">17</td><td class="hits"></td><td class="code"><pre>  ThemeMode _mode = ThemeMode.dark;</pre></td></tr>
+<tr class=""><td class="ln">18</td><td class="hits"></td><td class="code"><pre></pre></td></tr>
+<tr class="hit"><td class="ln">19</td><td class="hits">4</td><td class="code"><pre>  ThemeMode get mode =&gt; _mode;</pre></td></tr>
+<tr class="hit"><td class="ln">20</td><td class="hits">6</td><td class="code"><pre>  bool get isDark =&gt; _mode == ThemeMode.dark;</pre></td></tr>
+<tr class=""><td class="ln">21</td><td class="hits"></td><td class="code"><pre></pre></td></tr>
+<tr class="hit"><td class="ln">22</td><td class="hits">2</td><td class="code"><pre>  Future&lt;void&gt; toggleTheme() async {</pre></td></tr>
+<tr class="hit"><td class="ln">23</td><td class="hits">4</td><td class="code"><pre>    _mode = isDark ? ThemeMode.light : ThemeMode.dark;</pre></td></tr>
+<tr class="hit"><td class="ln">24</td><td class="hits">2</td><td class="code"><pre>    notifyListeners();</pre></td></tr>
+<tr class="hit"><td class="ln">25</td><td class="hits">6</td><td class="code"><pre>    await prefs?.setString(_storageKey, isDark ? &#39;dark&#39; : &#39;light&#39;);</pre></td></tr>
+<tr class=""><td class="ln">26</td><td class="hits"></td><td class="code"><pre>  }</pre></td></tr>
+<tr class=""><td class="ln">27</td><td class="hits"></td><td class="code"><pre></pre></td></tr>
+<tr class="hit"><td class="ln">28</td><td class="hits">1</td><td class="code"><pre>  Future&lt;void&gt; setTheme(ThemeMode nextMode) async {</pre></td></tr>
+<tr class="hit"><td class="ln">29</td><td class="hits">2</td><td class="code"><pre>    if (_mode == nextMode) return;</pre></td></tr>
+<tr class="hit"><td class="ln">30</td><td class="hits">1</td><td class="code"><pre>    _mode = nextMode;</pre></td></tr>
+<tr class="hit"><td class="ln">31</td><td class="hits">1</td><td class="code"><pre>    notifyListeners();</pre></td></tr>
+<tr class="hit"><td class="ln">32</td><td class="hits">3</td><td class="code"><pre>    await prefs?.setString(_storageKey, isDark ? &#39;dark&#39; : &#39;light&#39;);</pre></td></tr>
+<tr class=""><td class="ln">33</td><td class="hits"></td><td class="code"><pre>  }</pre></td></tr>
+<tr class=""><td class="ln">34</td><td class="hits"></td><td class="code"><pre>}</pre></td></tr>
+</table>
+</body>
+</html>
