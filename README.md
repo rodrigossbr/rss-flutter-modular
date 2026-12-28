@@ -1,5 +1,5 @@
 <div align="center">
-  <img src="./docs/logo-icon.png" alt="RSS Flutter Modular" width="140" />
+  <img src="./docs/logo-with-name.png" alt="RSS Flutter Modular" width="240" />
   <h1>RSS Flutter Modular</h1>
   <p><strong>Interactive Advanced Architecture, Routing &amp; Dependency Injection Guide for Flutter Modular v7 — Functional Modules, AutoInjector 2.2 Auto-Dispose, Page-Scoped State, Nested <code>RouterOutlet</code>, Functional Guards &amp; Custom Transitions</strong></p>
 
