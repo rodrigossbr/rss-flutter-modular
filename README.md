@@ -1,31 +1,29 @@
 <div align="center">
+  <img src="./docs/logo-icon.png" alt="RSS Flutter Modular" width="140" />
+  <h1>RSS Flutter Modular</h1>
+  <p><strong>Interactive Advanced Architecture, Routing &amp; Dependency Injection Guide for Flutter Modular v7 — Functional Modules, AutoInjector 2.2 Auto-Dispose, Page-Scoped State, Nested <code>RouterOutlet</code>, Functional Guards &amp; Custom Transitions</strong></p>
 
-<img src="docs/logo-icon.png" alt="RSS Flutter Modular" width="112" />
+  <p><a href="./README.pt-br.md">Leia em Português (PT-BR)</a></p>
 
-# RSS Flutter Modular
-
-**Interactive Advanced Architecture, Routing & Dependency Injection Guide for Flutter Modular v7**
-
-[![Flutter 3.50](https://img.shields.io/badge/Flutter-3.50%2B-02569B?style=flat-square&logo=flutter&logoColor=white)](https://flutter.dev)
-[![Dart 3.14](https://img.shields.io/badge/Dart-3.14%2B-0175C2?style=flat-square&logo=dart&logoColor=white)](https://dart.dev)
-[![Flutter Modular 7.1](https://img.shields.io/badge/flutter__modular-7.1-0EA5E9?style=flat-square)](https://pub.dev/packages/flutter_modular)
-[![License: MIT](https://img.shields.io/badge/License-MIT-10B981?style=flat-square)](LICENSE)
-
-[Live Interactive Demo (GitHub Pages)](https://rodrigossbr.github.io/rss-flutter-modular/) · [Versão em Português](README.pt-br.md) · [Changelog](CHANGELOG.md)
-
+  [![Version](https://img.shields.io/badge/Version-2.0.0-brightgreen?style=flat-square)](./CHANGELOG.md)
+  [![Live Demo](https://img.shields.io/badge/Live%20Demo-GitHub%20Pages-0284c7?style=flat-square&logo=githubpages&logoColor=white)](https://rodrigossbr.github.io/rss-flutter-modular/)
+  [![Flutter](https://img.shields.io/badge/Flutter-3.50%20Web-02569B?style=flat-square&logo=flutter&logoColor=white)](https://flutter.dev/)
+  [![Dart](https://img.shields.io/badge/Dart-3.14-0175C2?style=flat-square&logo=dart&logoColor=white)](https://dart.dev/)
+  [![Flutter Modular](https://img.shields.io/badge/Flutter%20Modular-7.1-0EA5E9?style=flat-square)](https://pub.dev/packages/flutter_modular)
+  [![Coverage](https://img.shields.io/badge/Coverage-99.8%25-10B981?style=flat-square)](./tool/generate_coverage_report.dart)
+  [![License](https://img.shields.io/badge/License-MIT-yellow.svg?style=flat-square)](./LICENSE)
 </div>
 
 ---
 
-## Overview
-
-**RSS Flutter Modular** is an interactive, deeply explanatory **Flutter Web** architectural guide built with **Flutter 3.50**, **Dart 3.14**, **Material Design 3 (`material_ui`)**, and **Flutter Modular v7.1** (`createModule`, `AutoInjector 2.2`, `RouterOutlet`, page-scoped `provide()`, functional `ModularGuard`, and `CustomTransition`).
-
-Every topic combines live interactive controls, a real-time **Modular Telemetry Inspector** drawer (`RouteState`, DI binds, automatic `dispose()`, and guard redirects), and copyable Dart code snippets.
+> [!IMPORTANT]
+> **About this project:** A hands-on reference guide and live interactive playground covering modern **Flutter Modular v7** architecture in production — functional `createModule`, `AutoInjector 2.2` upward resolution & automatic `dispose()`, page-scoped `provide()` state, nested `RouterOutlet`, functional RBAC guards, custom transitions, copyable Dart snippets, and a live **Modular Telemetry Inspector** drawer.
 
 ---
 
-## Architecture
+## 🧭 Modular Architecture & Lifecycle
+
+Every route change, feature-scoped DI bind/dispose, and guard evaluation is tracked live via `SandboxSessionService` (open the **Inspetor** drawer in the top bar to follow events in real time):
 
 ```mermaid
 flowchart TB
@@ -45,41 +43,46 @@ flowchart TB
 
 ---
 
-## Interactive Modules
+## 📚 Modules Covered in the Interactive Guide
 
-| Module | Route | Concepts Demonstrated |
+| Route | Topic | What You Can Test Live |
 | :--- | :--- | :--- |
-| **Overview** | `/guide/overview` | `createModule` anatomy, root vs feature modules, quick navigation |
-| **DI & Lifecycle** | `/guide/di` | Path-less `coreModule` (upward resolution), feature-scoped `addSingleton` with automatic `Disposable.dispose()`, and ephemeral `add<T>()` factories |
-| **Page-Scoped State** | `/guide/state` | `provide()` with `addChangeNotifier`, `context.watch<T>()` vs granular `context.select<T, R>()` (live rebuild counters), `addStream<int>()`, and `Disposable` cleanup |
-| **Navigation & Transitions** | `/guide/navigation` | `context.navigate()`, `context.pushNamed<String>()` with `RouteState.arguments` and typed `context.pop(result)`, `TransitionType.fade`, and `CustomTransition` presets |
-| **Params & Nested Outlet** | `/guide/catalog/:id` | Dynamic `:id`, `?currency=BRL\|USD`, `?highlight=true`, fictional sample catalog items, and nested child `/details` inside an inner `RouterOutlet` |
-| **Route Guards & RBAC** | `/guide/guards` → `/vault` | Functional `ModularGuard` using `inject<SandboxSessionService>()` to enforce authentication + `admin` role with automatic redirect |
-| **Custom 404** | `/guide/:unknown` | Fallback route inside the persistent shell preserving navigation |
+| `/guide/overview` | **Modern `createModule()`** | Functional root & feature module composition, `ModularApp(provide: ...)` above `MaterialApp.router`, and shortcuts to every interactive lab. |
+| `/guide/di` | **DI Modular & Auto-Dispose** | Live comparison of path-less **`coreModule`** (root singletons resolved upward), feature-scoped **`addSingleton`** (automatically disposed via `Disposable.dispose()` on route exit), and ephemeral **`add<T>()`** factories. |
+| `/guide/state` | **Page-Scoped State (`provide`)** | `addChangeNotifier` comparing **`context.watch<T>()`** vs granular **`context.select<T, R>()`** (with live rebuild counters), **`addStream<int>()`** (`StreamValue`), and non-reactive `Disposable` auto-cleanup. |
+| `/guide/navigation` | **Navigation, Arguments & Transitions** | `context.navigate()` (URL ownership) vs **`context.pushNamed<String>()`** with `RouteState.arguments` and typed **`context.pop(result)`**, plus `TransitionType.fade` and custom `CustomTransition` presets. |
+| `/guide/catalog/:id` + `/details` | **Dynamic Params & Nested `RouterOutlet`** | Dynamic `:id`, query strings (`?currency=BRL\|USD`, `?highlight=true`), fictional sample catalog items, and a nested child `/details` route rendered inside an inner `RouterOutlet`. |
+| `/guide/guards` → `/vault` | **Functional Route Guards & RBAC** | Interactive session & role (`viewer` / `admin`) sandbox testing **`vaultAccessGuard`** via `inject<SandboxSessionService>()` with automatic redirects and unlocked `/vault` view. |
+| `/guide/:unknown` | **Custom 404 & SPA Fallback** | Captures unmatched routes inside the persistent `AppShell`, paired with GitHub Pages `404.html` + `.nojekyll` deployment setup. |
 
 ---
 
-## Running Locally
+## 🚀 Quick Start
 
 ```bash
-# 1. Install dependencies
 flutter pub get
-
-# 2. Run in Chrome
 flutter run -d chrome
-
-# 3. Verify formatting, lint, tests & HTML coverage report
-dart format --output=none --set-exit-if-changed lib test
-flutter analyze
-flutter test --coverage
-dart run tool/generate_coverage_report.dart
-
-# 4. Build for GitHub Pages
-flutter build web --release --base-href "/rss-flutter-modular/"
 ```
 
----
+## 🧪 Quality & Builds
 
-## License
+```bash
+dart format --output=none --set-exit-if-changed lib test # Formatting check
+flutter analyze                                          # Static analysis (flutter_lints)
+flutter test --coverage                                  # Unit & widget tests (LCOV)
+dart run tool/generate_coverage_report.dart              # Pure-Dart HTML coverage report
+flutter build web --release --base-href "/rss-flutter-modular/" # GitHub Pages Web build
+```
 
-MIT © 2026 [Rodrigo S. Santos](https://github.com/rodrigossbr) — Imbé, RS, Brazil.
+<div align="center">
+  <hr>
+  <p>Developed with 💻 and ☕ by <strong>Rodrigo S. Santos</strong></p>
+  <img src="https://img.shields.io/badge/Location-Imbé%2C%20RS-blue?style=flat-square&logo=googlemaps&logoColor=white" alt="Location">
+  <a href="mailto:rodrigoss.br%40gmail.com" target="_blank">
+    <img src="https://img.shields.io/badge/Email-rodrigoss.br%40gmail.com-green?style=flat-square&logo=gmail&logoColor=white" alt="Email">
+  </a>
+  <a href="./LICENSE">
+    <img src="https://img.shields.io/badge/License-MIT-yellow?style=flat-square&logo=opensourceinitiative&logoColor=white" alt="License: MIT">
+  </a>
+  <p>© 2026 All rights reserved.</p>
+</div>
