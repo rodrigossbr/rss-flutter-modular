@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8" />
-  <title>lib&#47;app.dart — Cobertura</title>
+  <title>lib&#47;features&#47;guards&#47;vault_access_guard.dart — Cobertura</title>
   <style>
     body { font-family: system-ui, -apple-system, sans-serif; background:#090f1d; color:#e2e8f0; margin:0; padding:20px; }
     a { color:#38bdf8; text-decoration:none; }
@@ -18,52 +18,43 @@
 </head>
 <body>
   <a href="../index.html">← Voltar ao resumo</a>
-  <h2>lib&#47;app.dart</h2>
-  <div class="meta">100.0% (13/13 linhas)</div>
+  <h2>lib&#47;features&#47;guards&#47;vault_access_guard.dart</h2>
+  <div class="meta">100.0% (11/11 linhas)</div>
   <table><tr class=""><td class="ln">1</td><td class="hits"></td><td class="code"><pre>import &#39;package:flutter_modular&#47;flutter_modular.dart&#39;;</pre></td></tr>
-<tr class=""><td class="ln">2</td><td class="hits"></td><td class="code"><pre>import &#39;package:material_ui&#47;material_ui.dart&#39;;</pre></td></tr>
-<tr class=""><td class="ln">3</td><td class="hits"></td><td class="code"><pre>import &#39;package:shared_preferences&#47;shared_preferences.dart&#39;;</pre></td></tr>
-<tr class=""><td class="ln">4</td><td class="hits"></td><td class="code"><pre></pre></td></tr>
-<tr class=""><td class="ln">5</td><td class="hits"></td><td class="code"><pre>import &#39;app_module.dart&#39;;</pre></td></tr>
-<tr class=""><td class="ln">6</td><td class="hits"></td><td class="code"><pre>import &#39;core&#47;config&#47;app_config.dart&#39;;</pre></td></tr>
-<tr class=""><td class="ln">7</td><td class="hits"></td><td class="code"><pre>import &#39;core&#47;state&#47;theme_controller.dart&#39;;</pre></td></tr>
-<tr class=""><td class="ln">8</td><td class="hits"></td><td class="code"><pre>import &#39;core&#47;theme&#47;app_theme.dart&#39;;</pre></td></tr>
-<tr class=""><td class="ln">9</td><td class="hits"></td><td class="code"><pre></pre></td></tr>
-<tr class=""><td class="ln">10</td><td class="hits"></td><td class="code"><pre>&#47;&#47;&#47; Builds the full [ModularApp] root widget (reusable in tests with custom</pre></td></tr>
-<tr class=""><td class="ln">11</td><td class="hits"></td><td class="code"><pre>&#47;&#47;&#47; [SharedPreferences] or [initialRoute]).</pre></td></tr>
-<tr class="hit"><td class="ln">12</td><td class="hits">1</td><td class="code"><pre>Widget buildRssModularApp({</pre></td></tr>
-<tr class=""><td class="ln">13</td><td class="hits"></td><td class="code"><pre>  Key? key,</pre></td></tr>
-<tr class=""><td class="ln">14</td><td class="hits"></td><td class="code"><pre>  SharedPreferences? prefs,</pre></td></tr>
-<tr class=""><td class="ln">15</td><td class="hits"></td><td class="code"><pre>  String initialRoute = &#39;&#47;guide&#47;overview&#39;,</pre></td></tr>
-<tr class=""><td class="ln">16</td><td class="hits"></td><td class="code"><pre>}) {</pre></td></tr>
-<tr class="hit"><td class="ln">17</td><td class="hits">1</td><td class="code"><pre>  return ModularApp(</pre></td></tr>
-<tr class=""><td class="ln">18</td><td class="hits"></td><td class="code"><pre>    key: key,</pre></td></tr>
-<tr class="hit"><td class="ln">19</td><td class="hits">1</td><td class="code"><pre>    module: appModule,</pre></td></tr>
-<tr class=""><td class="ln">20</td><td class="hits"></td><td class="code"><pre>    initialRoute: initialRoute,</pre></td></tr>
-<tr class=""><td class="ln">21</td><td class="hits"></td><td class="code"><pre>    defaultTransition: TransitionType.fade,</pre></td></tr>
-<tr class="hit"><td class="ln">22</td><td class="hits">2</td><td class="code"><pre>    provide: (s) =&gt; s.addChangeNotifier&lt;ThemeController&gt;(</pre></td></tr>
-<tr class="hit"><td class="ln">23</td><td class="hits">2</td><td class="code"><pre>      () =&gt; ThemeController(prefs: prefs),</pre></td></tr>
-<tr class=""><td class="ln">24</td><td class="hits"></td><td class="code"><pre>    ),</pre></td></tr>
-<tr class=""><td class="ln">25</td><td class="hits"></td><td class="code"><pre>    child: const RssModularApp(),</pre></td></tr>
-<tr class=""><td class="ln">26</td><td class="hits"></td><td class="code"><pre>  );</pre></td></tr>
-<tr class=""><td class="ln">27</td><td class="hits"></td><td class="code"><pre>}</pre></td></tr>
-<tr class=""><td class="ln">28</td><td class="hits"></td><td class="code"><pre></pre></td></tr>
-<tr class=""><td class="ln">29</td><td class="hits"></td><td class="code"><pre>class RssModularApp extends StatelessWidget {</pre></td></tr>
-<tr class="hit"><td class="ln">30</td><td class="hits">1</td><td class="code"><pre>  const RssModularApp({super.key});</pre></td></tr>
-<tr class=""><td class="ln">31</td><td class="hits"></td><td class="code"><pre></pre></td></tr>
-<tr class="hit"><td class="ln">32</td><td class="hits">1</td><td class="code"><pre>  @override</pre></td></tr>
-<tr class=""><td class="ln">33</td><td class="hits"></td><td class="code"><pre>  Widget build(BuildContext context) {</pre></td></tr>
-<tr class="hit"><td class="ln">34</td><td class="hits">1</td><td class="code"><pre>    final theme = context.watch&lt;ThemeController&gt;();</pre></td></tr>
-<tr class="hit"><td class="ln">35</td><td class="hits">1</td><td class="code"><pre>    return MaterialApp.router(</pre></td></tr>
-<tr class=""><td class="ln">36</td><td class="hits"></td><td class="code"><pre>      title: AppConfig.appTitle,</pre></td></tr>
-<tr class=""><td class="ln">37</td><td class="hits"></td><td class="code"><pre>      debugShowCheckedModeBanner: false,</pre></td></tr>
-<tr class="hit"><td class="ln">38</td><td class="hits">1</td><td class="code"><pre>      theme: AppTheme.light(),</pre></td></tr>
-<tr class="hit"><td class="ln">39</td><td class="hits">1</td><td class="code"><pre>      darkTheme: AppTheme.dark(),</pre></td></tr>
-<tr class="hit"><td class="ln">40</td><td class="hits">1</td><td class="code"><pre>      themeMode: theme.mode,</pre></td></tr>
-<tr class="hit"><td class="ln">41</td><td class="hits">1</td><td class="code"><pre>      routerConfig: ModularApp.routerConfigOf(context),</pre></td></tr>
-<tr class=""><td class="ln">42</td><td class="hits"></td><td class="code"><pre>    );</pre></td></tr>
-<tr class=""><td class="ln">43</td><td class="hits"></td><td class="code"><pre>  }</pre></td></tr>
-<tr class=""><td class="ln">44</td><td class="hits"></td><td class="code"><pre>}</pre></td></tr>
+<tr class=""><td class="ln">2</td><td class="hits"></td><td class="code"><pre></pre></td></tr>
+<tr class=""><td class="ln">3</td><td class="hits"></td><td class="code"><pre>import &#39;..&#47;..&#47;core&#47;models&#47;telemetry_event.dart&#39;;</pre></td></tr>
+<tr class=""><td class="ln">4</td><td class="hits"></td><td class="code"><pre>import &#39;..&#47;..&#47;core&#47;services&#47;sandbox_session_service.dart&#39;;</pre></td></tr>
+<tr class=""><td class="ln">5</td><td class="hits"></td><td class="code"><pre></pre></td></tr>
+<tr class=""><td class="ln">6</td><td class="hits"></td><td class="code"><pre>&#47;&#47;&#47; Functional [ModularGuard] protecting `&#47;vault`.</pre></td></tr>
+<tr class=""><td class="ln">7</td><td class="hits"></td><td class="code"><pre>&#47;&#47;&#47;</pre></td></tr>
+<tr class=""><td class="ln">8</td><td class="hits"></td><td class="code"><pre>&#47;&#47;&#47; Uses `inject&lt;SandboxSessionService&gt;()` directly from the live Modular graph.</pre></td></tr>
+<tr class=""><td class="ln">9</td><td class="hits"></td><td class="code"><pre>&#47;&#47;&#47; Returns `null` to allow navigation, or a redirect path with query metadata</pre></td></tr>
+<tr class=""><td class="ln">10</td><td class="hits"></td><td class="code"><pre>&#47;&#47;&#47; when access is denied.</pre></td></tr>
+<tr class="hit"><td class="ln">11</td><td class="hits">2</td><td class="code"><pre>String? vaultAccessGuard(RouteState state) {</pre></td></tr>
+<tr class="hit"><td class="ln">12</td><td class="hits">2</td><td class="code"><pre>  final session = inject&lt;SandboxSessionService&gt;();</pre></td></tr>
+<tr class="hit"><td class="ln">13</td><td class="hits">2</td><td class="code"><pre>  if (!session.hasVaultAccess) {</pre></td></tr>
+<tr class="hit"><td class="ln">14</td><td class="hits">2</td><td class="code"><pre>    session.record(</pre></td></tr>
+<tr class=""><td class="ln">15</td><td class="hits"></td><td class="code"><pre>      category: TelemetryCategory.guard,</pre></td></tr>
+<tr class="hit"><td class="ln">16</td><td class="hits">6</td><td class="code"><pre>      title: &#39;Guard bloqueou ${state.uri.path}&#39;,</pre></td></tr>
+<tr class=""><td class="ln">17</td><td class="hits"></td><td class="code"><pre>      detail: &#39;Motivo: sessão não autenticada -&gt; redirect &#47;guide&#47;guards&#39;,</pre></td></tr>
+<tr class=""><td class="ln">18</td><td class="hits"></td><td class="code"><pre>    );</pre></td></tr>
+<tr class=""><td class="ln">19</td><td class="hits"></td><td class="code"><pre>    return &#39;&#47;guide&#47;guards?blocked=true&amp;reason=auth&#39;;</pre></td></tr>
+<tr class=""><td class="ln">20</td><td class="hits"></td><td class="code"><pre>  }</pre></td></tr>
+<tr class="hit"><td class="ln">21</td><td class="hits">2</td><td class="code"><pre>  if (!session.isAdmin) {</pre></td></tr>
+<tr class="hit"><td class="ln">22</td><td class="hits">2</td><td class="code"><pre>    session.record(</pre></td></tr>
+<tr class=""><td class="ln">23</td><td class="hits"></td><td class="code"><pre>      category: TelemetryCategory.guard,</pre></td></tr>
+<tr class="hit"><td class="ln">24</td><td class="hits">6</td><td class="code"><pre>      title: &#39;Guard bloqueou ${state.uri.path} (RBAC)&#39;,</pre></td></tr>
+<tr class="hit"><td class="ln">25</td><td class="hits">4</td><td class="code"><pre>      detail: &#39;Role &quot;${session.activeRole}&quot; sem permissão admin -&gt; redirect&#39;,</pre></td></tr>
+<tr class=""><td class="ln">26</td><td class="hits"></td><td class="code"><pre>    );</pre></td></tr>
+<tr class=""><td class="ln">27</td><td class="hits"></td><td class="code"><pre>    return &#39;&#47;guide&#47;guards?blocked=true&amp;reason=role&#39;;</pre></td></tr>
+<tr class=""><td class="ln">28</td><td class="hits"></td><td class="code"><pre>  }</pre></td></tr>
+<tr class="hit"><td class="ln">29</td><td class="hits">2</td><td class="code"><pre>  session.record(</pre></td></tr>
+<tr class=""><td class="ln">30</td><td class="hits"></td><td class="code"><pre>    category: TelemetryCategory.guard,</pre></td></tr>
+<tr class="hit"><td class="ln">31</td><td class="hits">6</td><td class="code"><pre>    title: &#39;Guard liberou ${state.uri.path}&#39;,</pre></td></tr>
+<tr class=""><td class="ln">32</td><td class="hits"></td><td class="code"><pre>    detail: &#39;Sessão ativa + role admin verificados com sucesso&#39;,</pre></td></tr>
+<tr class=""><td class="ln">33</td><td class="hits"></td><td class="code"><pre>  );</pre></td></tr>
+<tr class=""><td class="ln">34</td><td class="hits"></td><td class="code"><pre>  return null;</pre></td></tr>
+<tr class=""><td class="ln">35</td><td class="hits"></td><td class="code"><pre>}</pre></td></tr>
 </table>
 </body>
 </html>

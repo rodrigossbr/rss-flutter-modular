@@ -1,6 +1,7 @@
 import 'package:flutter_modular/flutter_modular.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../core/i18n/app_i18n.dart';
 import '../../core/models/telemetry_event.dart';
 import '../../core/services/catalog_service.dart';
 import '../../core/services/sandbox_session_service.dart';
@@ -8,23 +9,6 @@ import '../../shared/widgets/code_snippet_card.dart';
 import '../../shared/widgets/section_header.dart';
 import '../../shared/widgets/status_badge.dart';
 import 'di_lifecycle_services.dart';
-
-const String _diSnippet = '''
-// 1. Módulo raiz compartilhado (sem path -> nunca descartado)
-final coreModule = createModule(
-  register: (c) => c
-    ..addSingleton<SandboxSessionService>(SandboxSessionService.new)
-    ..addLazySingleton<CatalogService>(CatalogService.new),
-);
-
-// 2. Módulo de feature (com path -> binds descartados ao sair da rota)
-final diLifecycleModule = createModule(
-  path: '/di',
-  register: (c) => c
-    ..addSingleton<FeatureSessionTracker>(FeatureSessionTracker.new)
-    ..add<EphemeralToken>(EphemeralToken.new) // Factory (nova instância)
-    ..route('/', child: (ctx, state) => const DiLifecyclePage()),
-);''';
 
 class DiLifecyclePage extends StatefulWidget {
   const DiLifecyclePage({super.key});
@@ -67,6 +51,7 @@ class _DiLifecyclePageState extends State<DiLifecyclePage> {
   @override
   Widget build(BuildContext context) {
     final scheme = Theme.of(context).colorScheme;
+    final s = AppStrings.of(context);
     return SingleChildScrollView(
       padding: const EdgeInsets.all(24),
       child: Center(
@@ -75,9 +60,9 @@ class _DiLifecyclePageState extends State<DiLifecyclePage> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              const SectionHeader(
-                title: 'Injeção de Dependência & Ciclo de Vida de Módulos',
-                subtitle: 'Veja na prática a diferença entre Singletons globais (CoreModule sem path), Singletons de Feature (auto-dispose ao sair do módulo) e Factories (nova instância por resolução).',
+              SectionHeader(
+                title: s.diTitle,
+                subtitle: s.diSubtitle,
                 badgeLabel: 'AutoInjector 2.2 • Upward Resolution',
                 badgeTone: BadgeTone.success,
               ),
@@ -87,33 +72,33 @@ class _DiLifecyclePageState extends State<DiLifecyclePage> {
                   final wide = constraints.maxWidth >= 780;
                   final cards = [
                     _ScopeCard(
-                      title: 'Feature Singleton (Auto-Dispose)',
+                      title: s.diFeatureTitle,
                       badge: 'addSingleton',
                       tone: BadgeTone.success,
-                      description: 'Mantém a mesma instância enquanto você está em /guide/di. Saia para outra rota e volte para ver um novo ID nascer após o dispose automático.',
+                      description: s.diFeatureDesc,
                       highlightText:
-                          'Instância ativa: ${_tracker.instanceId}\nAcessos nesta sessão: ${_tracker.accessCount}',
-                      actionLabel: 'Reutilizar Singleton',
+                          '${s.diActiveInstance}: ${_tracker.instanceId}\n${s.diSessionAccesses}: ${_tracker.accessCount}',
+                      actionLabel: s.diReuseSingletonBtn,
                       onAction: _pingFeatureSingleton,
                     ),
                     _ScopeCard(
-                      title: 'Factory Efêmera',
+                      title: s.diFactoryTitle,
                       badge: 'add<T>()',
                       tone: BadgeTone.info,
-                      description: 'Cada chamada a inject<EphemeralToken>() fabrica uma instância inédita — ideal para casos de uso e objetos sem estado compartilhado.',
+                      description: s.diFactoryDesc,
                       highlightText:
-                          'Últimos tokens:\n${_factoryHistory.join('  •  ')}',
-                      actionLabel: 'Resolver Nova Factory',
+                          '${s.diLatestTokens}:\n${_factoryHistory.join('  •  ')}',
+                      actionLabel: s.diResolveFactoryBtn,
                       onAction: _spawnFactoryToken,
                     ),
                     _ScopeCard(
-                      title: 'Core Singleton (Raiz / Upward)',
+                      title: s.diCoreTitle,
                       badge: 'coreModule',
                       tone: BadgeTone.warning,
-                      description: 'Registrado sem path no coreModule. Sobrevive a qualquer troca de rota e é injetado automaticamente via construtor nos módulos filhos.',
+                      description: s.diCoreDesc,
                       highlightText:
-                          'CatalogService: ${_catalog.allItems.length} itens carregados\nHash permanente: #${identityHashCode(_catalog) % 10000}',
-                      actionLabel: 'Sair e testar Auto-Dispose',
+                          'CatalogService: ${_catalog.allItems.length} ${s.diItemsLoaded}\n${s.diPermanentHash}: #${identityHashCode(_catalog) % 10000}',
+                      actionLabel: s.diExitTestDisposeBtn,
                       onAction: () => context.navigate('/guide/overview'),
                     ),
                   ];
@@ -164,13 +149,14 @@ class _DiLifecyclePageState extends State<DiLifecyclePage> {
                             children: [
                               Expanded(
                                 child: Text(
-                                  'Histórico em Tempo Real (Bind / Dispose)',
+                                  s.diHistoryTitle,
                                   style: Theme.of(context).textTheme.titleMedium
                                       ?.copyWith(fontWeight: FontWeight.w700),
                                 ),
                               ),
                               StatusBadge(
-                                label: '${diEvents.length} evento(s) DI',
+                                label:
+                                    '${diEvents.length} ${s.diEventsCountSuffix}',
                                 tone: BadgeTone.info,
                               ),
                             ],
@@ -178,7 +164,7 @@ class _DiLifecyclePageState extends State<DiLifecyclePage> {
                           const SizedBox(height: 12),
                           if (diEvents.isEmpty)
                             Text(
-                              'Nenhum evento DI registrado ainda.',
+                              s.diNoEventsYet,
                               style: Theme.of(context).textTheme.bodySmall,
                             )
                           else
@@ -243,9 +229,9 @@ class _DiLifecyclePageState extends State<DiLifecyclePage> {
                 ),
               ),
               const SizedBox(height: 20),
-              const CodeSnippetCard(
+              CodeSnippetCard(
                 title: 'CoreModule (Upward) + FeatureModule (Auto-Dispose)',
-                code: _diSnippet,
+                code: s.diSnippet,
               ),
             ],
           ),

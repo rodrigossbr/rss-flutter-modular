@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8" />
-  <title>lib&#47;features&#47;guards&#47;vault_access_guard.dart — Cobertura</title>
+  <title>lib&#47;core&#47;utils&#47;modular_transitions.dart — Cobertura</title>
   <style>
     body { font-family: system-ui, -apple-system, sans-serif; background:#090f1d; color:#e2e8f0; margin:0; padding:20px; }
     a { color:#38bdf8; text-decoration:none; }
@@ -18,42 +18,42 @@
 </head>
 <body>
   <a href="../index.html">← Voltar ao resumo</a>
-  <h2>lib&#47;features&#47;guards&#47;vault_access_guard.dart</h2>
-  <div class="meta">100.0% (11/11 linhas)</div>
+  <h2>lib&#47;core&#47;utils&#47;modular_transitions.dart</h2>
+  <div class="meta">100.0% (13/13 linhas)</div>
   <table><tr class=""><td class="ln">1</td><td class="hits"></td><td class="code"><pre>import &#39;package:flutter_modular&#47;flutter_modular.dart&#39;;</pre></td></tr>
-<tr class=""><td class="ln">2</td><td class="hits"></td><td class="code"><pre></pre></td></tr>
-<tr class=""><td class="ln">3</td><td class="hits"></td><td class="code"><pre>import &#39;..&#47;..&#47;core&#47;models&#47;telemetry_event.dart&#39;;</pre></td></tr>
-<tr class=""><td class="ln">4</td><td class="hits"></td><td class="code"><pre>import &#39;..&#47;..&#47;core&#47;services&#47;sandbox_session_service.dart&#39;;</pre></td></tr>
-<tr class=""><td class="ln">5</td><td class="hits"></td><td class="code"><pre></pre></td></tr>
-<tr class=""><td class="ln">6</td><td class="hits"></td><td class="code"><pre>&#47;&#47;&#47; Functional [ModularGuard] protecting `&#47;vault`.</pre></td></tr>
-<tr class=""><td class="ln">7</td><td class="hits"></td><td class="code"><pre>&#47;&#47;&#47;</pre></td></tr>
-<tr class=""><td class="ln">8</td><td class="hits"></td><td class="code"><pre>&#47;&#47;&#47; Uses `inject&lt;SandboxSessionService&gt;()` directly from the live Modular graph.</pre></td></tr>
-<tr class=""><td class="ln">9</td><td class="hits"></td><td class="code"><pre>&#47;&#47;&#47; Returns `null` to allow navigation, or a redirect path with query metadata</pre></td></tr>
-<tr class=""><td class="ln">10</td><td class="hits"></td><td class="code"><pre>&#47;&#47;&#47; when access is denied.</pre></td></tr>
-<tr class="hit"><td class="ln">11</td><td class="hits">2</td><td class="code"><pre>String? vaultAccessGuard(RouteState state) {</pre></td></tr>
-<tr class="hit"><td class="ln">12</td><td class="hits">2</td><td class="code"><pre>  final session = inject&lt;SandboxSessionService&gt;();</pre></td></tr>
-<tr class="hit"><td class="ln">13</td><td class="hits">2</td><td class="code"><pre>  if (!session.hasVaultAccess) {</pre></td></tr>
-<tr class="hit"><td class="ln">14</td><td class="hits">2</td><td class="code"><pre>    session.record(</pre></td></tr>
-<tr class=""><td class="ln">15</td><td class="hits"></td><td class="code"><pre>      category: TelemetryCategory.guard,</pre></td></tr>
-<tr class="hit"><td class="ln">16</td><td class="hits">6</td><td class="code"><pre>      title: &#39;Guard bloqueou ${state.uri.path}&#39;,</pre></td></tr>
-<tr class=""><td class="ln">17</td><td class="hits"></td><td class="code"><pre>      detail: &#39;Motivo: sessão não autenticada -&gt; redirect &#47;guide&#47;guards&#39;,</pre></td></tr>
-<tr class=""><td class="ln">18</td><td class="hits"></td><td class="code"><pre>    );</pre></td></tr>
-<tr class=""><td class="ln">19</td><td class="hits"></td><td class="code"><pre>    return &#39;&#47;guide&#47;guards?blocked=true&amp;reason=auth&#39;;</pre></td></tr>
-<tr class=""><td class="ln">20</td><td class="hits"></td><td class="code"><pre>  }</pre></td></tr>
-<tr class="hit"><td class="ln">21</td><td class="hits">2</td><td class="code"><pre>  if (!session.isAdmin) {</pre></td></tr>
-<tr class="hit"><td class="ln">22</td><td class="hits">2</td><td class="code"><pre>    session.record(</pre></td></tr>
-<tr class=""><td class="ln">23</td><td class="hits"></td><td class="code"><pre>      category: TelemetryCategory.guard,</pre></td></tr>
-<tr class="hit"><td class="ln">24</td><td class="hits">6</td><td class="code"><pre>      title: &#39;Guard bloqueou ${state.uri.path} (RBAC)&#39;,</pre></td></tr>
-<tr class="hit"><td class="ln">25</td><td class="hits">4</td><td class="code"><pre>      detail: &#39;Role &quot;${session.activeRole}&quot; sem permissão admin -&gt; redirect&#39;,</pre></td></tr>
-<tr class=""><td class="ln">26</td><td class="hits"></td><td class="code"><pre>    );</pre></td></tr>
-<tr class=""><td class="ln">27</td><td class="hits"></td><td class="code"><pre>    return &#39;&#47;guide&#47;guards?blocked=true&amp;reason=role&#39;;</pre></td></tr>
-<tr class=""><td class="ln">28</td><td class="hits"></td><td class="code"><pre>  }</pre></td></tr>
-<tr class="hit"><td class="ln">29</td><td class="hits">2</td><td class="code"><pre>  session.record(</pre></td></tr>
-<tr class=""><td class="ln">30</td><td class="hits"></td><td class="code"><pre>    category: TelemetryCategory.guard,</pre></td></tr>
-<tr class="hit"><td class="ln">31</td><td class="hits">6</td><td class="code"><pre>    title: &#39;Guard liberou ${state.uri.path}&#39;,</pre></td></tr>
-<tr class=""><td class="ln">32</td><td class="hits"></td><td class="code"><pre>    detail: &#39;Sessão ativa + role admin verificados com sucesso&#39;,</pre></td></tr>
-<tr class=""><td class="ln">33</td><td class="hits"></td><td class="code"><pre>  );</pre></td></tr>
-<tr class=""><td class="ln">34</td><td class="hits"></td><td class="code"><pre>  return null;</pre></td></tr>
+<tr class=""><td class="ln">2</td><td class="hits"></td><td class="code"><pre>import &#39;package:material_ui&#47;material_ui.dart&#39;;</pre></td></tr>
+<tr class=""><td class="ln">3</td><td class="hits"></td><td class="code"><pre></pre></td></tr>
+<tr class=""><td class="ln">4</td><td class="hits"></td><td class="code"><pre>&#47;&#47;&#47; Reusable [CustomTransition] presets for Flutter Modular v7 routes.</pre></td></tr>
+<tr class=""><td class="ln">5</td><td class="hits"></td><td class="code"><pre>abstract final class ModularTransitions {</pre></td></tr>
+<tr class="hit"><td class="ln">6</td><td class="hits">6</td><td class="code"><pre>  static final PageTransition slideFromRight = CustomTransition(</pre></td></tr>
+<tr class=""><td class="ln">7</td><td class="hits"></td><td class="code"><pre>    duration: const Duration(milliseconds: 240),</pre></td></tr>
+<tr class="hit"><td class="ln">8</td><td class="hits">1</td><td class="code"><pre>    transitionsBuilder: (context, animation, secondaryAnimation, child) {</pre></td></tr>
+<tr class="hit"><td class="ln">9</td><td class="hits">1</td><td class="code"><pre>      final curved = CurvedAnimation(</pre></td></tr>
+<tr class=""><td class="ln">10</td><td class="hits"></td><td class="code"><pre>        parent: animation,</pre></td></tr>
+<tr class=""><td class="ln">11</td><td class="hits"></td><td class="code"><pre>        curve: Curves.easeOutCubic,</pre></td></tr>
+<tr class=""><td class="ln">12</td><td class="hits"></td><td class="code"><pre>      );</pre></td></tr>
+<tr class="hit"><td class="ln">13</td><td class="hits">1</td><td class="code"><pre>      return SlideTransition(</pre></td></tr>
+<tr class="hit"><td class="ln">14</td><td class="hits">1</td><td class="code"><pre>        position: curved.drive(</pre></td></tr>
+<tr class="hit"><td class="ln">15</td><td class="hits">1</td><td class="code"><pre>          Tween&lt;Offset&gt;(begin: const Offset(0.18, 0), end: Offset.zero),</pre></td></tr>
+<tr class=""><td class="ln">16</td><td class="hits"></td><td class="code"><pre>        ),</pre></td></tr>
+<tr class="hit"><td class="ln">17</td><td class="hits">1</td><td class="code"><pre>        child: FadeTransition(opacity: curved, child: child),</pre></td></tr>
+<tr class=""><td class="ln">18</td><td class="hits"></td><td class="code"><pre>      );</pre></td></tr>
+<tr class=""><td class="ln">19</td><td class="hits"></td><td class="code"><pre>    },</pre></td></tr>
+<tr class=""><td class="ln">20</td><td class="hits"></td><td class="code"><pre>  );</pre></td></tr>
+<tr class=""><td class="ln">21</td><td class="hits"></td><td class="code"><pre></pre></td></tr>
+<tr class="hit"><td class="ln">22</td><td class="hits">6</td><td class="code"><pre>  static final PageTransition scaleFade = CustomTransition(</pre></td></tr>
+<tr class=""><td class="ln">23</td><td class="hits"></td><td class="code"><pre>    duration: const Duration(milliseconds: 220),</pre></td></tr>
+<tr class="hit"><td class="ln">24</td><td class="hits">1</td><td class="code"><pre>    transitionsBuilder: (context, animation, secondaryAnimation, child) {</pre></td></tr>
+<tr class="hit"><td class="ln">25</td><td class="hits">1</td><td class="code"><pre>      final curved = CurvedAnimation(</pre></td></tr>
+<tr class=""><td class="ln">26</td><td class="hits"></td><td class="code"><pre>        parent: animation,</pre></td></tr>
+<tr class=""><td class="ln">27</td><td class="hits"></td><td class="code"><pre>        curve: Curves.easeOutBack,</pre></td></tr>
+<tr class=""><td class="ln">28</td><td class="hits"></td><td class="code"><pre>      );</pre></td></tr>
+<tr class="hit"><td class="ln">29</td><td class="hits">1</td><td class="code"><pre>      return ScaleTransition(</pre></td></tr>
+<tr class="hit"><td class="ln">30</td><td class="hits">2</td><td class="code"><pre>        scale: curved.drive(Tween&lt;double&gt;(begin: 0.94, end: 1.0)),</pre></td></tr>
+<tr class="hit"><td class="ln">31</td><td class="hits">1</td><td class="code"><pre>        child: FadeTransition(opacity: animation, child: child),</pre></td></tr>
+<tr class=""><td class="ln">32</td><td class="hits"></td><td class="code"><pre>      );</pre></td></tr>
+<tr class=""><td class="ln">33</td><td class="hits"></td><td class="code"><pre>    },</pre></td></tr>
+<tr class=""><td class="ln">34</td><td class="hits"></td><td class="code"><pre>  );</pre></td></tr>
 <tr class=""><td class="ln">35</td><td class="hits"></td><td class="code"><pre>}</pre></td></tr>
 </table>
 </body>

@@ -1,6 +1,7 @@
 import 'package:flutter_modular/flutter_modular.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../core/i18n/app_i18n.dart';
 import '../../core/services/catalog_service.dart';
 import '../../shared/widgets/status_badge.dart';
 
@@ -13,6 +14,8 @@ class CatalogDetailsPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final product = inject<CatalogService>().findById(itemId);
+    final s = AppStrings.of(context);
+    final copy = product != null ? s.catalogItems[product.id] : null;
     final scheme = Theme.of(context).colorScheme;
 
     return Card(
@@ -27,21 +30,18 @@ class CatalogDetailsPage extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           mainAxisSize: MainAxisSize.min,
           children: [
-            const StatusBadge(
-              label: 'Rota Filha Aninhada (Inner RouterOutlet)',
-              tone: BadgeTone.info,
-            ),
+            StatusBadge(label: s.catalogDetailsBadge, tone: BadgeTone.info),
             const SizedBox(height: 10),
             Text(
-              'Detalhes herdados de /guide/catalog/$itemId/details',
+              '${s.catalogDetailsTitlePrefix} /guide/catalog/$itemId/details',
               style: Theme.of(context).textTheme.titleSmall
                   ?.copyWith(fontWeight: FontWeight.w700),
             ),
             const SizedBox(height: 6),
             Text(
               product != null
-                  ? '${product.name} — especificações: ${product.specs.join(' • ')}.'
-                  : 'Item #$itemId não localizado no catálogo fictício.',
+                  ? '${copy?.name ?? product.name} — ${s.catalogDetailsSpecsWord}: ${(copy?.specs ?? product.specs).join(' • ')}.'
+                  : '${s.catalogDetailsNotFoundPrefix}$itemId${s.catalogDetailsNotFoundSuffix}',
               maxLines: 2,
               overflow: TextOverflow.ellipsis,
               style: Theme.of(context).textTheme.bodySmall

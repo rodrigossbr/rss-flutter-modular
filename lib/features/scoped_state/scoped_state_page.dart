@@ -1,26 +1,11 @@
 import 'package:flutter_modular/flutter_modular.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../core/i18n/app_i18n.dart';
 import '../../shared/widgets/code_snippet_card.dart';
 import '../../shared/widgets/section_header.dart';
 import '../../shared/widgets/status_badge.dart';
 import 'scoped_state_models.dart';
-
-const String _scopedStateSnippet = '''
-c.route(
-  '/state',
-  provide: (s) => s
-    ..addChangeNotifier<ScopedCounterViewModel>(ScopedCounterViewModel.new)
-    ..addStream<int>(() => Stream.periodic(const Duration(seconds: 1), (i) => i + 1))
-    ..add<PageResource>(PageResource.new), // Disposable sem reatividade
-  child: (ctx, state) => const ScopedStatePage(),
-);
-
-// Rebuilds em qualquer notifyListeners():
-final vm = context.watch<ScopedCounterViewModel>();
-
-// Rebuild GRANULAR apenas quando vm.count muda:
-final count = context.select<ScopedCounterViewModel, int>((vm) => vm.count);''';
 
 class ScopedStatePage extends StatelessWidget {
   const ScopedStatePage({super.key});
@@ -30,6 +15,7 @@ class ScopedStatePage extends StatelessWidget {
     final resource = context.read<PageResource>();
     final streamTick = context.watch<StreamValue<int>>().value ?? 0;
     final scheme = Theme.of(context).colorScheme;
+    final s = AppStrings.of(context);
 
     return SingleChildScrollView(
       padding: const EdgeInsets.all(24),
@@ -39,9 +25,9 @@ class ScopedStatePage extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              const SectionHeader(
-                title: 'Estado por Rota (Page-Scoped State)',
-                subtitle: 'No Flutter Modular v7, ViewModels vivem 1:1 com a rota via provide(). Ao sair da página, ChangeNotifiers, Streams e recursos Disposable são descartados automaticamente.',
+              SectionHeader(
+                title: s.stateTitle,
+                subtitle: s.stateSubtitle,
                 badgeLabel: 'watch • select • read',
                 badgeTone: BadgeTone.info,
               ),
@@ -58,20 +44,20 @@ class ScopedStatePage extends StatelessWidget {
                         onPressed: () =>
                             context.read<ScopedCounterViewModel>().increment(),
                         icon: const Icon(Icons.add_rounded),
-                        label: const Text('Incrementar count'),
+                        label: Text(s.stateIncrementBtn),
                       ),
                       OutlinedButton.icon(
                         onPressed: () => context
                             .read<ScopedCounterViewModel>()
                             .toggleLabel(),
                         icon: const Icon(Icons.edit_note_rounded),
-                        label: const Text('Alterar apenas nota'),
+                        label: Text(s.stateToggleNoteBtn),
                       ),
                       TextButton.icon(
                         onPressed: () =>
                             context.read<ScopedCounterViewModel>().reset(),
                         icon: const Icon(Icons.restart_alt_rounded),
-                        label: const Text('Resetar'),
+                        label: Text(s.stateResetBtn),
                       ),
                     ],
                   ),
@@ -113,13 +99,13 @@ class ScopedStatePage extends StatelessWidget {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Text(
-                            'Stream + Recurso Disposable vinculados à rota',
+                            s.stateStreamCardTitle,
                             style: Theme.of(context).textTheme.titleSmall
                                 ?.copyWith(fontWeight: FontWeight.w700),
                           ),
                           const SizedBox(height: 4),
                           Text(
-                            'A Stream é cancelada e o PageResource recebe dispose() assim que você sai de /guide/state.',
+                            s.stateStreamCardSubtitle,
                             style: Theme.of(context).textTheme.bodySmall
                                 ?.copyWith(
                                   color: scheme.onSurface.withValues(
@@ -150,10 +136,7 @@ class ScopedStatePage extends StatelessWidget {
                 ),
               ),
               const SizedBox(height: 20),
-              const CodeSnippetCard(
-                title: 'Page-Scoped provide() com watch e select',
-                code: _scopedStateSnippet,
-              ),
+              CodeSnippetCard(title: s.stateSnippetTitle, code: s.stateSnippet),
             ],
           ),
         ),
@@ -175,6 +158,7 @@ class _WatchObserverCardState extends State<_WatchObserverCard> {
   @override
   Widget build(BuildContext context) {
     final vm = context.watch<ScopedCounterViewModel>();
+    final s = AppStrings.of(context);
     _builds++;
     final scheme = Theme.of(context).colorScheme;
     return Card(
@@ -198,13 +182,13 @@ class _WatchObserverCardState extends State<_WatchObserverCard> {
             ),
             const SizedBox(height: 8),
             Text(
-              'Reconstroi em TODA notificação do ViewModel (tanto ao mudar count quanto ao mudar a nota).',
+              s.stateWatchDesc,
               style: Theme.of(context).textTheme.bodySmall
                   ?.copyWith(color: scheme.onSurface.withValues(alpha: 0.72)),
             ),
             const SizedBox(height: 12),
             Text(
-              'count = ${vm.count}\nnota  = "${vm.label}"',
+              'count = ${vm.count}\n${s.stateNoteField} = "${vm.label}"',
               style: const TextStyle(
                 fontFamily: 'monospace',
                 fontSize: 13,
@@ -231,6 +215,7 @@ class _SelectObserverCardState extends State<_SelectObserverCard> {
   @override
   Widget build(BuildContext context) {
     final count = context.select<ScopedCounterViewModel, int>((vm) => vm.count);
+    final s = AppStrings.of(context);
     _builds++;
     final scheme = Theme.of(context).colorScheme;
     return Card(
@@ -254,7 +239,7 @@ class _SelectObserverCardState extends State<_SelectObserverCard> {
             ),
             const SizedBox(height: 8),
             Text(
-              'Clique em "Alterar apenas nota" e observe: este card NÃO reconstroi porque vm.count não mudou!',
+              s.stateSelectDesc,
               style: Theme.of(context).textTheme.bodySmall
                   ?.copyWith(color: scheme.onSurface.withValues(alpha: 0.72)),
             ),

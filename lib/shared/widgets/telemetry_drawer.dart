@@ -1,6 +1,7 @@
 import 'package:flutter_modular/flutter_modular.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../core/i18n/app_i18n.dart';
 import '../../core/models/telemetry_event.dart';
 import '../../core/services/sandbox_session_service.dart';
 import 'status_badge.dart';
@@ -11,6 +12,7 @@ class TelemetryDrawer extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final session = inject<SandboxSessionService>();
+    final s = AppStrings.of(context);
     final scheme = Theme.of(context).colorScheme;
     final routeState = context.routeState();
 
@@ -46,12 +48,12 @@ class TelemetryDrawer extends StatelessWidget {
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
                             Text(
-                              'Inspetor Modular ao Vivo',
+                              s.drawerTitle,
                               style: Theme.of(context).textTheme.titleSmall
                                   ?.copyWith(fontWeight: FontWeight.w700),
                             ),
                             Text(
-                              'Rotas, Guards e ciclo de vida de DI',
+                              s.drawerSubtitle,
                               style: Theme.of(context).textTheme.labelSmall
                                   ?.copyWith(
                                     color: scheme.onSurface.withValues(
@@ -63,7 +65,7 @@ class TelemetryDrawer extends StatelessWidget {
                         ),
                       ),
                       IconButton(
-                        tooltip: 'Fechar inspetor',
+                        tooltip: s.drawerCloseTooltip,
                         icon: const Icon(Icons.close_rounded, size: 20),
                         onPressed: () => Navigator.of(context).pop(),
                       ),
@@ -83,7 +85,7 @@ class TelemetryDrawer extends StatelessWidget {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(
-                          'RouteState atual',
+                          s.drawerCurrentRouteState,
                           style: Theme.of(context).textTheme.labelSmall
                               ?.copyWith(
                                 color: scheme.primary,
@@ -130,7 +132,7 @@ class TelemetryDrawer extends StatelessWidget {
                     children: [
                       Expanded(
                         child: Text(
-                          'Eventos registrados (${events.length})',
+                          '${s.drawerRecordedEvents} (${events.length})',
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
                           style: Theme.of(context).textTheme.labelMedium
@@ -140,7 +142,7 @@ class TelemetryDrawer extends StatelessWidget {
                       if (events.isNotEmpty)
                         TextButton(
                           onPressed: session.clearEvents,
-                          child: const Text('Limpar'),
+                          child: Text(s.drawerClear),
                         ),
                     ],
                   ),
@@ -152,7 +154,7 @@ class TelemetryDrawer extends StatelessWidget {
                           child: Padding(
                             padding: const EdgeInsets.all(24),
                             child: Text(
-                              'Navegue entre os módulos ou altere guards para acompanhar binds, disposes e redirecionamentos em tempo real.',
+                              s.drawerEmpty,
                               textAlign: TextAlign.center,
                               style: Theme.of(context).textTheme.bodySmall
                                   ?.copyWith(

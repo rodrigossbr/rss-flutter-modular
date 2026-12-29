@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8" />
-  <title>lib&#47;features&#47;di_lifecycle&#47;di_lifecycle_module.dart — Cobertura</title>
+  <title>lib&#47;core&#47;core_module.dart — Cobertura</title>
   <style>
     body { font-family: system-ui, -apple-system, sans-serif; background:#090f1d; color:#e2e8f0; margin:0; padding:20px; }
     a { color:#38bdf8; text-decoration:none; }
@@ -18,27 +18,25 @@
 </head>
 <body>
   <a href="../index.html">← Voltar ao resumo</a>
-  <h2>lib&#47;features&#47;di_lifecycle&#47;di_lifecycle_module.dart</h2>
-  <div class="meta">100.0% (5/5 linhas)</div>
+  <h2>lib&#47;core&#47;core_module.dart</h2>
+  <div class="meta">100.0% (4/4 linhas)</div>
   <table><tr class=""><td class="ln">1</td><td class="hits"></td><td class="code"><pre>import &#39;package:flutter_modular&#47;flutter_modular.dart&#39;;</pre></td></tr>
 <tr class=""><td class="ln">2</td><td class="hits"></td><td class="code"><pre></pre></td></tr>
-<tr class=""><td class="ln">3</td><td class="hits"></td><td class="code"><pre>import &#39;di_lifecycle_page.dart&#39;;</pre></td></tr>
-<tr class=""><td class="ln">4</td><td class="hits"></td><td class="code"><pre>import &#39;di_lifecycle_services.dart&#39;;</pre></td></tr>
+<tr class=""><td class="ln">3</td><td class="hits"></td><td class="code"><pre>import &#39;services&#47;catalog_service.dart&#39;;</pre></td></tr>
+<tr class=""><td class="ln">4</td><td class="hits"></td><td class="code"><pre>import &#39;services&#47;sandbox_session_service.dart&#39;;</pre></td></tr>
 <tr class=""><td class="ln">5</td><td class="hits"></td><td class="code"><pre></pre></td></tr>
-<tr class=""><td class="ln">6</td><td class="hits"></td><td class="code"><pre>&#47;&#47;&#47; Feature module mounted at `&#47;di` inside `&#47;guide`.</pre></td></tr>
+<tr class=""><td class="ln">6</td><td class="hits"></td><td class="code"><pre>&#47;&#47;&#47; Path-less shared DI module (root-owned, never disposed).</pre></td></tr>
 <tr class=""><td class="ln">7</td><td class="hits"></td><td class="code"><pre>&#47;&#47;&#47;</pre></td></tr>
-<tr class=""><td class="ln">8</td><td class="hits"></td><td class="code"><pre>&#47;&#47;&#47; Because it declares `path: &#39;&#47;di&#39;`, all binds registered here are</pre></td></tr>
-<tr class=""><td class="ln">9</td><td class="hits"></td><td class="code"><pre>&#47;&#47;&#47; feature-scoped: created when entering `&#47;guide&#47;di` and disposed automatically</pre></td></tr>
-<tr class=""><td class="ln">10</td><td class="hits"></td><td class="code"><pre>&#47;&#47;&#47; when navigating away.</pre></td></tr>
-<tr class="hit"><td class="ln">11</td><td class="hits">6</td><td class="code"><pre>final Module diLifecycleModule = createModule(</pre></td></tr>
-<tr class=""><td class="ln">12</td><td class="hits"></td><td class="code"><pre>  path: &#39;&#47;di&#39;,</pre></td></tr>
-<tr class="hit"><td class="ln">13</td><td class="hits">2</td><td class="code"><pre>  register: (c) {</pre></td></tr>
-<tr class=""><td class="ln">14</td><td class="hits"></td><td class="code"><pre>    c</pre></td></tr>
-<tr class="hit"><td class="ln">15</td><td class="hits">2</td><td class="code"><pre>      ..addSingleton&lt;FeatureSessionTracker&gt;(FeatureSessionTracker.new)</pre></td></tr>
-<tr class="hit"><td class="ln">16</td><td class="hits">2</td><td class="code"><pre>      ..add&lt;EphemeralToken&gt;(EphemeralToken.new)</pre></td></tr>
-<tr class="hit"><td class="ln">17</td><td class="hits">3</td><td class="code"><pre>      ..route(&#39;&#47;&#39;, child: (ctx, state) =&gt; const DiLifecyclePage());</pre></td></tr>
-<tr class=""><td class="ln">18</td><td class="hits"></td><td class="code"><pre>  },</pre></td></tr>
-<tr class=""><td class="ln">19</td><td class="hits"></td><td class="code"><pre>);</pre></td></tr>
+<tr class=""><td class="ln">8</td><td class="hits"></td><td class="code"><pre>&#47;&#47;&#47; In Flutter Modular v7, including a module WITHOUT a `path` mounts its binds</pre></td></tr>
+<tr class=""><td class="ln">9</td><td class="hits"></td><td class="code"><pre>&#47;&#47;&#47; directly into the root injector. Feature modules resolve these dependencies</pre></td></tr>
+<tr class=""><td class="ln">10</td><td class="hits"></td><td class="code"><pre>&#47;&#47;&#47; upward automatically (`auto_injector &gt;= 2.2.0`).</pre></td></tr>
+<tr class="hit"><td class="ln">11</td><td class="hits">6</td><td class="code"><pre>final Module coreModule = createModule(</pre></td></tr>
+<tr class="hit"><td class="ln">12</td><td class="hits">2</td><td class="code"><pre>  register: (c) {</pre></td></tr>
+<tr class=""><td class="ln">13</td><td class="hits"></td><td class="code"><pre>    c</pre></td></tr>
+<tr class="hit"><td class="ln">14</td><td class="hits">2</td><td class="code"><pre>      ..addSingleton&lt;SandboxSessionService&gt;(SandboxSessionService.new)</pre></td></tr>
+<tr class="hit"><td class="ln">15</td><td class="hits">2</td><td class="code"><pre>      ..addLazySingleton&lt;CatalogService&gt;(CatalogService.new);</pre></td></tr>
+<tr class=""><td class="ln">16</td><td class="hits"></td><td class="code"><pre>  },</pre></td></tr>
+<tr class=""><td class="ln">17</td><td class="hits"></td><td class="code"><pre>);</pre></td></tr>
 </table>
 </body>
 </html>

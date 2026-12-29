@@ -3,6 +3,7 @@ import 'package:flutter_modular/flutter_modular.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:rss_flutter_modular/app.dart';
+import 'package:rss_flutter_modular/core/i18n/app_i18n.dart';
 import 'package:rss_flutter_modular/core/services/sandbox_session_service.dart';
 import 'package:rss_flutter_modular/shared/widgets/code_snippet_card.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -34,7 +35,9 @@ void main() {
   ) async {
     await setViewport(tester, const Size(1440, 960));
     final prefs = await SharedPreferences.getInstance();
-    await tester.pumpWidget(buildRssModularApp(prefs: prefs));
+    await tester.pumpWidget(
+      buildRssModularApp(prefs: prefs, initialLang: AppLang.pt),
+    );
     await tester.pumpAndSettle();
 
     // 1. Overview page + theme toggle + copy snippet + CTA buttons + footer links
@@ -272,7 +275,11 @@ void main() {
       await setViewport(tester, const Size(430, 860));
       final prefs = await SharedPreferences.getInstance();
       await tester.pumpWidget(
-        buildRssModularApp(prefs: prefs, initialRoute: '/'),
+        buildRssModularApp(
+          prefs: prefs,
+          initialRoute: '/',
+          initialLang: AppLang.pt,
+        ),
       );
       await tester.pumpAndSettle();
 
@@ -305,6 +312,7 @@ void main() {
           key: const ValueKey('catalog-999'),
           prefs: prefs,
           initialRoute: '/guide/catalog/999/details',
+          initialLang: AppLang.pt,
         ),
       );
       await tester.pumpAndSettle();
@@ -315,6 +323,49 @@ void main() {
       expect(find.textContaining('Item #999 não localizado'), findsOneWidget);
     },
   );
+
+  testWidgets('PT/EN toggle button and ?lang= URL query param override', (
+    tester,
+  ) async {
+    await setViewport(tester, const Size(1440, 960));
+    SharedPreferences.setMockInitialValues({'rss_flutter_modular_lang': 'pt'});
+    final prefs = await SharedPreferences.getInstance();
+
+    // ?lang=en from English README overrides cached PT preference
+    await tester.pumpWidget(
+      buildRssModularApp(
+        key: const ValueKey('i18n-en'),
+        prefs: prefs,
+        initialUri: Uri.parse(
+          'https://rodrigossbr.github.io/rss-flutter-modular/?lang=en',
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+    expect(
+      find.text('Advanced Interactive Flutter Modular v7 Guide'),
+      findsOneWidget,
+    );
+    expect(find.text('Copy'), findsOneWidget);
+
+    // Toggle EN -> PT using top bar pill button
+    await tester.tap(find.byKey(const ValueKey('lang-toggle-btn')));
+    await tester.pumpAndSettle();
+    expect(
+      find.text('Guia Interativo Avançado de Flutter Modular v7'),
+      findsOneWidget,
+    );
+    expect(prefs.getString('rss_flutter_modular_lang'), 'pt');
+
+    // Toggle PT -> EN again
+    await tester.tap(find.byKey(const ValueKey('lang-toggle-btn')));
+    await tester.pumpAndSettle();
+    expect(
+      find.text('Advanced Interactive Flutter Modular v7 Guide'),
+      findsOneWidget,
+    );
+    expect(prefs.getString('rss_flutter_modular_lang'), 'en');
+  });
 
   testWidgets('CodeSnippetCard renders title, language, and code', (
     tester,

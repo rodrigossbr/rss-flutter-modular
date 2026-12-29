@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8" />
-  <title>lib&#47;features&#47;di_lifecycle&#47;di_lifecycle_services.dart — Cobertura</title>
+  <title>lib&#47;core&#47;theme&#47;app_theme.dart — Cobertura</title>
   <style>
     body { font-family: system-ui, -apple-system, sans-serif; background:#090f1d; color:#e2e8f0; margin:0; padding:20px; }
     a { color:#38bdf8; text-decoration:none; }
@@ -18,65 +18,162 @@
 </head>
 <body>
   <a href="../index.html">← Voltar ao resumo</a>
-  <h2>lib&#47;features&#47;di_lifecycle&#47;di_lifecycle_services.dart</h2>
-  <div class="meta">100.0% (13/13 linhas)</div>
-  <table><tr class=""><td class="ln">1</td><td class="hits"></td><td class="code"><pre>import &#39;package:flutter_modular&#47;flutter_modular.dart&#39;;</pre></td></tr>
+  <h2>lib&#47;core&#47;theme&#47;app_theme.dart</h2>
+  <div class="meta">100.0% (37/37 linhas)</div>
+  <table><tr class=""><td class="ln">1</td><td class="hits"></td><td class="code"><pre>import &#39;package:material_ui&#47;material_ui.dart&#39;;</pre></td></tr>
 <tr class=""><td class="ln">2</td><td class="hits"></td><td class="code"><pre></pre></td></tr>
-<tr class=""><td class="ln">3</td><td class="hits"></td><td class="code"><pre>import &#39;..&#47;..&#47;core&#47;models&#47;telemetry_event.dart&#39;;</pre></td></tr>
-<tr class=""><td class="ln">4</td><td class="hits"></td><td class="code"><pre>import &#39;..&#47;..&#47;core&#47;services&#47;sandbox_session_service.dart&#39;;</pre></td></tr>
-<tr class=""><td class="ln">5</td><td class="hits"></td><td class="code"><pre></pre></td></tr>
-<tr class=""><td class="ln">6</td><td class="hits"></td><td class="code"><pre>&#47;&#47;&#47; Feature-scoped singleton registered inside `diLifecycleModule`.</pre></td></tr>
-<tr class=""><td class="ln">7</td><td class="hits"></td><td class="code"><pre>&#47;&#47;&#47;</pre></td></tr>
-<tr class=""><td class="ln">8</td><td class="hits"></td><td class="code"><pre>&#47;&#47;&#47; Automatically instantiated when entering `&#47;guide&#47;di` and disposed via</pre></td></tr>
-<tr class=""><td class="ln">9</td><td class="hits"></td><td class="code"><pre>&#47;&#47;&#47; [Disposable.dispose] the exact moment `&#47;guide&#47;di` leaves the RouterOutlet.</pre></td></tr>
-<tr class=""><td class="ln">10</td><td class="hits"></td><td class="code"><pre>&#47;&#47;&#47; Notice how [SandboxSessionService] is injected directly via constructor</pre></td></tr>
-<tr class=""><td class="ln">11</td><td class="hits"></td><td class="code"><pre>&#47;&#47;&#47; through AutoInjector upward resolution from `coreModule`.</pre></td></tr>
-<tr class=""><td class="ln">12</td><td class="hits"></td><td class="code"><pre>class FeatureSessionTracker implements Disposable {</pre></td></tr>
-<tr class="hit"><td class="ln">13</td><td class="hits">2</td><td class="code"><pre>  FeatureSessionTracker(this._session)</pre></td></tr>
-<tr class="hit"><td class="ln">14</td><td class="hits">4</td><td class="code"><pre>    : instanceId = &#39;mod-${++_sequence}&#39;,</pre></td></tr>
-<tr class="hit"><td class="ln">15</td><td class="hits">2</td><td class="code"><pre>      createdAt = DateTime.now() {</pre></td></tr>
-<tr class="hit"><td class="ln">16</td><td class="hits">4</td><td class="code"><pre>    _session.record(</pre></td></tr>
-<tr class=""><td class="ln">17</td><td class="hits"></td><td class="code"><pre>      category: TelemetryCategory.diBind,</pre></td></tr>
-<tr class="hit"><td class="ln">18</td><td class="hits">4</td><td class="code"><pre>      title: &#39;FeatureSingleton criado ($instanceId)&#39;,</pre></td></tr>
-<tr class=""><td class="ln">19</td><td class="hits"></td><td class="code"><pre>      detail: &#39;diLifecycleModule montado em &#47;guide&#47;di (auto-bind)&#39;,</pre></td></tr>
-<tr class=""><td class="ln">20</td><td class="hits"></td><td class="code"><pre>    );</pre></td></tr>
-<tr class=""><td class="ln">21</td><td class="hits"></td><td class="code"><pre>  }</pre></td></tr>
-<tr class=""><td class="ln">22</td><td class="hits"></td><td class="code"><pre></pre></td></tr>
-<tr class=""><td class="ln">23</td><td class="hits"></td><td class="code"><pre>  static int _sequence = 0;</pre></td></tr>
-<tr class=""><td class="ln">24</td><td class="hits"></td><td class="code"><pre></pre></td></tr>
-<tr class=""><td class="ln">25</td><td class="hits"></td><td class="code"><pre>  final SandboxSessionService _session;</pre></td></tr>
-<tr class=""><td class="ln">26</td><td class="hits"></td><td class="code"><pre>  final String instanceId;</pre></td></tr>
-<tr class=""><td class="ln">27</td><td class="hits"></td><td class="code"><pre>  final DateTime createdAt;</pre></td></tr>
-<tr class=""><td class="ln">28</td><td class="hits"></td><td class="code"><pre>  int accessCount = 0;</pre></td></tr>
-<tr class=""><td class="ln">29</td><td class="hits"></td><td class="code"><pre>  bool isDisposed = false;</pre></td></tr>
-<tr class=""><td class="ln">30</td><td class="hits"></td><td class="code"><pre></pre></td></tr>
-<tr class="hit"><td class="ln">31</td><td class="hits">2</td><td class="code"><pre>  int recordAccess() {</pre></td></tr>
-<tr class="hit"><td class="ln">32</td><td class="hits">4</td><td class="code"><pre>    accessCount++;</pre></td></tr>
-<tr class="hit"><td class="ln">33</td><td class="hits">2</td><td class="code"><pre>    return accessCount;</pre></td></tr>
-<tr class=""><td class="ln">34</td><td class="hits"></td><td class="code"><pre>  }</pre></td></tr>
-<tr class=""><td class="ln">35</td><td class="hits"></td><td class="code"><pre></pre></td></tr>
-<tr class="hit"><td class="ln">36</td><td class="hits">2</td><td class="code"><pre>  @override</pre></td></tr>
-<tr class=""><td class="ln">37</td><td class="hits"></td><td class="code"><pre>  void dispose() {</pre></td></tr>
-<tr class="hit"><td class="ln">38</td><td class="hits">2</td><td class="code"><pre>    isDisposed = true;</pre></td></tr>
-<tr class="hit"><td class="ln">39</td><td class="hits">4</td><td class="code"><pre>    _session.record(</pre></td></tr>
-<tr class=""><td class="ln">40</td><td class="hits"></td><td class="code"><pre>      category: TelemetryCategory.diDispose,</pre></td></tr>
-<tr class="hit"><td class="ln">41</td><td class="hits">4</td><td class="code"><pre>      title: &#39;FeatureSingleton descartado ($instanceId)&#39;,</pre></td></tr>
-<tr class=""><td class="ln">42</td><td class="hits"></td><td class="code"><pre>      detail: &#39;dispose() automático disparado ao sair de &#47;guide&#47;di&#39;,</pre></td></tr>
-<tr class=""><td class="ln">43</td><td class="hits"></td><td class="code"><pre>    );</pre></td></tr>
-<tr class=""><td class="ln">44</td><td class="hits"></td><td class="code"><pre>  }</pre></td></tr>
-<tr class=""><td class="ln">45</td><td class="hits"></td><td class="code"><pre>}</pre></td></tr>
-<tr class=""><td class="ln">46</td><td class="hits"></td><td class="code"><pre></pre></td></tr>
-<tr class=""><td class="ln">47</td><td class="hits"></td><td class="code"><pre>&#47;&#47;&#47; Factory-registered bind (`c.add&lt;EphemeralToken&gt;(EphemeralToken.new)`).</pre></td></tr>
-<tr class=""><td class="ln">48</td><td class="hits"></td><td class="code"><pre>&#47;&#47;&#47;</pre></td></tr>
-<tr class=""><td class="ln">49</td><td class="hits"></td><td class="code"><pre>&#47;&#47;&#47; Every call to `inject&lt;EphemeralToken&gt;()` produces a brand-new instance.</pre></td></tr>
-<tr class=""><td class="ln">50</td><td class="hits"></td><td class="code"><pre>class EphemeralToken {</pre></td></tr>
-<tr class="hit"><td class="ln">51</td><td class="hits">8</td><td class="code"><pre>  EphemeralToken() : tokenId = &#39;tok-${++_sequence}&#39;, createdAt = DateTime.now();</pre></td></tr>
-<tr class=""><td class="ln">52</td><td class="hits"></td><td class="code"><pre></pre></td></tr>
-<tr class=""><td class="ln">53</td><td class="hits"></td><td class="code"><pre>  static int _sequence = 0;</pre></td></tr>
-<tr class=""><td class="ln">54</td><td class="hits"></td><td class="code"><pre></pre></td></tr>
-<tr class=""><td class="ln">55</td><td class="hits"></td><td class="code"><pre>  final String tokenId;</pre></td></tr>
-<tr class=""><td class="ln">56</td><td class="hits"></td><td class="code"><pre>  final DateTime createdAt;</pre></td></tr>
-<tr class=""><td class="ln">57</td><td class="hits"></td><td class="code"><pre>}</pre></td></tr>
+<tr class=""><td class="ln">3</td><td class="hits"></td><td class="code"><pre>abstract final class AppBrand {</pre></td></tr>
+<tr class=""><td class="ln">4</td><td class="hits"></td><td class="code"><pre>  &#47;&#47; RSS Dev palette (Royal Cobalt -&gt; Ocean Cyan -&gt; Emerald)</pre></td></tr>
+<tr class=""><td class="ln">5</td><td class="hits"></td><td class="code"><pre>  static const Color cobaltBlue = Color(0xFF1D4ED8);</pre></td></tr>
+<tr class=""><td class="ln">6</td><td class="hits"></td><td class="code"><pre>  static const Color brightBlue = Color(0xFF3B82F6);</pre></td></tr>
+<tr class=""><td class="ln">7</td><td class="hits"></td><td class="code"><pre>  static const Color oceanCyan = Color(0xFF0284C7);</pre></td></tr>
+<tr class=""><td class="ln">8</td><td class="hits"></td><td class="code"><pre>  static const Color brightCyan = Color(0xFF0EA5E9);</pre></td></tr>
+<tr class=""><td class="ln">9</td><td class="hits"></td><td class="code"><pre>  static const Color teal = Color(0xFF0D9488);</pre></td></tr>
+<tr class=""><td class="ln">10</td><td class="hits"></td><td class="code"><pre>  static const Color emerald = Color(0xFF10B981);</pre></td></tr>
+<tr class=""><td class="ln">11</td><td class="hits"></td><td class="code"><pre></pre></td></tr>
+<tr class=""><td class="ln">12</td><td class="hits"></td><td class="code"><pre>  static const String logoIconAsset = &#39;assets&#47;images&#47;logo-icon.png&#39;;</pre></td></tr>
+<tr class=""><td class="ln">13</td><td class="hits"></td><td class="code"><pre></pre></td></tr>
+<tr class=""><td class="ln">14</td><td class="hits"></td><td class="code"><pre>  static const LinearGradient brandGradient = LinearGradient(</pre></td></tr>
+<tr class=""><td class="ln">15</td><td class="hits"></td><td class="code"><pre>    colors: [cobaltBlue, oceanCyan, emerald],</pre></td></tr>
+<tr class=""><td class="ln">16</td><td class="hits"></td><td class="code"><pre>    begin: Alignment.centerLeft,</pre></td></tr>
+<tr class=""><td class="ln">17</td><td class="hits"></td><td class="code"><pre>    end: Alignment.centerRight,</pre></td></tr>
+<tr class=""><td class="ln">18</td><td class="hits"></td><td class="code"><pre>  );</pre></td></tr>
+<tr class=""><td class="ln">19</td><td class="hits"></td><td class="code"><pre></pre></td></tr>
+<tr class=""><td class="ln">20</td><td class="hits"></td><td class="code"><pre>  static const LinearGradient brandGradientVivid = LinearGradient(</pre></td></tr>
+<tr class=""><td class="ln">21</td><td class="hits"></td><td class="code"><pre>    colors: [brightBlue, brightCyan, emerald],</pre></td></tr>
+<tr class=""><td class="ln">22</td><td class="hits"></td><td class="code"><pre>    begin: Alignment.centerLeft,</pre></td></tr>
+<tr class=""><td class="ln">23</td><td class="hits"></td><td class="code"><pre>    end: Alignment.centerRight,</pre></td></tr>
+<tr class=""><td class="ln">24</td><td class="hits"></td><td class="code"><pre>  );</pre></td></tr>
+<tr class=""><td class="ln">25</td><td class="hits"></td><td class="code"><pre>}</pre></td></tr>
+<tr class=""><td class="ln">26</td><td class="hits"></td><td class="code"><pre></pre></td></tr>
+<tr class=""><td class="ln">27</td><td class="hits"></td><td class="code"><pre>abstract final class AppTheme {</pre></td></tr>
+<tr class=""><td class="ln">28</td><td class="hits"></td><td class="code"><pre>  static const Color _bgDark = Color(0xFF090F1D);</pre></td></tr>
+<tr class=""><td class="ln">29</td><td class="hits"></td><td class="code"><pre>  static const Color _surfaceDark = Color(0xFF0F172A);</pre></td></tr>
+<tr class=""><td class="ln">30</td><td class="hits"></td><td class="code"><pre>  static const Color _surfaceAltDark = Color(0xFF162238);</pre></td></tr>
+<tr class=""><td class="ln">31</td><td class="hits"></td><td class="code"><pre>  static const Color _outlineDark = Color(0xFF23334F);</pre></td></tr>
+<tr class=""><td class="ln">32</td><td class="hits"></td><td class="code"><pre></pre></td></tr>
+<tr class=""><td class="ln">33</td><td class="hits"></td><td class="code"><pre>  static const Color _bgLight = Color(0xFFF3F6FB);</pre></td></tr>
+<tr class=""><td class="ln">34</td><td class="hits"></td><td class="code"><pre>  static const Color _surfaceLight = Color(0xFFFFFFFF);</pre></td></tr>
+<tr class=""><td class="ln">35</td><td class="hits"></td><td class="code"><pre>  static const Color _surfaceAltLight = Color(0xFFF8FAFC);</pre></td></tr>
+<tr class=""><td class="ln">36</td><td class="hits"></td><td class="code"><pre>  static const Color _outlineLight = Color(0xFFCBD5E1);</pre></td></tr>
+<tr class=""><td class="ln">37</td><td class="hits"></td><td class="code"><pre></pre></td></tr>
+<tr class="hit"><td class="ln">38</td><td class="hits">2</td><td class="code"><pre>  static ThemeData dark() {</pre></td></tr>
+<tr class="hit"><td class="ln">39</td><td class="hits">2</td><td class="code"><pre>    final scheme = ColorScheme.fromSeed(</pre></td></tr>
+<tr class=""><td class="ln">40</td><td class="hits"></td><td class="code"><pre>      seedColor: AppBrand.brightCyan,</pre></td></tr>
+<tr class=""><td class="ln">41</td><td class="hits"></td><td class="code"><pre>      brightness: Brightness.dark,</pre></td></tr>
+<tr class=""><td class="ln">42</td><td class="hits"></td><td class="code"><pre>      primary: AppBrand.brightCyan,</pre></td></tr>
+<tr class=""><td class="ln">43</td><td class="hits"></td><td class="code"><pre>      onPrimary: const Color(0xFF041322),</pre></td></tr>
+<tr class=""><td class="ln">44</td><td class="hits"></td><td class="code"><pre>      secondary: AppBrand.emerald,</pre></td></tr>
+<tr class=""><td class="ln">45</td><td class="hits"></td><td class="code"><pre>      tertiary: AppBrand.brightBlue,</pre></td></tr>
+<tr class=""><td class="ln">46</td><td class="hits"></td><td class="code"><pre>      surface: _surfaceDark,</pre></td></tr>
+<tr class=""><td class="ln">47</td><td class="hits"></td><td class="code"><pre>      onSurface: const Color(0xFFE2E8F0),</pre></td></tr>
+<tr class=""><td class="ln">48</td><td class="hits"></td><td class="code"><pre>      surfaceContainerHighest: _surfaceAltDark,</pre></td></tr>
+<tr class=""><td class="ln">49</td><td class="hits"></td><td class="code"><pre>      outlineVariant: _outlineDark,</pre></td></tr>
+<tr class=""><td class="ln">50</td><td class="hits"></td><td class="code"><pre>    );</pre></td></tr>
+<tr class=""><td class="ln">51</td><td class="hits"></td><td class="code"><pre></pre></td></tr>
+<tr class="hit"><td class="ln">52</td><td class="hits">2</td><td class="code"><pre>    return _baseTheme(</pre></td></tr>
+<tr class=""><td class="ln">53</td><td class="hits"></td><td class="code"><pre>      scheme: scheme,</pre></td></tr>
+<tr class=""><td class="ln">54</td><td class="hits"></td><td class="code"><pre>      scaffoldBg: _bgDark,</pre></td></tr>
+<tr class=""><td class="ln">55</td><td class="hits"></td><td class="code"><pre>      cardColor: _surfaceDark,</pre></td></tr>
+<tr class=""><td class="ln">56</td><td class="hits"></td><td class="code"><pre>      borderColor: _outlineDark,</pre></td></tr>
+<tr class=""><td class="ln">57</td><td class="hits"></td><td class="code"><pre>      inputFill: _surfaceAltDark,</pre></td></tr>
+<tr class=""><td class="ln">58</td><td class="hits"></td><td class="code"><pre>    );</pre></td></tr>
+<tr class=""><td class="ln">59</td><td class="hits"></td><td class="code"><pre>  }</pre></td></tr>
+<tr class=""><td class="ln">60</td><td class="hits"></td><td class="code"><pre></pre></td></tr>
+<tr class="hit"><td class="ln">61</td><td class="hits">2</td><td class="code"><pre>  static ThemeData light() {</pre></td></tr>
+<tr class="hit"><td class="ln">62</td><td class="hits">2</td><td class="code"><pre>    final scheme = ColorScheme.fromSeed(</pre></td></tr>
+<tr class=""><td class="ln">63</td><td class="hits"></td><td class="code"><pre>      seedColor: AppBrand.cobaltBlue,</pre></td></tr>
+<tr class=""><td class="ln">64</td><td class="hits"></td><td class="code"><pre>      brightness: Brightness.light,</pre></td></tr>
+<tr class=""><td class="ln">65</td><td class="hits"></td><td class="code"><pre>      primary: AppBrand.cobaltBlue,</pre></td></tr>
+<tr class=""><td class="ln">66</td><td class="hits"></td><td class="code"><pre>      onPrimary: Colors.white,</pre></td></tr>
+<tr class=""><td class="ln">67</td><td class="hits"></td><td class="code"><pre>      secondary: AppBrand.teal,</pre></td></tr>
+<tr class=""><td class="ln">68</td><td class="hits"></td><td class="code"><pre>      onSecondary: Colors.white,</pre></td></tr>
+<tr class=""><td class="ln">69</td><td class="hits"></td><td class="code"><pre>      tertiary: AppBrand.oceanCyan,</pre></td></tr>
+<tr class=""><td class="ln">70</td><td class="hits"></td><td class="code"><pre>      surface: _surfaceLight,</pre></td></tr>
+<tr class=""><td class="ln">71</td><td class="hits"></td><td class="code"><pre>      onSurface: const Color(0xFF0F172A),</pre></td></tr>
+<tr class=""><td class="ln">72</td><td class="hits"></td><td class="code"><pre>      surfaceContainerHighest: _surfaceAltLight,</pre></td></tr>
+<tr class=""><td class="ln">73</td><td class="hits"></td><td class="code"><pre>      outlineVariant: _outlineLight,</pre></td></tr>
+<tr class=""><td class="ln">74</td><td class="hits"></td><td class="code"><pre>    );</pre></td></tr>
+<tr class=""><td class="ln">75</td><td class="hits"></td><td class="code"><pre></pre></td></tr>
+<tr class="hit"><td class="ln">76</td><td class="hits">2</td><td class="code"><pre>    return _baseTheme(</pre></td></tr>
+<tr class=""><td class="ln">77</td><td class="hits"></td><td class="code"><pre>      scheme: scheme,</pre></td></tr>
+<tr class=""><td class="ln">78</td><td class="hits"></td><td class="code"><pre>      scaffoldBg: _bgLight,</pre></td></tr>
+<tr class=""><td class="ln">79</td><td class="hits"></td><td class="code"><pre>      cardColor: _surfaceLight,</pre></td></tr>
+<tr class=""><td class="ln">80</td><td class="hits"></td><td class="code"><pre>      borderColor: _outlineLight,</pre></td></tr>
+<tr class=""><td class="ln">81</td><td class="hits"></td><td class="code"><pre>      inputFill: _surfaceAltLight,</pre></td></tr>
+<tr class=""><td class="ln">82</td><td class="hits"></td><td class="code"><pre>    );</pre></td></tr>
+<tr class=""><td class="ln">83</td><td class="hits"></td><td class="code"><pre>  }</pre></td></tr>
+<tr class=""><td class="ln">84</td><td class="hits"></td><td class="code"><pre></pre></td></tr>
+<tr class="hit"><td class="ln">85</td><td class="hits">2</td><td class="code"><pre>  static ThemeData _baseTheme({</pre></td></tr>
+<tr class=""><td class="ln">86</td><td class="hits"></td><td class="code"><pre>    required ColorScheme scheme,</pre></td></tr>
+<tr class=""><td class="ln">87</td><td class="hits"></td><td class="code"><pre>    required Color scaffoldBg,</pre></td></tr>
+<tr class=""><td class="ln">88</td><td class="hits"></td><td class="code"><pre>    required Color cardColor,</pre></td></tr>
+<tr class=""><td class="ln">89</td><td class="hits"></td><td class="code"><pre>    required Color borderColor,</pre></td></tr>
+<tr class=""><td class="ln">90</td><td class="hits"></td><td class="code"><pre>    required Color inputFill,</pre></td></tr>
+<tr class=""><td class="ln">91</td><td class="hits"></td><td class="code"><pre>  }) {</pre></td></tr>
+<tr class="hit"><td class="ln">92</td><td class="hits">2</td><td class="code"><pre>    return ThemeData(</pre></td></tr>
+<tr class=""><td class="ln">93</td><td class="hits"></td><td class="code"><pre>      useMaterial3: true,</pre></td></tr>
+<tr class=""><td class="ln">94</td><td class="hits"></td><td class="code"><pre>      colorScheme: scheme,</pre></td></tr>
+<tr class=""><td class="ln">95</td><td class="hits"></td><td class="code"><pre>      scaffoldBackgroundColor: scaffoldBg,</pre></td></tr>
+<tr class="hit"><td class="ln">96</td><td class="hits">2</td><td class="code"><pre>      cardTheme: CardThemeData(</pre></td></tr>
+<tr class=""><td class="ln">97</td><td class="hits"></td><td class="code"><pre>        color: cardColor,</pre></td></tr>
+<tr class=""><td class="ln">98</td><td class="hits"></td><td class="code"><pre>        elevation: 0,</pre></td></tr>
+<tr class=""><td class="ln">99</td><td class="hits"></td><td class="code"><pre>        margin: EdgeInsets.zero,</pre></td></tr>
+<tr class="hit"><td class="ln">100</td><td class="hits">2</td><td class="code"><pre>        shape: RoundedRectangleBorder(</pre></td></tr>
+<tr class="hit"><td class="ln">101</td><td class="hits">2</td><td class="code"><pre>          borderRadius: BorderRadius.circular(14),</pre></td></tr>
+<tr class="hit"><td class="ln">102</td><td class="hits">2</td><td class="code"><pre>          side: BorderSide(color: borderColor),</pre></td></tr>
+<tr class=""><td class="ln">103</td><td class="hits"></td><td class="code"><pre>        ),</pre></td></tr>
+<tr class=""><td class="ln">104</td><td class="hits"></td><td class="code"><pre>      ),</pre></td></tr>
+<tr class="hit"><td class="ln">105</td><td class="hits">2</td><td class="code"><pre>      inputDecorationTheme: InputDecorationTheme(</pre></td></tr>
+<tr class=""><td class="ln">106</td><td class="hits"></td><td class="code"><pre>        filled: true,</pre></td></tr>
+<tr class=""><td class="ln">107</td><td class="hits"></td><td class="code"><pre>        fillColor: inputFill,</pre></td></tr>
+<tr class=""><td class="ln">108</td><td class="hits"></td><td class="code"><pre>        isDense: true,</pre></td></tr>
+<tr class=""><td class="ln">109</td><td class="hits"></td><td class="code"><pre>        contentPadding: const EdgeInsets.symmetric(</pre></td></tr>
+<tr class=""><td class="ln">110</td><td class="hits"></td><td class="code"><pre>          horizontal: 14,</pre></td></tr>
+<tr class=""><td class="ln">111</td><td class="hits"></td><td class="code"><pre>          vertical: 14,</pre></td></tr>
+<tr class=""><td class="ln">112</td><td class="hits"></td><td class="code"><pre>        ),</pre></td></tr>
+<tr class="hit"><td class="ln">113</td><td class="hits">2</td><td class="code"><pre>        border: OutlineInputBorder(</pre></td></tr>
+<tr class="hit"><td class="ln">114</td><td class="hits">2</td><td class="code"><pre>          borderRadius: BorderRadius.circular(10),</pre></td></tr>
+<tr class="hit"><td class="ln">115</td><td class="hits">2</td><td class="code"><pre>          borderSide: BorderSide(color: borderColor),</pre></td></tr>
+<tr class=""><td class="ln">116</td><td class="hits"></td><td class="code"><pre>        ),</pre></td></tr>
+<tr class="hit"><td class="ln">117</td><td class="hits">2</td><td class="code"><pre>        enabledBorder: OutlineInputBorder(</pre></td></tr>
+<tr class="hit"><td class="ln">118</td><td class="hits">2</td><td class="code"><pre>          borderRadius: BorderRadius.circular(10),</pre></td></tr>
+<tr class="hit"><td class="ln">119</td><td class="hits">2</td><td class="code"><pre>          borderSide: BorderSide(color: borderColor),</pre></td></tr>
+<tr class=""><td class="ln">120</td><td class="hits"></td><td class="code"><pre>        ),</pre></td></tr>
+<tr class="hit"><td class="ln">121</td><td class="hits">2</td><td class="code"><pre>        focusedBorder: OutlineInputBorder(</pre></td></tr>
+<tr class="hit"><td class="ln">122</td><td class="hits">2</td><td class="code"><pre>          borderRadius: BorderRadius.circular(10),</pre></td></tr>
+<tr class="hit"><td class="ln">123</td><td class="hits">4</td><td class="code"><pre>          borderSide: BorderSide(color: scheme.primary, width: 1.6),</pre></td></tr>
+<tr class=""><td class="ln">124</td><td class="hits"></td><td class="code"><pre>        ),</pre></td></tr>
+<tr class=""><td class="ln">125</td><td class="hits"></td><td class="code"><pre>      ),</pre></td></tr>
+<tr class="hit"><td class="ln">126</td><td class="hits">2</td><td class="code"><pre>      filledButtonTheme: FilledButtonThemeData(</pre></td></tr>
+<tr class="hit"><td class="ln">127</td><td class="hits">2</td><td class="code"><pre>        style: FilledButton.styleFrom(</pre></td></tr>
+<tr class=""><td class="ln">128</td><td class="hits"></td><td class="code"><pre>          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 13),</pre></td></tr>
+<tr class="hit"><td class="ln">129</td><td class="hits">2</td><td class="code"><pre>          shape: RoundedRectangleBorder(</pre></td></tr>
+<tr class="hit"><td class="ln">130</td><td class="hits">2</td><td class="code"><pre>            borderRadius: BorderRadius.circular(10),</pre></td></tr>
+<tr class=""><td class="ln">131</td><td class="hits"></td><td class="code"><pre>          ),</pre></td></tr>
+<tr class=""><td class="ln">132</td><td class="hits"></td><td class="code"><pre>        ),</pre></td></tr>
+<tr class=""><td class="ln">133</td><td class="hits"></td><td class="code"><pre>      ),</pre></td></tr>
+<tr class="hit"><td class="ln">134</td><td class="hits">2</td><td class="code"><pre>      outlinedButtonTheme: OutlinedButtonThemeData(</pre></td></tr>
+<tr class="hit"><td class="ln">135</td><td class="hits">2</td><td class="code"><pre>        style: OutlinedButton.styleFrom(</pre></td></tr>
+<tr class=""><td class="ln">136</td><td class="hits"></td><td class="code"><pre>          padding: const EdgeInsets.symmetric(horizontal: 15, vertical: 13),</pre></td></tr>
+<tr class="hit"><td class="ln">137</td><td class="hits">2</td><td class="code"><pre>          side: BorderSide(color: borderColor),</pre></td></tr>
+<tr class="hit"><td class="ln">138</td><td class="hits">2</td><td class="code"><pre>          shape: RoundedRectangleBorder(</pre></td></tr>
+<tr class="hit"><td class="ln">139</td><td class="hits">2</td><td class="code"><pre>            borderRadius: BorderRadius.circular(10),</pre></td></tr>
+<tr class=""><td class="ln">140</td><td class="hits"></td><td class="code"><pre>          ),</pre></td></tr>
+<tr class=""><td class="ln">141</td><td class="hits"></td><td class="code"><pre>        ),</pre></td></tr>
+<tr class=""><td class="ln">142</td><td class="hits"></td><td class="code"><pre>      ),</pre></td></tr>
+<tr class="hit"><td class="ln">143</td><td class="hits">2</td><td class="code"><pre>      dividerTheme: DividerThemeData(color: borderColor, thickness: 1),</pre></td></tr>
+<tr class="hit"><td class="ln">144</td><td class="hits">2</td><td class="code"><pre>      chipTheme: ChipThemeData(</pre></td></tr>
+<tr class="hit"><td class="ln">145</td><td class="hits">4</td><td class="code"><pre>        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),</pre></td></tr>
+<tr class="hit"><td class="ln">146</td><td class="hits">2</td><td class="code"><pre>        side: BorderSide(color: borderColor),</pre></td></tr>
+<tr class=""><td class="ln">147</td><td class="hits"></td><td class="code"><pre>      ),</pre></td></tr>
+<tr class="hit"><td class="ln">148</td><td class="hits">2</td><td class="code"><pre>      snackBarTheme: SnackBarThemeData(</pre></td></tr>
+<tr class=""><td class="ln">149</td><td class="hits"></td><td class="code"><pre>        behavior: SnackBarBehavior.floating,</pre></td></tr>
+<tr class="hit"><td class="ln">150</td><td class="hits">4</td><td class="code"><pre>        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),</pre></td></tr>
+<tr class=""><td class="ln">151</td><td class="hits"></td><td class="code"><pre>      ),</pre></td></tr>
+<tr class=""><td class="ln">152</td><td class="hits"></td><td class="code"><pre>    );</pre></td></tr>
+<tr class=""><td class="ln">153</td><td class="hits"></td><td class="code"><pre>  }</pre></td></tr>
+<tr class=""><td class="ln">154</td><td class="hits"></td><td class="code"><pre>}</pre></td></tr>
 </table>
 </body>
 </html>

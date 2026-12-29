@@ -1,6 +1,8 @@
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../core/i18n/app_i18n.dart';
+
 class CodeSnippetCard extends StatefulWidget {
   const CodeSnippetCard({
     super.key,
@@ -31,6 +33,7 @@ class _CodeSnippetCardState extends State<CodeSnippetCard> {
 
   @override
   Widget build(BuildContext context) {
+    final s = AppStrings.of(context);
     return Container(
       decoration: BoxDecoration(
         color: const Color(0xFF080E1C),
@@ -97,7 +100,7 @@ class _CodeSnippetCardState extends State<CodeSnippetCard> {
                     size: 15,
                   ),
                   label: Text(
-                    _copied ? 'Copiado!' : 'Copiar',
+                    _copied ? s.copiedBtn : s.copyBtn,
                     style: const TextStyle(fontSize: 12),
                   ),
                 ),

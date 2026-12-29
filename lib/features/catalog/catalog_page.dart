@@ -1,6 +1,7 @@
 import 'package:flutter_modular/flutter_modular.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../core/i18n/app_i18n.dart';
 import '../../core/services/catalog_service.dart';
 import '../../shared/widgets/code_snippet_card.dart';
 import '../../shared/widgets/section_header.dart';
@@ -31,10 +32,12 @@ class CatalogPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final catalog = inject<CatalogService>();
+    final s = AppStrings.of(context);
     final id = routeState.params['id'] ?? '1';
     final currency = (routeState.query['currency'] ?? 'BRL').toUpperCase();
     final highlight = routeState.query['highlight'] == 'true';
     final product = catalog.findById(id);
+    final copy = product != null ? s.catalogItems[product.id] : null;
     final isDetailsOpen = routeState.uri.path.endsWith('/details');
     final scheme = Theme.of(context).colorScheme;
 
@@ -58,10 +61,9 @@ class CatalogPage extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              const SectionHeader(
-                title:
-                    'Parâmetros Dinâmicos (:id), Query Params & RouterOutlet',
-                subtitle: 'Altere o parâmetro :id, a moeda (?currency=BRL|USD), o destaque (?highlight=true) e abra a rota filha /details dentro do RouterOutlet aninhado.',
+              SectionHeader(
+                title: s.catalogTitle,
+                subtitle: s.catalogSubtitle,
                 badgeLabel: 'RouteState • Nested Outlet',
                 badgeTone: BadgeTone.success,
               ),
@@ -79,13 +81,17 @@ class CatalogPage extends StatelessWidget {
                                 onPressed: () => context.navigate(
                                   buildUrl(item.id, details: isDetailsOpen),
                                 ),
-                                child: Text('Produto #${item.id}'),
+                                child: Text(
+                                  '${s.catalogProductPrefix} #${item.id}',
+                                ),
                               )
                             : OutlinedButton(
                                 onPressed: () => context.navigate(
                                   buildUrl(item.id, details: isDetailsOpen),
                                 ),
-                                child: Text('Produto #${item.id}'),
+                                child: Text(
+                                  '${s.catalogProductPrefix} #${item.id}',
+                                ),
                               ),
                       OutlinedButton(
                         onPressed: () => context.navigate(
@@ -96,7 +102,7 @@ class CatalogPage extends StatelessWidget {
                           ),
                         ),
                         child: Text(
-                          'Alternar Moeda (${currency == 'USD' ? 'BRL' : 'USD'})',
+                          '${s.catalogToggleCurrency} (${currency == 'USD' ? 'BRL' : 'USD'})',
                         ),
                       ),
                       OutlinedButton(
@@ -121,8 +127,8 @@ class CatalogPage extends StatelessWidget {
                         ),
                         label: Text(
                           isDetailsOpen
-                              ? 'Fechar Rota Filha /details'
-                              : 'Abrir Rota Filha /details',
+                              ? s.catalogCloseDetailsBtn
+                              : s.catalogOpenDetailsBtn,
                         ),
                       ),
                     ],
@@ -162,18 +168,19 @@ class CatalogPage extends StatelessWidget {
                                     runSpacing: 6,
                                     children: [
                                       StatusBadge(
-                                        label: product.category,
+                                        label:
+                                            copy?.category ?? product.category,
                                         tone: BadgeTone.info,
                                       ),
-                                      const StatusBadge(
-                                        label: 'Dados Fictícios de Exemplo',
+                                      StatusBadge(
+                                        label: s.catalogMockBadge,
                                         tone: BadgeTone.warning,
                                       ),
                                     ],
                                   ),
                                   const SizedBox(height: 10),
                                   Text(
-                                    product.name,
+                                    copy?.name ?? product.name,
                                     style: Theme.of(context)
                                         .textTheme
                                         .titleLarge
@@ -181,7 +188,7 @@ class CatalogPage extends StatelessWidget {
                                   ),
                                   const SizedBox(height: 4),
                                   Text(
-                                    product.summary,
+                                    copy?.summary ?? product.summary,
                                     style: Theme.of(context)
                                         .textTheme
                                         .bodyMedium
@@ -210,7 +217,7 @@ class CatalogPage extends StatelessWidget {
                           spacing: 8,
                           runSpacing: 8,
                           children: [
-                            for (final spec in product.specs)
+                            for (final spec in copy?.specs ?? product.specs)
                               StatusBadge(label: spec, tone: BadgeTone.success),
                           ],
                         ),
@@ -223,7 +230,7 @@ class CatalogPage extends StatelessWidget {
                   child: Padding(
                     padding: const EdgeInsets.all(18),
                     child: Text(
-                      'Nenhum item fictício encontrado para :id = "$id". Selecione um dos produtos acima.',
+                      '${s.catalogNotFoundBefore}$id${s.catalogNotFoundAfter}',
                       style: Theme.of(context).textTheme.bodyMedium,
                     ),
                   ),
@@ -240,7 +247,7 @@ class CatalogPage extends StatelessWidget {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        'Snapshot atual de RouteState',
+                        s.catalogSnapshotTitle,
                         style: Theme.of(context).textTheme.titleSmall
                             ?.copyWith(fontWeight: FontWeight.w700),
                       ),

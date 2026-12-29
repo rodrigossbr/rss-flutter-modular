@@ -6,7 +6,7 @@
   <p><a href="./README.md">Read in English</a></p>
 
   [![Versão](https://img.shields.io/badge/Vers%C3%A3o-2.0.0-brightgreen?style=flat-square)](./CHANGELOG.md)
-  [![Demo ao Vivo](https://img.shields.io/badge/Demo%20ao%20Vivo-GitHub%20Pages-0284c7?style=flat-square&logo=githubpages&logoColor=white)](https://rodrigossbr.github.io/rss-flutter-modular/)
+  [![Demo ao Vivo](https://img.shields.io/badge/Demo%20ao%20Vivo-GitHub%20Pages-0284c7?style=flat-square&logo=githubpages&logoColor=white)](https://rodrigossbr.github.io/rss-flutter-modular/?lang=pt)
   [![Flutter](https://img.shields.io/badge/Flutter-3.50%20Web-02569B?style=flat-square&logo=flutter&logoColor=white)](https://flutter.dev/)
   [![Dart](https://img.shields.io/badge/Dart-3.14-0175C2?style=flat-square&logo=dart&logoColor=white)](https://dart.dev/)
   [![Flutter Modular](https://img.shields.io/badge/Flutter%20Modular-7.1-0EA5E9?style=flat-square)](https://pub.dev/packages/flutter_modular)

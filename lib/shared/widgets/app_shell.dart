@@ -2,6 +2,7 @@ import 'package:flutter_modular/flutter_modular.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../core/config/app_config.dart';
+import '../../core/i18n/app_i18n.dart';
 import '../../core/services/sandbox_session_service.dart';
 import '../../core/state/theme_controller.dart';
 import '../../core/theme/app_theme.dart';
@@ -26,9 +27,9 @@ class GuideNavItem {
   final IconData selectedIcon;
 }
 
-const List<GuideNavItem> guideNavItems = [
+List<GuideNavItem> buildGuideNavItems(AppStrings s) => [
   GuideNavItem(
-    label: 'Visão Geral',
+    label: s.navOverview,
     path: '/guide/overview',
     matchPrefix: '/guide/overview',
     badge: 'v7',
@@ -36,7 +37,7 @@ const List<GuideNavItem> guideNavItems = [
     selectedIcon: Icons.hub_rounded,
   ),
   GuideNavItem(
-    label: 'DI & Ciclo de Vida',
+    label: s.navDi,
     path: '/guide/di',
     matchPrefix: '/guide/di',
     badge: 'Module',
@@ -44,7 +45,7 @@ const List<GuideNavItem> guideNavItems = [
     selectedIcon: Icons.memory_rounded,
   ),
   GuideNavItem(
-    label: 'Estado por Rota',
+    label: s.navState,
     path: '/guide/state',
     matchPrefix: '/guide/state',
     badge: 'Scoped',
@@ -52,7 +53,7 @@ const List<GuideNavItem> guideNavItems = [
     selectedIcon: Icons.bolt_rounded,
   ),
   GuideNavItem(
-    label: 'Navegação & Transições',
+    label: s.navNavigation,
     path: '/guide/navigation',
     matchPrefix: '/guide/navigation',
     badge: 'Router',
@@ -60,7 +61,7 @@ const List<GuideNavItem> guideNavItems = [
     selectedIcon: Icons.alt_route_rounded,
   ),
   GuideNavItem(
-    label: 'Parâmetros & Outlet',
+    label: s.navCatalog,
     path: '/guide/catalog/1',
     matchPrefix: '/guide/catalog',
     badge: ':id',
@@ -68,7 +69,7 @@ const List<GuideNavItem> guideNavItems = [
     selectedIcon: Icons.view_quilt_rounded,
   ),
   GuideNavItem(
-    label: 'Route Guards',
+    label: s.navGuards,
     path: '/guide/guards',
     matchPrefix: '/guide/guards',
     badge: 'RBAC',
@@ -76,7 +77,7 @@ const List<GuideNavItem> guideNavItems = [
     selectedIcon: Icons.shield_rounded,
   ),
   GuideNavItem(
-    label: 'Testar Rota 404',
+    label: s.navNotFound,
     path: '/guide/rota-inexistente',
     matchPrefix: '/guide/rota-inexistente',
     badge: '404',
@@ -151,6 +152,8 @@ class _SideNavigation extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final scheme = Theme.of(context).colorScheme;
+    final s = AppStrings.of(context);
+    final navItems = buildGuideNavItems(s);
     return Container(
       decoration: BoxDecoration(
         color: scheme.surface,
@@ -210,7 +213,7 @@ class _SideNavigation extends StatelessWidget {
                           ),
                         ),
                         Text(
-                          'Guia Interativo v7',
+                          s.shellSubtitle,
                           style: Theme.of(context).textTheme.labelSmall
                               ?.copyWith(
                                 color: scheme.onSurface.withValues(alpha: 0.65),
@@ -226,7 +229,7 @@ class _SideNavigation extends StatelessWidget {
           Padding(
             padding: const EdgeInsets.fromLTRB(16, 14, 16, 8),
             child: Text(
-              'MÓDULOS DO GUIA',
+              s.shellModulesHeading,
               style: Theme.of(context).textTheme.labelSmall?.copyWith(
                 fontWeight: FontWeight.w700,
                 letterSpacing: 0.8,
@@ -237,10 +240,10 @@ class _SideNavigation extends StatelessWidget {
           Expanded(
             child: ListView.separated(
               padding: const EdgeInsets.symmetric(horizontal: 10),
-              itemCount: guideNavItems.length,
+              itemCount: navItems.length,
               separatorBuilder: (_, _) => const SizedBox(height: 4),
               itemBuilder: (context, index) {
-                final item = guideNavItems[index];
+                final item = navItems[index];
                 final active = activePath.startsWith(item.matchPrefix);
                 return InkWell(
                   borderRadius: BorderRadius.circular(10),
@@ -335,7 +338,7 @@ class _SideNavigation extends StatelessWidget {
                   const SizedBox(width: 8),
                   Expanded(
                     child: Text(
-                      'flutter_modular 7.1 + AutoInjector 2.2 com dispose automático.',
+                      s.shellSidebarNote,
                       style: Theme.of(context).textTheme.labelSmall?.copyWith(
                         color: scheme.onSurface.withValues(alpha: 0.75),
                       ),
@@ -361,6 +364,8 @@ class _TopHeader extends StatelessWidget {
   Widget build(BuildContext context) {
     final scheme = Theme.of(context).colorScheme;
     final theme = context.watch<ThemeController>();
+    final i18n = context.watch<I18nController>();
+    final s = i18n.strings;
     final session = inject<SandboxSessionService>();
     final compact = MediaQuery.sizeOf(context).width < 720;
 
@@ -376,7 +381,7 @@ class _TopHeader extends StatelessWidget {
           if (showMenuButton)
             Builder(
               builder: (ctx) => IconButton(
-                tooltip: 'Abrir menu',
+                tooltip: s.shellOpenMenuTooltip,
                 icon: const Icon(Icons.menu_rounded),
                 onPressed: () => Scaffold.of(ctx).openDrawer(),
               ),
@@ -426,7 +431,8 @@ class _TopHeader extends StatelessWidget {
               return Builder(
                 builder: (ctx) => compact
                     ? IconButton(
-                        tooltip: 'Abrir Inspetor Modular ($count eventos)',
+                        tooltip:
+                            '${s.shellInspectorTooltipPrefix} ($count ${s.shellEventsWord})',
                         icon: Badge.count(
                           count: count,
                           isLabelVisible: count > 0,
@@ -447,16 +453,70 @@ class _TopHeader extends StatelessWidget {
                           Icons.monitor_heart_outlined,
                           size: 16,
                         ),
-                        label: Text('Inspetor ($count)'),
+                        label: Text('${s.shellInspectorLabel} ($count)'),
                       ),
               );
             },
           ),
           const SizedBox(width: 6),
+          Tooltip(
+            message: s.langToggleTooltip,
+            child: InkWell(
+              key: const ValueKey('lang-toggle-btn'),
+              borderRadius: BorderRadius.circular(8),
+              onTap: i18n.toggleLang,
+              child: Container(
+                height: 36,
+                padding: const EdgeInsets.symmetric(horizontal: 10),
+                decoration: BoxDecoration(
+                  color: scheme.surfaceContainerHighest,
+                  borderRadius: BorderRadius.circular(8),
+                  border: Border.all(color: scheme.outlineVariant),
+                ),
+                child: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Text(
+                      'PT',
+                      style: TextStyle(
+                        fontFamily: 'monospace',
+                        fontSize: 12,
+                        fontWeight: FontWeight.w700,
+                        color: i18n.isPt
+                            ? scheme.primary
+                            : scheme.onSurface.withValues(alpha: 0.55),
+                      ),
+                    ),
+                    Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: 4),
+                      child: Text(
+                        '|',
+                        style: TextStyle(
+                          fontFamily: 'monospace',
+                          fontSize: 12,
+                          color: scheme.onSurface.withValues(alpha: 0.35),
+                        ),
+                      ),
+                    ),
+                    Text(
+                      'EN',
+                      style: TextStyle(
+                        fontFamily: 'monospace',
+                        fontSize: 12,
+                        fontWeight: FontWeight.w700,
+                        color: !i18n.isPt
+                            ? scheme.primary
+                            : scheme.onSurface.withValues(alpha: 0.55),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ),
+          const SizedBox(width: 4),
           IconButton(
-            tooltip: theme.isDark
-                ? 'Alternar para tema claro'
-                : 'Alternar para tema escuro',
+            tooltip: theme.isDark ? s.shellThemeToLight : s.shellThemeToDark,
             icon: Icon(
               theme.isDark
                   ? Icons.light_mode_outlined
@@ -491,6 +551,7 @@ class _AppFooter extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final scheme = Theme.of(context).colorScheme;
+    final s = AppStrings.of(context);
     final muted = scheme.onSurface.withValues(alpha: 0.65);
 
     return Container(
@@ -521,7 +582,7 @@ class _AppFooter extends StatelessWidget {
               const SizedBox(width: 8),
               Flexible(
                 child: Text(
-                  '© 2026 Rodrigo S. Santos • Imbé, RS • Licença MIT • RSS Flutter Modular',
+                  s.shellFooterCopy,
                   style: Theme.of(context).textTheme.labelSmall
                       ?.copyWith(color: muted),
                 ),
@@ -537,9 +598,9 @@ class _AppFooter extends StatelessWidget {
                   visualDensity: VisualDensity.compact,
                   padding: const EdgeInsets.symmetric(horizontal: 8),
                 ),
-                child: const Text(
-                  'Docs Modular',
-                  style: TextStyle(fontSize: 12),
+                child: Text(
+                  s.shellDocsLink,
+                  style: const TextStyle(fontSize: 12),
                 ),
               ),
               const SizedBox(width: 6),

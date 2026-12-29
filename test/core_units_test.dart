@@ -3,6 +3,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:rss_flutter_modular/app_module.dart';
 import 'package:rss_flutter_modular/core/config/app_config.dart';
+import 'package:rss_flutter_modular/core/i18n/app_i18n.dart';
 import 'package:rss_flutter_modular/core/models/catalog_item.dart';
 import 'package:rss_flutter_modular/core/models/telemetry_event.dart';
 import 'package:rss_flutter_modular/core/services/catalog_service.dart';
@@ -101,6 +102,66 @@ void main() {
       expect(controller.mode, ThemeMode.light);
       expect(prefs.getString('rss_flutter_modular_theme'), 'light');
     });
+
+    test(
+      'I18nController resolves ?lang=, saved prefs, locale, and toggles',
+      () async {
+        expect(parseLangParam(null), isNull);
+        expect(parseLangParam('pt'), AppLang.pt);
+        expect(parseLangParam('pt-BR'), AppLang.pt);
+        expect(parseLangParam('en_US'), AppLang.en);
+        expect(parseLangParam('fr'), isNull);
+
+        expect(
+          resolveInitialAppLang(
+            uri: Uri.parse('https://example.com/?lang=en'),
+            savedCode: 'pt',
+            deviceLocaleCode: 'pt',
+          ),
+          AppLang.en,
+        );
+        expect(
+          resolveInitialAppLang(
+            uri: Uri.parse('https://example.com/'),
+            savedCode: 'pt',
+            deviceLocaleCode: 'en',
+          ),
+          AppLang.pt,
+        );
+        expect(
+          resolveInitialAppLang(
+            uri: Uri.parse('https://example.com/'),
+            deviceLocaleCode: 'pt',
+          ),
+          AppLang.pt,
+        );
+        expect(
+          resolveInitialAppLang(
+            uri: Uri.parse('https://example.com/'),
+            deviceLocaleCode: 'en',
+          ),
+          AppLang.en,
+        );
+
+        SharedPreferences.setMockInitialValues({
+          'rss_flutter_modular_lang': 'en',
+        });
+        final prefs = await SharedPreferences.getInstance();
+        final i18n = I18nController(
+          prefs: prefs,
+          initialUri: Uri.parse('https://example.com/'),
+        );
+        expect(i18n.lang, AppLang.en);
+        expect(i18n.isPt, isFalse);
+        expect(i18n.strings.copyBtn, 'Copy');
+
+        await i18n.setLang(AppLang.en); // no-op
+        await i18n.toggleLang();
+        expect(i18n.lang, AppLang.pt);
+        expect(i18n.strings.copyBtn, 'Copiar');
+        expect(prefs.getString('rss_flutter_modular_lang'), 'pt');
+      },
+    );
 
     test('AppTheme, AppConfig, ModularTransitions, and URL stub initialize cleanly', () {
       final dark = AppTheme.dark();

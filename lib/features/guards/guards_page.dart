@@ -1,30 +1,11 @@
 import 'package:flutter_modular/flutter_modular.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../core/i18n/app_i18n.dart';
 import '../../core/services/sandbox_session_service.dart';
 import '../../shared/widgets/code_snippet_card.dart';
 import '../../shared/widgets/section_header.dart';
 import '../../shared/widgets/status_badge.dart';
-
-const String _guardSnippet = '''
-String? vaultAccessGuard(RouteState state) {
-  final session = inject<SandboxSessionService>();
-  if (!session.hasVaultAccess) {
-    return '/guide/guards?blocked=true&reason=auth';
-  }
-  if (!session.isAdmin) {
-    return '/guide/guards?blocked=true&reason=role';
-  }
-  return null; // acesso liberado!
-}
-
-// Registro no AppModule:
-c.route(
-  '/vault',
-  guards: [vaultAccessGuard],
-  transition: ModularTransitions.scaleFade,
-  child: (ctx, state) => const ProtectedVaultPage(),
-);''';
 
 class GuardsPage extends StatelessWidget {
   const GuardsPage({super.key, required this.routeState});
@@ -34,6 +15,7 @@ class GuardsPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final session = inject<SandboxSessionService>();
+    final s = AppStrings.of(context);
     final blocked = routeState.query['blocked'] == 'true';
     final reason = routeState.query['reason'];
     final scheme = Theme.of(context).colorScheme;
@@ -50,9 +32,9 @@ class GuardsPage extends StatelessWidget {
               return Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                  const SectionHeader(
-                    title: 'Route Guards Funcionais & RBAC',
-                    subtitle: 'Guards no Flutter Modular v7 são funções puras `String? Function(RouteState)`. Retorne null para permitir a navegação ou uma URL de redirecionamento para bloquear.',
+                  SectionHeader(
+                    title: s.guardsTitle,
+                    subtitle: s.guardsSubtitle,
                     badgeLabel: 'ModularGuard • inject<T>()',
                     badgeTone: BadgeTone.danger,
                   ),
@@ -74,8 +56,8 @@ class GuardsPage extends StatelessWidget {
                           Expanded(
                             child: Text(
                               reason == 'role'
-                                  ? 'Acesso negado pelo vaultAccessGuard (RBAC): altere a role para "admin" para desbloquear /vault.'
-                                  : 'Acesso negado pelo vaultAccessGuard: habilite a sessão simulada e a role "admin" para acessar /vault.',
+                                  ? s.guardsBlockedRole
+                                  : s.guardsBlockedAuth,
                               style: Theme.of(context).textTheme.bodySmall
                                   ?.copyWith(fontWeight: FontWeight.w600),
                             ),
@@ -98,14 +80,14 @@ class GuardsPage extends StatelessWidget {
                             runSpacing: 8,
                             children: [
                               Text(
-                                'Controles de Sessão & Role (SandboxSessionService)',
+                                s.guardsControlsTitle,
                                 style: Theme.of(context).textTheme.titleMedium
                                     ?.copyWith(fontWeight: FontWeight.w700),
                               ),
                               StatusBadge(
                                 label: canEnter
-                                    ? 'Acesso /vault Liberado'
-                                    : 'Acesso /vault Bloqueado',
+                                    ? s.guardsAccessAllowed
+                                    : s.guardsAccessBlocked,
                                 tone: canEnter
                                     ? BadgeTone.success
                                     : BadgeTone.danger,
@@ -115,11 +97,11 @@ class GuardsPage extends StatelessWidget {
                           const SizedBox(height: 14),
                           SwitchListTile.adaptive(
                             contentPadding: EdgeInsets.zero,
-                            title: const Text('Sessão autenticada'),
+                            title: Text(s.guardsAuthSwitchTitle),
                             subtitle: Text(
                               session.hasVaultAccess
-                                  ? 'hasVaultAccess = true (passa na checagem de autenticação)'
-                                  : 'hasVaultAccess = false (redireciona com ?reason=auth)',
+                                  ? s.guardsAuthTrueSubtitle
+                                  : s.guardsAuthFalseSubtitle,
                             ),
                             value: session.hasVaultAccess,
                             onChanged: session.setVaultAccess,
@@ -131,7 +113,7 @@ class GuardsPage extends StatelessWidget {
                             crossAxisAlignment: WrapCrossAlignment.center,
                             children: [
                               Text(
-                                'Role ativa:',
+                                s.guardsActiveRoleLabel,
                                 style: Theme.of(context).textTheme.bodyMedium
                                     ?.copyWith(fontWeight: FontWeight.w600),
                               ),
@@ -155,18 +137,16 @@ class GuardsPage extends StatelessWidget {
                                   ? Icons.lock_open_rounded
                                   : Icons.lock_outline_rounded,
                             ),
-                            label: const Text(
-                              'Testar Navegação para /vault (Guard)',
-                            ),
+                            label: Text(s.guardsTestVaultBtn),
                           ),
                         ],
                       ),
                     ),
                   ),
                   const SizedBox(height: 20),
-                  const CodeSnippetCard(
+                  CodeSnippetCard(
                     title: 'lib/features/guards/vault_access_guard.dart',
-                    code: _guardSnippet,
+                    code: s.guardsSnippet,
                   ),
                 ],
               );

@@ -1,24 +1,12 @@
 import 'package:flutter_modular/flutter_modular.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../core/i18n/app_i18n.dart';
 import '../../core/models/telemetry_event.dart';
 import '../../core/services/sandbox_session_service.dart';
 import '../../shared/widgets/code_snippet_card.dart';
 import '../../shared/widgets/section_header.dart';
 import '../../shared/widgets/status_badge.dart';
-
-const String _navigationSnippet = '''
-// 1. Substitui a pilha e atualiza a URL do navegador
-context.navigate('/guide/catalog/2?currency=USD');
-
-// 2. Empilha uma rota modal passando arguments e aguardando retorno tipado
-final picked = await context.pushNamed<String>(
-  '/picker',
-  arguments: 'Origem: NavigationPage',
-);
-
-// 3. Na rota empilhada, devolve o resultado para quem chamou:
-context.pop('TransitionType.fade');''';
 
 class NavigationPage extends StatefulWidget {
   const NavigationPage({super.key});
@@ -31,6 +19,7 @@ class _NavigationPageState extends State<NavigationPage> {
   String? _lastPickerResult;
 
   Future<void> _openPicker(String path, String label) async {
+    final s = AppStrings.of(context);
     final session = inject<SandboxSessionService>();
     session.record(
       category: TelemetryCategory.route,
@@ -39,7 +28,7 @@ class _NavigationPageState extends State<NavigationPage> {
     );
     final result = await context.pushNamed<String>(
       path,
-      arguments: 'Solicitado via $label',
+      arguments: '${s.navRequestedVia} $label',
     );
     if (!mounted) return;
     if (result != null) {
@@ -55,6 +44,7 @@ class _NavigationPageState extends State<NavigationPage> {
   @override
   Widget build(BuildContext context) {
     final scheme = Theme.of(context).colorScheme;
+    final s = AppStrings.of(context);
     return SingleChildScrollView(
       padding: const EdgeInsets.all(24),
       child: Center(
@@ -63,9 +53,9 @@ class _NavigationPageState extends State<NavigationPage> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              const SectionHeader(
-                title: 'Navegação Declarativa, Arguments & Transições',
-                subtitle: 'No Flutter Modular v7, navigate() substitui o histórico e assume a URL do navegador, enquanto pushNamed<T>() empilha telas modais com arguments e retorno tipado via Future.',
+              SectionHeader(
+                title: s.navPageTitle,
+                subtitle: s.navPageSubtitle,
                 badgeLabel: 'navigate • pushNamed • CustomTransition',
                 badgeTone: BadgeTone.info,
               ),
@@ -77,13 +67,13 @@ class _NavigationPageState extends State<NavigationPage> {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        '1. pushNamed<String>() com arguments + pop(result) + Transições',
+                        s.navSection1Title,
                         style: Theme.of(context).textTheme.titleMedium
                             ?.copyWith(fontWeight: FontWeight.w700),
                       ),
                       const SizedBox(height: 4),
                       Text(
-                        'Abra a mesma página seletora usando diferentes PageTransitions registradas no AppModule e veja o valor retornado pelo context.pop(result):',
+                        s.navSection1Subtitle,
                         style: Theme.of(context).textTheme.bodySmall?.copyWith(
                           color: scheme.onSurface.withValues(alpha: 0.74),
                         ),
@@ -141,7 +131,7 @@ class _NavigationPageState extends State<NavigationPage> {
                               const SizedBox(width: 8),
                               Expanded(
                                 child: Text(
-                                  'Resultado devolvido pelo Future de pushNamed: "$_lastPickerResult"',
+                                  '${s.navPushResultPrefix} "$_lastPickerResult"',
                                   style: Theme.of(context).textTheme.bodySmall
                                       ?.copyWith(fontWeight: FontWeight.w700),
                                 ),
@@ -162,13 +152,13 @@ class _NavigationPageState extends State<NavigationPage> {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        '2. navigate() dentro do RouterOutlet (URL + Query Params)',
+                        s.navSection2Title,
                         style: Theme.of(context).textTheme.titleMedium
                             ?.copyWith(fontWeight: FontWeight.w700),
                       ),
                       const SizedBox(height: 4),
                       Text(
-                        'Estes atalhos trocam o conteúdo do RouterOutlet preservando o AppShell e refletindo a rota diretamente na barra de URL:',
+                        s.navSection2Subtitle,
                         style: Theme.of(context).textTheme.bodySmall?.copyWith(
                           color: scheme.onSurface.withValues(alpha: 0.74),
                         ),
@@ -182,16 +172,16 @@ class _NavigationPageState extends State<NavigationPage> {
                             onPressed: () => context.navigate(
                               '/guide/catalog/2?currency=USD&highlight=true',
                             ),
-                            child: const Text('Catálogo #2 (USD + Highlight)'),
+                            child: Text(s.navCatalog2Btn),
                           ),
                           OutlinedButton(
                             onPressed: () =>
                                 context.navigate('/guide/catalog/3/details'),
-                            child: const Text('Catálogo #3 (/details)'),
+                            child: Text(s.navCatalog3Btn),
                           ),
                           OutlinedButton(
                             onPressed: () => context.navigate('/guide/guards'),
-                            child: const Text('Ir para Route Guards'),
+                            child: Text(s.navGoGuardsBtn),
                           ),
                         ],
                       ),
@@ -200,10 +190,7 @@ class _NavigationPageState extends State<NavigationPage> {
                 ),
               ),
               const SizedBox(height: 20),
-              const CodeSnippetCard(
-                title: 'Navegação tipada com arguments e pop(result)',
-                code: _navigationSnippet,
-              ),
+              CodeSnippetCard(title: s.navSnippetTitle, code: s.navSnippet),
             ],
           ),
         ),

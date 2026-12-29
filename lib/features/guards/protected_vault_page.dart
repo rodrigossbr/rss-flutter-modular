@@ -1,6 +1,7 @@
 import 'package:flutter_modular/flutter_modular.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../core/i18n/app_i18n.dart';
 import '../../core/services/sandbox_session_service.dart';
 import '../../shared/widgets/status_badge.dart';
 
@@ -11,13 +12,14 @@ class ProtectedVaultPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final session = inject<SandboxSessionService>();
+    final s = AppStrings.of(context);
     final scheme = Theme.of(context).colorScheme;
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Área Protegida (/vault)'),
+        title: Text(s.vaultAppBarTitle),
         leading: IconButton(
-          tooltip: 'Voltar ao Guia de Guards',
+          tooltip: s.vaultBackTooltip,
           icon: const Icon(Icons.arrow_back_rounded),
           onPressed: () => context.navigate('/guide/guards'),
         ),
@@ -33,27 +35,30 @@ class ProtectedVaultPage extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    const Wrap(
+                    Wrap(
                       spacing: 8,
                       runSpacing: 8,
                       children: [
                         StatusBadge(
-                          label: 'Guard Aprovado',
+                          label: s.vaultApprovedBadge,
                           tone: BadgeTone.success,
                           icon: Icons.verified_user_outlined,
                         ),
-                        StatusBadge(label: 'Role: admin', tone: BadgeTone.info),
+                        const StatusBadge(
+                          label: 'Role: admin',
+                          tone: BadgeTone.info,
+                        ),
                       ],
                     ),
                     const SizedBox(height: 16),
                     Text(
-                      'Acesso autorizado à rota /vault!',
+                      s.vaultHeadline,
                       style: Theme.of(context).textTheme.headlineSmall
                           ?.copyWith(fontWeight: FontWeight.w800),
                     ),
                     const SizedBox(height: 8),
                     Text(
-                      'O vaultAccessGuard validou hasVaultAccess=${session.hasVaultAccess} e activeRole="${session.activeRole}" via inject<SandboxSessionService>() antes de construir esta página.',
+                      '${s.vaultBodyPrefix}${session.hasVaultAccess}${s.vaultBodyMiddle}${session.activeRole}${s.vaultBodySuffix}',
                       style: Theme.of(context).textTheme.bodyMedium?.copyWith(
                         color: scheme.onSurface.withValues(alpha: 0.78),
                         height: 1.5,
@@ -67,7 +72,7 @@ class ProtectedVaultPage extends StatelessWidget {
                         FilledButton.icon(
                           onPressed: () => context.navigate('/guide/guards'),
                           icon: const Icon(Icons.arrow_back_rounded),
-                          label: const Text('Voltar para Route Guards'),
+                          label: Text(s.vaultBackBtn),
                         ),
                         OutlinedButton.icon(
                           onPressed: () {
@@ -75,7 +80,7 @@ class ProtectedVaultPage extends StatelessWidget {
                             context.navigate('/vault');
                           },
                           icon: const Icon(Icons.logout_rounded),
-                          label: const Text('Revogar acesso e retestar Guard'),
+                          label: Text(s.vaultRevokeBtn),
                         ),
                       ],
                     ),

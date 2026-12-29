@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8" />
-  <title>lib&#47;app_module.dart — Cobertura</title>
+  <title>lib&#47;core&#47;i18n&#47;app_i18n.dart — Cobertura</title>
   <style>
     body { font-family: system-ui, -apple-system, sans-serif; background:#090f1d; color:#e2e8f0; margin:0; padding:20px; }
     a { color:#38bdf8; text-decoration:none; }
@@ -18,107 +18,957 @@
 </head>
 <body>
   <a href="../index.html">← Voltar ao resumo</a>
-  <h2>lib&#47;app_module.dart</h2>
-  <div class="meta">97.4% (38/39 linhas)</div>
-  <table><tr class=""><td class="ln">1</td><td class="hits"></td><td class="code"><pre>import &#39;package:flutter_modular&#47;flutter_modular.dart&#39;;</pre></td></tr>
+  <h2>lib&#47;core&#47;i18n&#47;app_i18n.dart</h2>
+  <div class="meta">97.3% (36/37 linhas)</div>
+  <table><tr class=""><td class="ln">1</td><td class="hits"></td><td class="code"><pre>import &#39;dart:ui&#39; show PlatformDispatcher;</pre></td></tr>
 <tr class=""><td class="ln">2</td><td class="hits"></td><td class="code"><pre></pre></td></tr>
-<tr class=""><td class="ln">3</td><td class="hits"></td><td class="code"><pre>import &#39;core&#47;core_module.dart&#39;;</pre></td></tr>
-<tr class=""><td class="ln">4</td><td class="hits"></td><td class="code"><pre>import &#39;core&#47;utils&#47;modular_transitions.dart&#39;;</pre></td></tr>
-<tr class=""><td class="ln">5</td><td class="hits"></td><td class="code"><pre>import &#39;features&#47;catalog&#47;catalog_module.dart&#39;;</pre></td></tr>
-<tr class=""><td class="ln">6</td><td class="hits"></td><td class="code"><pre>import &#39;features&#47;di_lifecycle&#47;di_lifecycle_module.dart&#39;;</pre></td></tr>
-<tr class=""><td class="ln">7</td><td class="hits"></td><td class="code"><pre>import &#39;features&#47;guards&#47;guards_page.dart&#39;;</pre></td></tr>
-<tr class=""><td class="ln">8</td><td class="hits"></td><td class="code"><pre>import &#39;features&#47;guards&#47;protected_vault_page.dart&#39;;</pre></td></tr>
-<tr class=""><td class="ln">9</td><td class="hits"></td><td class="code"><pre>import &#39;features&#47;guards&#47;vault_access_guard.dart&#39;;</pre></td></tr>
-<tr class=""><td class="ln">10</td><td class="hits"></td><td class="code"><pre>import &#39;features&#47;navigation&#47;navigation_page.dart&#39;;</pre></td></tr>
-<tr class=""><td class="ln">11</td><td class="hits"></td><td class="code"><pre>import &#39;features&#47;navigation&#47;picker_modal_page.dart&#39;;</pre></td></tr>
-<tr class=""><td class="ln">12</td><td class="hits"></td><td class="code"><pre>import &#39;features&#47;not_found&#47;not_found_page.dart&#39;;</pre></td></tr>
-<tr class=""><td class="ln">13</td><td class="hits"></td><td class="code"><pre>import &#39;features&#47;overview&#47;overview_page.dart&#39;;</pre></td></tr>
-<tr class=""><td class="ln">14</td><td class="hits"></td><td class="code"><pre>import &#39;features&#47;scoped_state&#47;scoped_state_models.dart&#39;;</pre></td></tr>
-<tr class=""><td class="ln">15</td><td class="hits"></td><td class="code"><pre>import &#39;features&#47;scoped_state&#47;scoped_state_page.dart&#39;;</pre></td></tr>
-<tr class=""><td class="ln">16</td><td class="hits"></td><td class="code"><pre>import &#39;shared&#47;widgets&#47;app_shell.dart&#39;;</pre></td></tr>
-<tr class=""><td class="ln">17</td><td class="hits"></td><td class="code"><pre></pre></td></tr>
-<tr class=""><td class="ln">18</td><td class="hits"></td><td class="code"><pre>&#47;&#47;&#47; Root module of **RSS Flutter Modular**.</pre></td></tr>
-<tr class=""><td class="ln">19</td><td class="hits"></td><td class="code"><pre>&#47;&#47;&#47;</pre></td></tr>
-<tr class=""><td class="ln">20</td><td class="hits"></td><td class="code"><pre>&#47;&#47;&#47; Composes the path-less [coreModule] (root-owned singletons), the persistent</pre></td></tr>
-<tr class=""><td class="ln">21</td><td class="hits"></td><td class="code"><pre>&#47;&#47;&#47; `&#47;guide` [AppShell] with nested [RouterOutlet] routes and feature modules,</pre></td></tr>
-<tr class=""><td class="ln">22</td><td class="hits"></td><td class="code"><pre>&#47;&#47;&#47; guarded `&#47;vault`, and modal transition demonstrations.</pre></td></tr>
-<tr class="hit"><td class="ln">23</td><td class="hits">6</td><td class="code"><pre>final Module appModule = createModule(</pre></td></tr>
-<tr class="hit"><td class="ln">24</td><td class="hits">2</td><td class="code"><pre>  register: (c) {</pre></td></tr>
-<tr class=""><td class="ln">25</td><td class="hits"></td><td class="code"><pre>    c</pre></td></tr>
-<tr class="hit"><td class="ln">26</td><td class="hits">4</td><td class="code"><pre>      ..module(coreModule)</pre></td></tr>
-<tr class="hit"><td class="ln">27</td><td class="hits">2</td><td class="code"><pre>      ..route(</pre></td></tr>
-<tr class=""><td class="ln">28</td><td class="hits"></td><td class="code"><pre>        &#39;&#47;&#39;,</pre></td></tr>
-<tr class="hit"><td class="ln">29</td><td class="hits">3</td><td class="code"><pre>        guards: [(_) =&gt; &#39;&#47;guide&#47;overview&#39;],</pre></td></tr>
-<tr class="miss"><td class="ln">30</td><td class="hits">0</td><td class="code"><pre>        child: (_, _) =&gt; const OverviewPage(),</pre></td></tr>
-<tr class=""><td class="ln">31</td><td class="hits"></td><td class="code"><pre>      )</pre></td></tr>
-<tr class="hit"><td class="ln">32</td><td class="hits">2</td><td class="code"><pre>      ..route(</pre></td></tr>
-<tr class=""><td class="ln">33</td><td class="hits"></td><td class="code"><pre>        &#39;&#47;guide&#39;,</pre></td></tr>
-<tr class="hit"><td class="ln">34</td><td class="hits">1</td><td class="code"><pre>        child: (_, _) =&gt; const AppShell(),</pre></td></tr>
-<tr class="hit"><td class="ln">35</td><td class="hits">2</td><td class="code"><pre>        children: (c) {</pre></td></tr>
-<tr class=""><td class="ln">36</td><td class="hits"></td><td class="code"><pre>          c</pre></td></tr>
-<tr class="hit"><td class="ln">37</td><td class="hits">2</td><td class="code"><pre>            ..route(</pre></td></tr>
-<tr class=""><td class="ln">38</td><td class="hits"></td><td class="code"><pre>              &#39;&#47;overview&#39;,</pre></td></tr>
-<tr class=""><td class="ln">39</td><td class="hits"></td><td class="code"><pre>              transition: TransitionType.fade,</pre></td></tr>
-<tr class="hit"><td class="ln">40</td><td class="hits">1</td><td class="code"><pre>              child: (_, _) =&gt; const OverviewPage(),</pre></td></tr>
-<tr class=""><td class="ln">41</td><td class="hits"></td><td class="code"><pre>            )</pre></td></tr>
-<tr class="hit"><td class="ln">42</td><td class="hits">4</td><td class="code"><pre>            ..module(diLifecycleModule)</pre></td></tr>
-<tr class="hit"><td class="ln">43</td><td class="hits">2</td><td class="code"><pre>            ..route(</pre></td></tr>
-<tr class=""><td class="ln">44</td><td class="hits"></td><td class="code"><pre>              &#39;&#47;state&#39;,</pre></td></tr>
-<tr class=""><td class="ln">45</td><td class="hits"></td><td class="code"><pre>              transition: TransitionType.fade,</pre></td></tr>
-<tr class="hit"><td class="ln">46</td><td class="hits">1</td><td class="code"><pre>              provide: (s) =&gt; s</pre></td></tr>
-<tr class="hit"><td class="ln">47</td><td class="hits">1</td><td class="code"><pre>                ..addChangeNotifier&lt;ScopedCounterViewModel&gt;(</pre></td></tr>
-<tr class=""><td class="ln">48</td><td class="hits"></td><td class="code"><pre>                  ScopedCounterViewModel.new,</pre></td></tr>
-<tr class=""><td class="ln">49</td><td class="hits"></td><td class="code"><pre>                )</pre></td></tr>
-<tr class="hit"><td class="ln">50</td><td class="hits">1</td><td class="code"><pre>                ..addStream&lt;int&gt;(</pre></td></tr>
-<tr class="hit"><td class="ln">51</td><td class="hits">2</td><td class="code"><pre>                  () =&gt; Stream&lt;int&gt;.periodic(</pre></td></tr>
-<tr class=""><td class="ln">52</td><td class="hits"></td><td class="code"><pre>                    const Duration(seconds: 1),</pre></td></tr>
-<tr class="hit"><td class="ln">53</td><td class="hits">2</td><td class="code"><pre>                    (tick) =&gt; tick + 1,</pre></td></tr>
-<tr class=""><td class="ln">54</td><td class="hits"></td><td class="code"><pre>                  ),</pre></td></tr>
-<tr class=""><td class="ln">55</td><td class="hits"></td><td class="code"><pre>                )</pre></td></tr>
-<tr class="hit"><td class="ln">56</td><td class="hits">1</td><td class="code"><pre>                ..add&lt;PageResource&gt;(PageResource.new),</pre></td></tr>
-<tr class="hit"><td class="ln">57</td><td class="hits">1</td><td class="code"><pre>              child: (_, _) =&gt; const ScopedStatePage(),</pre></td></tr>
-<tr class=""><td class="ln">58</td><td class="hits"></td><td class="code"><pre>            )</pre></td></tr>
-<tr class="hit"><td class="ln">59</td><td class="hits">2</td><td class="code"><pre>            ..route(</pre></td></tr>
-<tr class=""><td class="ln">60</td><td class="hits"></td><td class="code"><pre>              &#39;&#47;navigation&#39;,</pre></td></tr>
-<tr class=""><td class="ln">61</td><td class="hits"></td><td class="code"><pre>              transition: TransitionType.fade,</pre></td></tr>
-<tr class="hit"><td class="ln">62</td><td class="hits">1</td><td class="code"><pre>              child: (_, _) =&gt; const NavigationPage(),</pre></td></tr>
-<tr class=""><td class="ln">63</td><td class="hits"></td><td class="code"><pre>            )</pre></td></tr>
-<tr class="hit"><td class="ln">64</td><td class="hits">4</td><td class="code"><pre>            ..module(catalogModule)</pre></td></tr>
-<tr class="hit"><td class="ln">65</td><td class="hits">2</td><td class="code"><pre>            ..route(</pre></td></tr>
-<tr class=""><td class="ln">66</td><td class="hits"></td><td class="code"><pre>              &#39;&#47;guards&#39;,</pre></td></tr>
-<tr class=""><td class="ln">67</td><td class="hits"></td><td class="code"><pre>              transition: TransitionType.fade,</pre></td></tr>
-<tr class="hit"><td class="ln">68</td><td class="hits">2</td><td class="code"><pre>              child: (_, state) =&gt; GuardsPage(routeState: state),</pre></td></tr>
-<tr class=""><td class="ln">69</td><td class="hits"></td><td class="code"><pre>            )</pre></td></tr>
-<tr class="hit"><td class="ln">70</td><td class="hits">2</td><td class="code"><pre>            ..route(</pre></td></tr>
-<tr class=""><td class="ln">71</td><td class="hits"></td><td class="code"><pre>              &#39;&#47;:unknown&#39;,</pre></td></tr>
-<tr class=""><td class="ln">72</td><td class="hits"></td><td class="code"><pre>              transition: TransitionType.fade,</pre></td></tr>
-<tr class="hit"><td class="ln">73</td><td class="hits">3</td><td class="code"><pre>              child: (_, state) =&gt; NotFoundPage(attemptedUri: state.uri),</pre></td></tr>
-<tr class=""><td class="ln">74</td><td class="hits"></td><td class="code"><pre>            );</pre></td></tr>
-<tr class=""><td class="ln">75</td><td class="hits"></td><td class="code"><pre>        },</pre></td></tr>
-<tr class=""><td class="ln">76</td><td class="hits"></td><td class="code"><pre>      )</pre></td></tr>
-<tr class="hit"><td class="ln">77</td><td class="hits">2</td><td class="code"><pre>      ..route(</pre></td></tr>
-<tr class=""><td class="ln">78</td><td class="hits"></td><td class="code"><pre>        &#39;&#47;vault&#39;,</pre></td></tr>
-<tr class="hit"><td class="ln">79</td><td class="hits">2</td><td class="code"><pre>        guards: [vaultAccessGuard],</pre></td></tr>
-<tr class="hit"><td class="ln">80</td><td class="hits">2</td><td class="code"><pre>        transition: ModularTransitions.scaleFade,</pre></td></tr>
-<tr class="hit"><td class="ln">81</td><td class="hits">1</td><td class="code"><pre>        child: (_, _) =&gt; const ProtectedVaultPage(),</pre></td></tr>
-<tr class=""><td class="ln">82</td><td class="hits"></td><td class="code"><pre>      )</pre></td></tr>
-<tr class="hit"><td class="ln">83</td><td class="hits">2</td><td class="code"><pre>      ..route(</pre></td></tr>
-<tr class=""><td class="ln">84</td><td class="hits"></td><td class="code"><pre>        &#39;&#47;picker&#39;,</pre></td></tr>
-<tr class="hit"><td class="ln">85</td><td class="hits">2</td><td class="code"><pre>        transition: ModularTransitions.slideFromRight,</pre></td></tr>
-<tr class="hit"><td class="ln">86</td><td class="hits">2</td><td class="code"><pre>        child: (_, state) =&gt; PickerModalPage(routeState: state),</pre></td></tr>
-<tr class=""><td class="ln">87</td><td class="hits"></td><td class="code"><pre>      )</pre></td></tr>
-<tr class="hit"><td class="ln">88</td><td class="hits">2</td><td class="code"><pre>      ..route(</pre></td></tr>
-<tr class=""><td class="ln">89</td><td class="hits"></td><td class="code"><pre>        &#39;&#47;picker-scale&#39;,</pre></td></tr>
-<tr class="hit"><td class="ln">90</td><td class="hits">2</td><td class="code"><pre>        transition: ModularTransitions.scaleFade,</pre></td></tr>
-<tr class="hit"><td class="ln">91</td><td class="hits">2</td><td class="code"><pre>        child: (_, state) =&gt; PickerModalPage(routeState: state),</pre></td></tr>
-<tr class=""><td class="ln">92</td><td class="hits"></td><td class="code"><pre>      )</pre></td></tr>
-<tr class="hit"><td class="ln">93</td><td class="hits">2</td><td class="code"><pre>      ..route(</pre></td></tr>
-<tr class=""><td class="ln">94</td><td class="hits"></td><td class="code"><pre>        &#39;&#47;picker-fade&#39;,</pre></td></tr>
-<tr class=""><td class="ln">95</td><td class="hits"></td><td class="code"><pre>        transition: TransitionType.fade,</pre></td></tr>
-<tr class="hit"><td class="ln">96</td><td class="hits">2</td><td class="code"><pre>        child: (_, state) =&gt; PickerModalPage(routeState: state),</pre></td></tr>
-<tr class=""><td class="ln">97</td><td class="hits"></td><td class="code"><pre>      );</pre></td></tr>
-<tr class=""><td class="ln">98</td><td class="hits"></td><td class="code"><pre>  },</pre></td></tr>
-<tr class=""><td class="ln">99</td><td class="hits"></td><td class="code"><pre>);</pre></td></tr>
+<tr class=""><td class="ln">3</td><td class="hits"></td><td class="code"><pre>import &#39;package:material_ui&#47;material_ui.dart&#39;;</pre></td></tr>
+<tr class=""><td class="ln">4</td><td class="hits"></td><td class="code"><pre>import &#39;package:shared_preferences&#47;shared_preferences.dart&#39;;</pre></td></tr>
+<tr class=""><td class="ln">5</td><td class="hits"></td><td class="code"><pre></pre></td></tr>
+<tr class=""><td class="ln">6</td><td class="hits"></td><td class="code"><pre>import &#39;url_lang_sync_stub.dart&#39;</pre></td></tr>
+<tr class=""><td class="ln">7</td><td class="hits"></td><td class="code"><pre>    if (dart.library.js_interop) &#39;url_lang_sync_web.dart&#39;;</pre></td></tr>
+<tr class=""><td class="ln">8</td><td class="hits"></td><td class="code"><pre></pre></td></tr>
+<tr class=""><td class="ln">9</td><td class="hits"></td><td class="code"><pre>enum AppLang { pt, en }</pre></td></tr>
+<tr class=""><td class="ln">10</td><td class="hits"></td><td class="code"><pre></pre></td></tr>
+<tr class=""><td class="ln">11</td><td class="hits"></td><td class="code"><pre>extension AppLangX on AppLang {</pre></td></tr>
+<tr class="hit"><td class="ln">12</td><td class="hits">4</td><td class="code"><pre>  String get code =&gt; this == AppLang.pt ? &#39;pt&#39; : &#39;en&#39;;</pre></td></tr>
+<tr class="hit"><td class="ln">13</td><td class="hits">4</td><td class="code"><pre>  bool get isPt =&gt; this == AppLang.pt;</pre></td></tr>
+<tr class=""><td class="ln">14</td><td class="hits"></td><td class="code"><pre>}</pre></td></tr>
+<tr class=""><td class="ln">15</td><td class="hits"></td><td class="code"><pre></pre></td></tr>
+<tr class="hit"><td class="ln">16</td><td class="hits">2</td><td class="code"><pre>AppLang? parseLangParam(String? raw) {</pre></td></tr>
+<tr class=""><td class="ln">17</td><td class="hits"></td><td class="code"><pre>  if (raw == null) return null;</pre></td></tr>
+<tr class="hit"><td class="ln">18</td><td class="hits">4</td><td class="code"><pre>  final normalized = raw.trim().toLowerCase();</pre></td></tr>
+<tr class="hit"><td class="ln">19</td><td class="hits">2</td><td class="code"><pre>  if (normalized == &#39;pt&#39; ||</pre></td></tr>
+<tr class="hit"><td class="ln">20</td><td class="hits">2</td><td class="code"><pre>      normalized.startsWith(&#39;pt-&#39;) ||</pre></td></tr>
+<tr class="hit"><td class="ln">21</td><td class="hits">2</td><td class="code"><pre>      normalized.startsWith(&#39;pt_&#39;)) {</pre></td></tr>
+<tr class=""><td class="ln">22</td><td class="hits"></td><td class="code"><pre>    return AppLang.pt;</pre></td></tr>
+<tr class=""><td class="ln">23</td><td class="hits"></td><td class="code"><pre>  }</pre></td></tr>
+<tr class="hit"><td class="ln">24</td><td class="hits">2</td><td class="code"><pre>  if (normalized == &#39;en&#39; ||</pre></td></tr>
+<tr class="hit"><td class="ln">25</td><td class="hits">1</td><td class="code"><pre>      normalized.startsWith(&#39;en-&#39;) ||</pre></td></tr>
+<tr class="hit"><td class="ln">26</td><td class="hits">1</td><td class="code"><pre>      normalized.startsWith(&#39;en_&#39;)) {</pre></td></tr>
+<tr class=""><td class="ln">27</td><td class="hits"></td><td class="code"><pre>    return AppLang.en;</pre></td></tr>
+<tr class=""><td class="ln">28</td><td class="hits"></td><td class="code"><pre>  }</pre></td></tr>
+<tr class=""><td class="ln">29</td><td class="hits"></td><td class="code"><pre>  return null;</pre></td></tr>
+<tr class=""><td class="ln">30</td><td class="hits"></td><td class="code"><pre>}</pre></td></tr>
+<tr class=""><td class="ln">31</td><td class="hits"></td><td class="code"><pre></pre></td></tr>
+<tr class="hit"><td class="ln">32</td><td class="hits">2</td><td class="code"><pre>AppLang resolveInitialAppLang({</pre></td></tr>
+<tr class=""><td class="ln">33</td><td class="hits"></td><td class="code"><pre>  Uri? uri,</pre></td></tr>
+<tr class=""><td class="ln">34</td><td class="hits"></td><td class="code"><pre>  AppLang? explicitLang,</pre></td></tr>
+<tr class=""><td class="ln">35</td><td class="hits"></td><td class="code"><pre>  String? savedCode,</pre></td></tr>
+<tr class=""><td class="ln">36</td><td class="hits"></td><td class="code"><pre>  String? deviceLocaleCode,</pre></td></tr>
+<tr class=""><td class="ln">37</td><td class="hits"></td><td class="code"><pre>}) {</pre></td></tr>
+<tr class="hit"><td class="ln">38</td><td class="hits">7</td><td class="code"><pre>  final urlLang = parseLangParam((uri ?? Uri.base).queryParameters[&#39;lang&#39;]);</pre></td></tr>
+<tr class=""><td class="ln">39</td><td class="hits"></td><td class="code"><pre>  if (urlLang != null) return urlLang;</pre></td></tr>
+<tr class=""><td class="ln">40</td><td class="hits"></td><td class="code"><pre>  if (explicitLang != null) return explicitLang;</pre></td></tr>
+<tr class="hit"><td class="ln">41</td><td class="hits">1</td><td class="code"><pre>  final saved = parseLangParam(savedCode);</pre></td></tr>
+<tr class=""><td class="ln">42</td><td class="hits"></td><td class="code"><pre>  if (saved != null) return saved;</pre></td></tr>
+<tr class=""><td class="ln">43</td><td class="hits"></td><td class="code"><pre>  final locale =</pre></td></tr>
+<tr class="miss"><td class="ln">44</td><td class="hits">0</td><td class="code"><pre>      (deviceLocaleCode ?? PlatformDispatcher.instance.locale.languageCode)</pre></td></tr>
+<tr class="hit"><td class="ln">45</td><td class="hits">1</td><td class="code"><pre>          .toLowerCase();</pre></td></tr>
+<tr class="hit"><td class="ln">46</td><td class="hits">1</td><td class="code"><pre>  return locale.startsWith(&#39;pt&#39;) ? AppLang.pt : AppLang.en;</pre></td></tr>
+<tr class=""><td class="ln">47</td><td class="hits"></td><td class="code"><pre>}</pre></td></tr>
+<tr class=""><td class="ln">48</td><td class="hits"></td><td class="code"><pre></pre></td></tr>
+<tr class=""><td class="ln">49</td><td class="hits"></td><td class="code"><pre>&#47;&#47;&#47; App-scoped bilingual (PT-BR &#47; EN) controller provided above</pre></td></tr>
+<tr class=""><td class="ln">50</td><td class="hits"></td><td class="code"><pre>&#47;&#47;&#47; [MaterialApp.router] via `ModularApp(provide: ...)`.</pre></td></tr>
+<tr class=""><td class="ln">51</td><td class="hits"></td><td class="code"><pre>class I18nController extends ChangeNotifier {</pre></td></tr>
+<tr class="hit"><td class="ln">52</td><td class="hits">2</td><td class="code"><pre>  I18nController({</pre></td></tr>
+<tr class=""><td class="ln">53</td><td class="hits"></td><td class="code"><pre>    this.prefs,</pre></td></tr>
+<tr class=""><td class="ln">54</td><td class="hits"></td><td class="code"><pre>    Uri? initialUri,</pre></td></tr>
+<tr class=""><td class="ln">55</td><td class="hits"></td><td class="code"><pre>    AppLang? initialLang,</pre></td></tr>
+<tr class=""><td class="ln">56</td><td class="hits"></td><td class="code"><pre>    String? deviceLocaleCode,</pre></td></tr>
+<tr class="hit"><td class="ln">57</td><td class="hits">2</td><td class="code"><pre>  }) : _lang = resolveInitialAppLang(</pre></td></tr>
+<tr class=""><td class="ln">58</td><td class="hits"></td><td class="code"><pre>         uri: initialUri,</pre></td></tr>
+<tr class=""><td class="ln">59</td><td class="hits"></td><td class="code"><pre>         explicitLang: initialLang,</pre></td></tr>
+<tr class="hit"><td class="ln">60</td><td class="hits">2</td><td class="code"><pre>         savedCode: prefs?.getString(_storageKey),</pre></td></tr>
+<tr class=""><td class="ln">61</td><td class="hits"></td><td class="code"><pre>         deviceLocaleCode: deviceLocaleCode,</pre></td></tr>
+<tr class=""><td class="ln">62</td><td class="hits"></td><td class="code"><pre>       );</pre></td></tr>
+<tr class=""><td class="ln">63</td><td class="hits"></td><td class="code"><pre></pre></td></tr>
+<tr class=""><td class="ln">64</td><td class="hits"></td><td class="code"><pre>  static const String _storageKey = &#39;rss_flutter_modular_lang&#39;;</pre></td></tr>
+<tr class=""><td class="ln">65</td><td class="hits"></td><td class="code"><pre></pre></td></tr>
+<tr class=""><td class="ln">66</td><td class="hits"></td><td class="code"><pre>  final SharedPreferences? prefs;</pre></td></tr>
+<tr class=""><td class="ln">67</td><td class="hits"></td><td class="code"><pre>  AppLang _lang;</pre></td></tr>
+<tr class=""><td class="ln">68</td><td class="hits"></td><td class="code"><pre></pre></td></tr>
+<tr class="hit"><td class="ln">69</td><td class="hits">2</td><td class="code"><pre>  AppLang get lang =&gt; _lang;</pre></td></tr>
+<tr class="hit"><td class="ln">70</td><td class="hits">6</td><td class="code"><pre>  bool get isPt =&gt; _lang.isPt;</pre></td></tr>
+<tr class="hit"><td class="ln">71</td><td class="hits">6</td><td class="code"><pre>  AppStrings get strings =&gt; _lang.isPt ? AppStrings.pt : AppStrings.en;</pre></td></tr>
+<tr class=""><td class="ln">72</td><td class="hits"></td><td class="code"><pre></pre></td></tr>
+<tr class="hit"><td class="ln">73</td><td class="hits">2</td><td class="code"><pre>  Future&lt;void&gt; setLang(AppLang next) async {</pre></td></tr>
+<tr class="hit"><td class="ln">74</td><td class="hits">4</td><td class="code"><pre>    if (_lang == next) return;</pre></td></tr>
+<tr class="hit"><td class="ln">75</td><td class="hits">2</td><td class="code"><pre>    _lang = next;</pre></td></tr>
+<tr class="hit"><td class="ln">76</td><td class="hits">2</td><td class="code"><pre>    notifyListeners();</pre></td></tr>
+<tr class="hit"><td class="ln">77</td><td class="hits">4</td><td class="code"><pre>    syncBrowserUrlLang(next.code);</pre></td></tr>
+<tr class="hit"><td class="ln">78</td><td class="hits">6</td><td class="code"><pre>    await prefs?.setString(_storageKey, next.code);</pre></td></tr>
+<tr class=""><td class="ln">79</td><td class="hits"></td><td class="code"><pre>  }</pre></td></tr>
+<tr class=""><td class="ln">80</td><td class="hits"></td><td class="code"><pre></pre></td></tr>
+<tr class="hit"><td class="ln">81</td><td class="hits">6</td><td class="code"><pre>  Future&lt;void&gt; toggleLang() =&gt; setLang(isPt ? AppLang.en : AppLang.pt);</pre></td></tr>
+<tr class=""><td class="ln">82</td><td class="hits"></td><td class="code"><pre>}</pre></td></tr>
+<tr class=""><td class="ln">83</td><td class="hits"></td><td class="code"><pre></pre></td></tr>
+<tr class=""><td class="ln">84</td><td class="hits"></td><td class="code"><pre>class AppI18nScope extends InheritedNotifier&lt;I18nController&gt; {</pre></td></tr>
+<tr class="hit"><td class="ln">85</td><td class="hits">1</td><td class="code"><pre>  const AppI18nScope({</pre></td></tr>
+<tr class=""><td class="ln">86</td><td class="hits"></td><td class="code"><pre>    super.key,</pre></td></tr>
+<tr class=""><td class="ln">87</td><td class="hits"></td><td class="code"><pre>    required I18nController controller,</pre></td></tr>
+<tr class=""><td class="ln">88</td><td class="hits"></td><td class="code"><pre>    required super.child,</pre></td></tr>
+<tr class="hit"><td class="ln">89</td><td class="hits">1</td><td class="code"><pre>  }) : super(notifier: controller);</pre></td></tr>
+<tr class=""><td class="ln">90</td><td class="hits"></td><td class="code"><pre></pre></td></tr>
+<tr class="hit"><td class="ln">91</td><td class="hits">1</td><td class="code"><pre>  static I18nController? maybeOf(BuildContext context) {</pre></td></tr>
+<tr class="hit"><td class="ln">92</td><td class="hits">2</td><td class="code"><pre>    return context.dependOnInheritedWidgetOfExactType&lt;AppI18nScope&gt;()?.notifier;</pre></td></tr>
+<tr class=""><td class="ln">93</td><td class="hits"></td><td class="code"><pre>  }</pre></td></tr>
+<tr class=""><td class="ln">94</td><td class="hits"></td><td class="code"><pre>}</pre></td></tr>
+<tr class=""><td class="ln">95</td><td class="hits"></td><td class="code"><pre></pre></td></tr>
+<tr class=""><td class="ln">96</td><td class="hits"></td><td class="code"><pre>class CatalogItemCopy {</pre></td></tr>
+<tr class="hit"><td class="ln">97</td><td class="hits">1</td><td class="code"><pre>  const CatalogItemCopy({</pre></td></tr>
+<tr class=""><td class="ln">98</td><td class="hits"></td><td class="code"><pre>    required this.name,</pre></td></tr>
+<tr class=""><td class="ln">99</td><td class="hits"></td><td class="code"><pre>    required this.category,</pre></td></tr>
+<tr class=""><td class="ln">100</td><td class="hits"></td><td class="code"><pre>    required this.summary,</pre></td></tr>
+<tr class=""><td class="ln">101</td><td class="hits"></td><td class="code"><pre>    required this.specs,</pre></td></tr>
+<tr class=""><td class="ln">102</td><td class="hits"></td><td class="code"><pre>  });</pre></td></tr>
+<tr class=""><td class="ln">103</td><td class="hits"></td><td class="code"><pre></pre></td></tr>
+<tr class=""><td class="ln">104</td><td class="hits"></td><td class="code"><pre>  final String name;</pre></td></tr>
+<tr class=""><td class="ln">105</td><td class="hits"></td><td class="code"><pre>  final String category;</pre></td></tr>
+<tr class=""><td class="ln">106</td><td class="hits"></td><td class="code"><pre>  final String summary;</pre></td></tr>
+<tr class=""><td class="ln">107</td><td class="hits"></td><td class="code"><pre>  final List&lt;String&gt; specs;</pre></td></tr>
+<tr class=""><td class="ln">108</td><td class="hits"></td><td class="code"><pre>}</pre></td></tr>
+<tr class=""><td class="ln">109</td><td class="hits"></td><td class="code"><pre></pre></td></tr>
+<tr class=""><td class="ln">110</td><td class="hits"></td><td class="code"><pre>class AppStrings {</pre></td></tr>
+<tr class="hit"><td class="ln">111</td><td class="hits">1</td><td class="code"><pre>  const AppStrings({</pre></td></tr>
+<tr class=""><td class="ln">112</td><td class="hits"></td><td class="code"><pre>    required this.lang,</pre></td></tr>
+<tr class=""><td class="ln">113</td><td class="hits"></td><td class="code"><pre>    required this.langToggleTooltip,</pre></td></tr>
+<tr class=""><td class="ln">114</td><td class="hits"></td><td class="code"><pre>    required this.shellSubtitle,</pre></td></tr>
+<tr class=""><td class="ln">115</td><td class="hits"></td><td class="code"><pre>    required this.shellModulesHeading,</pre></td></tr>
+<tr class=""><td class="ln">116</td><td class="hits"></td><td class="code"><pre>    required this.shellSidebarNote,</pre></td></tr>
+<tr class=""><td class="ln">117</td><td class="hits"></td><td class="code"><pre>    required this.shellOpenMenuTooltip,</pre></td></tr>
+<tr class=""><td class="ln">118</td><td class="hits"></td><td class="code"><pre>    required this.shellInspectorLabel,</pre></td></tr>
+<tr class=""><td class="ln">119</td><td class="hits"></td><td class="code"><pre>    required this.shellInspectorTooltipPrefix,</pre></td></tr>
+<tr class=""><td class="ln">120</td><td class="hits"></td><td class="code"><pre>    required this.shellEventsWord,</pre></td></tr>
+<tr class=""><td class="ln">121</td><td class="hits"></td><td class="code"><pre>    required this.shellThemeToLight,</pre></td></tr>
+<tr class=""><td class="ln">122</td><td class="hits"></td><td class="code"><pre>    required this.shellThemeToDark,</pre></td></tr>
+<tr class=""><td class="ln">123</td><td class="hits"></td><td class="code"><pre>    required this.shellFooterCopy,</pre></td></tr>
+<tr class=""><td class="ln">124</td><td class="hits"></td><td class="code"><pre>    required this.shellDocsLink,</pre></td></tr>
+<tr class=""><td class="ln">125</td><td class="hits"></td><td class="code"><pre>    required this.navOverview,</pre></td></tr>
+<tr class=""><td class="ln">126</td><td class="hits"></td><td class="code"><pre>    required this.navDi,</pre></td></tr>
+<tr class=""><td class="ln">127</td><td class="hits"></td><td class="code"><pre>    required this.navState,</pre></td></tr>
+<tr class=""><td class="ln">128</td><td class="hits"></td><td class="code"><pre>    required this.navNavigation,</pre></td></tr>
+<tr class=""><td class="ln">129</td><td class="hits"></td><td class="code"><pre>    required this.navCatalog,</pre></td></tr>
+<tr class=""><td class="ln">130</td><td class="hits"></td><td class="code"><pre>    required this.navGuards,</pre></td></tr>
+<tr class=""><td class="ln">131</td><td class="hits"></td><td class="code"><pre>    required this.navNotFound,</pre></td></tr>
+<tr class=""><td class="ln">132</td><td class="hits"></td><td class="code"><pre>    required this.copyBtn,</pre></td></tr>
+<tr class=""><td class="ln">133</td><td class="hits"></td><td class="code"><pre>    required this.copiedBtn,</pre></td></tr>
+<tr class=""><td class="ln">134</td><td class="hits"></td><td class="code"><pre>    required this.drawerTitle,</pre></td></tr>
+<tr class=""><td class="ln">135</td><td class="hits"></td><td class="code"><pre>    required this.drawerSubtitle,</pre></td></tr>
+<tr class=""><td class="ln">136</td><td class="hits"></td><td class="code"><pre>    required this.drawerCloseTooltip,</pre></td></tr>
+<tr class=""><td class="ln">137</td><td class="hits"></td><td class="code"><pre>    required this.drawerCurrentRouteState,</pre></td></tr>
+<tr class=""><td class="ln">138</td><td class="hits"></td><td class="code"><pre>    required this.drawerRecordedEvents,</pre></td></tr>
+<tr class=""><td class="ln">139</td><td class="hits"></td><td class="code"><pre>    required this.drawerClear,</pre></td></tr>
+<tr class=""><td class="ln">140</td><td class="hits"></td><td class="code"><pre>    required this.drawerEmpty,</pre></td></tr>
+<tr class=""><td class="ln">141</td><td class="hits"></td><td class="code"><pre>    required this.overviewTitle,</pre></td></tr>
+<tr class=""><td class="ln">142</td><td class="hits"></td><td class="code"><pre>    required this.overviewSubtitle,</pre></td></tr>
+<tr class=""><td class="ln">143</td><td class="hits"></td><td class="code"><pre>    required this.overviewBadgeFunctional,</pre></td></tr>
+<tr class=""><td class="ln">144</td><td class="hits"></td><td class="code"><pre>    required this.overviewTipTitle,</pre></td></tr>
+<tr class=""><td class="ln">145</td><td class="hits"></td><td class="code"><pre>    required this.overviewTipBody,</pre></td></tr>
+<tr class=""><td class="ln">146</td><td class="hits"></td><td class="code"><pre>    required this.overviewStartBtn,</pre></td></tr>
+<tr class=""><td class="ln">147</td><td class="hits"></td><td class="code"><pre>    required this.overviewOpenInspectorBtn,</pre></td></tr>
+<tr class=""><td class="ln">148</td><td class="hits"></td><td class="code"><pre>    required this.overviewExploreLab,</pre></td></tr>
+<tr class=""><td class="ln">149</td><td class="hits"></td><td class="code"><pre>    required this.overviewAnatomyTitle,</pre></td></tr>
+<tr class=""><td class="ln">150</td><td class="hits"></td><td class="code"><pre>    required this.overviewAnatomySubtitle,</pre></td></tr>
+<tr class=""><td class="ln">151</td><td class="hits"></td><td class="code"><pre>    required this.overviewBootstrapSnippet,</pre></td></tr>
+<tr class=""><td class="ln">152</td><td class="hits"></td><td class="code"><pre>    required this.topicDiTitle,</pre></td></tr>
+<tr class=""><td class="ln">153</td><td class="hits"></td><td class="code"><pre>    required this.topicDiDesc,</pre></td></tr>
+<tr class=""><td class="ln">154</td><td class="hits"></td><td class="code"><pre>    required this.topicStateTitle,</pre></td></tr>
+<tr class=""><td class="ln">155</td><td class="hits"></td><td class="code"><pre>    required this.topicStateDesc,</pre></td></tr>
+<tr class=""><td class="ln">156</td><td class="hits"></td><td class="code"><pre>    required this.topicNavTitle,</pre></td></tr>
+<tr class=""><td class="ln">157</td><td class="hits"></td><td class="code"><pre>    required this.topicNavDesc,</pre></td></tr>
+<tr class=""><td class="ln">158</td><td class="hits"></td><td class="code"><pre>    required this.topicCatalogTitle,</pre></td></tr>
+<tr class=""><td class="ln">159</td><td class="hits"></td><td class="code"><pre>    required this.topicCatalogDesc,</pre></td></tr>
+<tr class=""><td class="ln">160</td><td class="hits"></td><td class="code"><pre>    required this.topicGuardsTitle,</pre></td></tr>
+<tr class=""><td class="ln">161</td><td class="hits"></td><td class="code"><pre>    required this.topicGuardsDesc,</pre></td></tr>
+<tr class=""><td class="ln">162</td><td class="hits"></td><td class="code"><pre>    required this.topicNotFoundTitle,</pre></td></tr>
+<tr class=""><td class="ln">163</td><td class="hits"></td><td class="code"><pre>    required this.topicNotFoundDesc,</pre></td></tr>
+<tr class=""><td class="ln">164</td><td class="hits"></td><td class="code"><pre>    required this.diTitle,</pre></td></tr>
+<tr class=""><td class="ln">165</td><td class="hits"></td><td class="code"><pre>    required this.diSubtitle,</pre></td></tr>
+<tr class=""><td class="ln">166</td><td class="hits"></td><td class="code"><pre>    required this.diFeatureTitle,</pre></td></tr>
+<tr class=""><td class="ln">167</td><td class="hits"></td><td class="code"><pre>    required this.diFeatureDesc,</pre></td></tr>
+<tr class=""><td class="ln">168</td><td class="hits"></td><td class="code"><pre>    required this.diActiveInstance,</pre></td></tr>
+<tr class=""><td class="ln">169</td><td class="hits"></td><td class="code"><pre>    required this.diSessionAccesses,</pre></td></tr>
+<tr class=""><td class="ln">170</td><td class="hits"></td><td class="code"><pre>    required this.diReuseSingletonBtn,</pre></td></tr>
+<tr class=""><td class="ln">171</td><td class="hits"></td><td class="code"><pre>    required this.diFactoryTitle,</pre></td></tr>
+<tr class=""><td class="ln">172</td><td class="hits"></td><td class="code"><pre>    required this.diFactoryDesc,</pre></td></tr>
+<tr class=""><td class="ln">173</td><td class="hits"></td><td class="code"><pre>    required this.diLatestTokens,</pre></td></tr>
+<tr class=""><td class="ln">174</td><td class="hits"></td><td class="code"><pre>    required this.diResolveFactoryBtn,</pre></td></tr>
+<tr class=""><td class="ln">175</td><td class="hits"></td><td class="code"><pre>    required this.diCoreTitle,</pre></td></tr>
+<tr class=""><td class="ln">176</td><td class="hits"></td><td class="code"><pre>    required this.diCoreDesc,</pre></td></tr>
+<tr class=""><td class="ln">177</td><td class="hits"></td><td class="code"><pre>    required this.diItemsLoaded,</pre></td></tr>
+<tr class=""><td class="ln">178</td><td class="hits"></td><td class="code"><pre>    required this.diPermanentHash,</pre></td></tr>
+<tr class=""><td class="ln">179</td><td class="hits"></td><td class="code"><pre>    required this.diExitTestDisposeBtn,</pre></td></tr>
+<tr class=""><td class="ln">180</td><td class="hits"></td><td class="code"><pre>    required this.diHistoryTitle,</pre></td></tr>
+<tr class=""><td class="ln">181</td><td class="hits"></td><td class="code"><pre>    required this.diEventsCountSuffix,</pre></td></tr>
+<tr class=""><td class="ln">182</td><td class="hits"></td><td class="code"><pre>    required this.diNoEventsYet,</pre></td></tr>
+<tr class=""><td class="ln">183</td><td class="hits"></td><td class="code"><pre>    required this.diSnippet,</pre></td></tr>
+<tr class=""><td class="ln">184</td><td class="hits"></td><td class="code"><pre>    required this.stateTitle,</pre></td></tr>
+<tr class=""><td class="ln">185</td><td class="hits"></td><td class="code"><pre>    required this.stateSubtitle,</pre></td></tr>
+<tr class=""><td class="ln">186</td><td class="hits"></td><td class="code"><pre>    required this.stateIncrementBtn,</pre></td></tr>
+<tr class=""><td class="ln">187</td><td class="hits"></td><td class="code"><pre>    required this.stateToggleNoteBtn,</pre></td></tr>
+<tr class=""><td class="ln">188</td><td class="hits"></td><td class="code"><pre>    required this.stateResetBtn,</pre></td></tr>
+<tr class=""><td class="ln">189</td><td class="hits"></td><td class="code"><pre>    required this.stateStreamCardTitle,</pre></td></tr>
+<tr class=""><td class="ln">190</td><td class="hits"></td><td class="code"><pre>    required this.stateStreamCardSubtitle,</pre></td></tr>
+<tr class=""><td class="ln">191</td><td class="hits"></td><td class="code"><pre>    required this.stateWatchDesc,</pre></td></tr>
+<tr class=""><td class="ln">192</td><td class="hits"></td><td class="code"><pre>    required this.stateSelectDesc,</pre></td></tr>
+<tr class=""><td class="ln">193</td><td class="hits"></td><td class="code"><pre>    required this.stateNoteField,</pre></td></tr>
+<tr class=""><td class="ln">194</td><td class="hits"></td><td class="code"><pre>    required this.stateSnippetTitle,</pre></td></tr>
+<tr class=""><td class="ln">195</td><td class="hits"></td><td class="code"><pre>    required this.stateSnippet,</pre></td></tr>
+<tr class=""><td class="ln">196</td><td class="hits"></td><td class="code"><pre>    required this.navPageTitle,</pre></td></tr>
+<tr class=""><td class="ln">197</td><td class="hits"></td><td class="code"><pre>    required this.navPageSubtitle,</pre></td></tr>
+<tr class=""><td class="ln">198</td><td class="hits"></td><td class="code"><pre>    required this.navSection1Title,</pre></td></tr>
+<tr class=""><td class="ln">199</td><td class="hits"></td><td class="code"><pre>    required this.navSection1Subtitle,</pre></td></tr>
+<tr class=""><td class="ln">200</td><td class="hits"></td><td class="code"><pre>    required this.navRequestedVia,</pre></td></tr>
+<tr class=""><td class="ln">201</td><td class="hits"></td><td class="code"><pre>    required this.navPushResultPrefix,</pre></td></tr>
+<tr class=""><td class="ln">202</td><td class="hits"></td><td class="code"><pre>    required this.navSection2Title,</pre></td></tr>
+<tr class=""><td class="ln">203</td><td class="hits"></td><td class="code"><pre>    required this.navSection2Subtitle,</pre></td></tr>
+<tr class=""><td class="ln">204</td><td class="hits"></td><td class="code"><pre>    required this.navCatalog2Btn,</pre></td></tr>
+<tr class=""><td class="ln">205</td><td class="hits"></td><td class="code"><pre>    required this.navCatalog3Btn,</pre></td></tr>
+<tr class=""><td class="ln">206</td><td class="hits"></td><td class="code"><pre>    required this.navGoGuardsBtn,</pre></td></tr>
+<tr class=""><td class="ln">207</td><td class="hits"></td><td class="code"><pre>    required this.navSnippetTitle,</pre></td></tr>
+<tr class=""><td class="ln">208</td><td class="hits"></td><td class="code"><pre>    required this.navSnippet,</pre></td></tr>
+<tr class=""><td class="ln">209</td><td class="hits"></td><td class="code"><pre>    required this.pickerAppBarTitle,</pre></td></tr>
+<tr class=""><td class="ln">210</td><td class="hits"></td><td class="code"><pre>    required this.pickerBackTooltip,</pre></td></tr>
+<tr class=""><td class="ln">211</td><td class="hits"></td><td class="code"><pre>    required this.pickerDefaultOrigin,</pre></td></tr>
+<tr class=""><td class="ln">212</td><td class="hits"></td><td class="code"><pre>    required this.pickerHeading,</pre></td></tr>
+<tr class=""><td class="ln">213</td><td class="hits"></td><td class="code"><pre>    required this.pickerReceivedArgPrefix,</pre></td></tr>
+<tr class=""><td class="ln">214</td><td class="hits"></td><td class="code"><pre>    required this.pickerCancelBtn,</pre></td></tr>
+<tr class=""><td class="ln">215</td><td class="hits"></td><td class="code"><pre>    required this.pickerOptions,</pre></td></tr>
+<tr class=""><td class="ln">216</td><td class="hits"></td><td class="code"><pre>    required this.catalogTitle,</pre></td></tr>
+<tr class=""><td class="ln">217</td><td class="hits"></td><td class="code"><pre>    required this.catalogSubtitle,</pre></td></tr>
+<tr class=""><td class="ln">218</td><td class="hits"></td><td class="code"><pre>    required this.catalogProductPrefix,</pre></td></tr>
+<tr class=""><td class="ln">219</td><td class="hits"></td><td class="code"><pre>    required this.catalogToggleCurrency,</pre></td></tr>
+<tr class=""><td class="ln">220</td><td class="hits"></td><td class="code"><pre>    required this.catalogCloseDetailsBtn,</pre></td></tr>
+<tr class=""><td class="ln">221</td><td class="hits"></td><td class="code"><pre>    required this.catalogOpenDetailsBtn,</pre></td></tr>
+<tr class=""><td class="ln">222</td><td class="hits"></td><td class="code"><pre>    required this.catalogMockBadge,</pre></td></tr>
+<tr class=""><td class="ln">223</td><td class="hits"></td><td class="code"><pre>    required this.catalogNotFoundBefore,</pre></td></tr>
+<tr class=""><td class="ln">224</td><td class="hits"></td><td class="code"><pre>    required this.catalogNotFoundAfter,</pre></td></tr>
+<tr class=""><td class="ln">225</td><td class="hits"></td><td class="code"><pre>    required this.catalogSnapshotTitle,</pre></td></tr>
+<tr class=""><td class="ln">226</td><td class="hits"></td><td class="code"><pre>    required this.catalogDetailsBadge,</pre></td></tr>
+<tr class=""><td class="ln">227</td><td class="hits"></td><td class="code"><pre>    required this.catalogDetailsTitlePrefix,</pre></td></tr>
+<tr class=""><td class="ln">228</td><td class="hits"></td><td class="code"><pre>    required this.catalogDetailsSpecsWord,</pre></td></tr>
+<tr class=""><td class="ln">229</td><td class="hits"></td><td class="code"><pre>    required this.catalogDetailsNotFoundPrefix,</pre></td></tr>
+<tr class=""><td class="ln">230</td><td class="hits"></td><td class="code"><pre>    required this.catalogDetailsNotFoundSuffix,</pre></td></tr>
+<tr class=""><td class="ln">231</td><td class="hits"></td><td class="code"><pre>    required this.catalogItems,</pre></td></tr>
+<tr class=""><td class="ln">232</td><td class="hits"></td><td class="code"><pre>    required this.guardsTitle,</pre></td></tr>
+<tr class=""><td class="ln">233</td><td class="hits"></td><td class="code"><pre>    required this.guardsSubtitle,</pre></td></tr>
+<tr class=""><td class="ln">234</td><td class="hits"></td><td class="code"><pre>    required this.guardsBlockedRole,</pre></td></tr>
+<tr class=""><td class="ln">235</td><td class="hits"></td><td class="code"><pre>    required this.guardsBlockedAuth,</pre></td></tr>
+<tr class=""><td class="ln">236</td><td class="hits"></td><td class="code"><pre>    required this.guardsControlsTitle,</pre></td></tr>
+<tr class=""><td class="ln">237</td><td class="hits"></td><td class="code"><pre>    required this.guardsAccessAllowed,</pre></td></tr>
+<tr class=""><td class="ln">238</td><td class="hits"></td><td class="code"><pre>    required this.guardsAccessBlocked,</pre></td></tr>
+<tr class=""><td class="ln">239</td><td class="hits"></td><td class="code"><pre>    required this.guardsAuthSwitchTitle,</pre></td></tr>
+<tr class=""><td class="ln">240</td><td class="hits"></td><td class="code"><pre>    required this.guardsAuthTrueSubtitle,</pre></td></tr>
+<tr class=""><td class="ln">241</td><td class="hits"></td><td class="code"><pre>    required this.guardsAuthFalseSubtitle,</pre></td></tr>
+<tr class=""><td class="ln">242</td><td class="hits"></td><td class="code"><pre>    required this.guardsActiveRoleLabel,</pre></td></tr>
+<tr class=""><td class="ln">243</td><td class="hits"></td><td class="code"><pre>    required this.guardsTestVaultBtn,</pre></td></tr>
+<tr class=""><td class="ln">244</td><td class="hits"></td><td class="code"><pre>    required this.guardsSnippet,</pre></td></tr>
+<tr class=""><td class="ln">245</td><td class="hits"></td><td class="code"><pre>    required this.vaultAppBarTitle,</pre></td></tr>
+<tr class=""><td class="ln">246</td><td class="hits"></td><td class="code"><pre>    required this.vaultBackTooltip,</pre></td></tr>
+<tr class=""><td class="ln">247</td><td class="hits"></td><td class="code"><pre>    required this.vaultApprovedBadge,</pre></td></tr>
+<tr class=""><td class="ln">248</td><td class="hits"></td><td class="code"><pre>    required this.vaultHeadline,</pre></td></tr>
+<tr class=""><td class="ln">249</td><td class="hits"></td><td class="code"><pre>    required this.vaultBodyPrefix,</pre></td></tr>
+<tr class=""><td class="ln">250</td><td class="hits"></td><td class="code"><pre>    required this.vaultBodyMiddle,</pre></td></tr>
+<tr class=""><td class="ln">251</td><td class="hits"></td><td class="code"><pre>    required this.vaultBodySuffix,</pre></td></tr>
+<tr class=""><td class="ln">252</td><td class="hits"></td><td class="code"><pre>    required this.vaultBackBtn,</pre></td></tr>
+<tr class=""><td class="ln">253</td><td class="hits"></td><td class="code"><pre>    required this.vaultRevokeBtn,</pre></td></tr>
+<tr class=""><td class="ln">254</td><td class="hits"></td><td class="code"><pre>    required this.notFoundBadge,</pre></td></tr>
+<tr class=""><td class="ln">255</td><td class="hits"></td><td class="code"><pre>    required this.notFoundHeadline,</pre></td></tr>
+<tr class=""><td class="ln">256</td><td class="hits"></td><td class="code"><pre>    required this.notFoundBody,</pre></td></tr>
+<tr class=""><td class="ln">257</td><td class="hits"></td><td class="code"><pre>    required this.notFoundBackBtn,</pre></td></tr>
+<tr class=""><td class="ln">258</td><td class="hits"></td><td class="code"><pre>  });</pre></td></tr>
+<tr class=""><td class="ln">259</td><td class="hits"></td><td class="code"><pre></pre></td></tr>
+<tr class=""><td class="ln">260</td><td class="hits"></td><td class="code"><pre>  final AppLang lang;</pre></td></tr>
+<tr class=""><td class="ln">261</td><td class="hits"></td><td class="code"><pre>  final String langToggleTooltip;</pre></td></tr>
+<tr class=""><td class="ln">262</td><td class="hits"></td><td class="code"><pre>  final String shellSubtitle;</pre></td></tr>
+<tr class=""><td class="ln">263</td><td class="hits"></td><td class="code"><pre>  final String shellModulesHeading;</pre></td></tr>
+<tr class=""><td class="ln">264</td><td class="hits"></td><td class="code"><pre>  final String shellSidebarNote;</pre></td></tr>
+<tr class=""><td class="ln">265</td><td class="hits"></td><td class="code"><pre>  final String shellOpenMenuTooltip;</pre></td></tr>
+<tr class=""><td class="ln">266</td><td class="hits"></td><td class="code"><pre>  final String shellInspectorLabel;</pre></td></tr>
+<tr class=""><td class="ln">267</td><td class="hits"></td><td class="code"><pre>  final String shellInspectorTooltipPrefix;</pre></td></tr>
+<tr class=""><td class="ln">268</td><td class="hits"></td><td class="code"><pre>  final String shellEventsWord;</pre></td></tr>
+<tr class=""><td class="ln">269</td><td class="hits"></td><td class="code"><pre>  final String shellThemeToLight;</pre></td></tr>
+<tr class=""><td class="ln">270</td><td class="hits"></td><td class="code"><pre>  final String shellThemeToDark;</pre></td></tr>
+<tr class=""><td class="ln">271</td><td class="hits"></td><td class="code"><pre>  final String shellFooterCopy;</pre></td></tr>
+<tr class=""><td class="ln">272</td><td class="hits"></td><td class="code"><pre>  final String shellDocsLink;</pre></td></tr>
+<tr class=""><td class="ln">273</td><td class="hits"></td><td class="code"><pre>  final String navOverview;</pre></td></tr>
+<tr class=""><td class="ln">274</td><td class="hits"></td><td class="code"><pre>  final String navDi;</pre></td></tr>
+<tr class=""><td class="ln">275</td><td class="hits"></td><td class="code"><pre>  final String navState;</pre></td></tr>
+<tr class=""><td class="ln">276</td><td class="hits"></td><td class="code"><pre>  final String navNavigation;</pre></td></tr>
+<tr class=""><td class="ln">277</td><td class="hits"></td><td class="code"><pre>  final String navCatalog;</pre></td></tr>
+<tr class=""><td class="ln">278</td><td class="hits"></td><td class="code"><pre>  final String navGuards;</pre></td></tr>
+<tr class=""><td class="ln">279</td><td class="hits"></td><td class="code"><pre>  final String navNotFound;</pre></td></tr>
+<tr class=""><td class="ln">280</td><td class="hits"></td><td class="code"><pre>  final String copyBtn;</pre></td></tr>
+<tr class=""><td class="ln">281</td><td class="hits"></td><td class="code"><pre>  final String copiedBtn;</pre></td></tr>
+<tr class=""><td class="ln">282</td><td class="hits"></td><td class="code"><pre>  final String drawerTitle;</pre></td></tr>
+<tr class=""><td class="ln">283</td><td class="hits"></td><td class="code"><pre>  final String drawerSubtitle;</pre></td></tr>
+<tr class=""><td class="ln">284</td><td class="hits"></td><td class="code"><pre>  final String drawerCloseTooltip;</pre></td></tr>
+<tr class=""><td class="ln">285</td><td class="hits"></td><td class="code"><pre>  final String drawerCurrentRouteState;</pre></td></tr>
+<tr class=""><td class="ln">286</td><td class="hits"></td><td class="code"><pre>  final String drawerRecordedEvents;</pre></td></tr>
+<tr class=""><td class="ln">287</td><td class="hits"></td><td class="code"><pre>  final String drawerClear;</pre></td></tr>
+<tr class=""><td class="ln">288</td><td class="hits"></td><td class="code"><pre>  final String drawerEmpty;</pre></td></tr>
+<tr class=""><td class="ln">289</td><td class="hits"></td><td class="code"><pre>  final String overviewTitle;</pre></td></tr>
+<tr class=""><td class="ln">290</td><td class="hits"></td><td class="code"><pre>  final String overviewSubtitle;</pre></td></tr>
+<tr class=""><td class="ln">291</td><td class="hits"></td><td class="code"><pre>  final String overviewBadgeFunctional;</pre></td></tr>
+<tr class=""><td class="ln">292</td><td class="hits"></td><td class="code"><pre>  final String overviewTipTitle;</pre></td></tr>
+<tr class=""><td class="ln">293</td><td class="hits"></td><td class="code"><pre>  final String overviewTipBody;</pre></td></tr>
+<tr class=""><td class="ln">294</td><td class="hits"></td><td class="code"><pre>  final String overviewStartBtn;</pre></td></tr>
+<tr class=""><td class="ln">295</td><td class="hits"></td><td class="code"><pre>  final String overviewOpenInspectorBtn;</pre></td></tr>
+<tr class=""><td class="ln">296</td><td class="hits"></td><td class="code"><pre>  final String overviewExploreLab;</pre></td></tr>
+<tr class=""><td class="ln">297</td><td class="hits"></td><td class="code"><pre>  final String overviewAnatomyTitle;</pre></td></tr>
+<tr class=""><td class="ln">298</td><td class="hits"></td><td class="code"><pre>  final String overviewAnatomySubtitle;</pre></td></tr>
+<tr class=""><td class="ln">299</td><td class="hits"></td><td class="code"><pre>  final String overviewBootstrapSnippet;</pre></td></tr>
+<tr class=""><td class="ln">300</td><td class="hits"></td><td class="code"><pre>  final String topicDiTitle;</pre></td></tr>
+<tr class=""><td class="ln">301</td><td class="hits"></td><td class="code"><pre>  final String topicDiDesc;</pre></td></tr>
+<tr class=""><td class="ln">302</td><td class="hits"></td><td class="code"><pre>  final String topicStateTitle;</pre></td></tr>
+<tr class=""><td class="ln">303</td><td class="hits"></td><td class="code"><pre>  final String topicStateDesc;</pre></td></tr>
+<tr class=""><td class="ln">304</td><td class="hits"></td><td class="code"><pre>  final String topicNavTitle;</pre></td></tr>
+<tr class=""><td class="ln">305</td><td class="hits"></td><td class="code"><pre>  final String topicNavDesc;</pre></td></tr>
+<tr class=""><td class="ln">306</td><td class="hits"></td><td class="code"><pre>  final String topicCatalogTitle;</pre></td></tr>
+<tr class=""><td class="ln">307</td><td class="hits"></td><td class="code"><pre>  final String topicCatalogDesc;</pre></td></tr>
+<tr class=""><td class="ln">308</td><td class="hits"></td><td class="code"><pre>  final String topicGuardsTitle;</pre></td></tr>
+<tr class=""><td class="ln">309</td><td class="hits"></td><td class="code"><pre>  final String topicGuardsDesc;</pre></td></tr>
+<tr class=""><td class="ln">310</td><td class="hits"></td><td class="code"><pre>  final String topicNotFoundTitle;</pre></td></tr>
+<tr class=""><td class="ln">311</td><td class="hits"></td><td class="code"><pre>  final String topicNotFoundDesc;</pre></td></tr>
+<tr class=""><td class="ln">312</td><td class="hits"></td><td class="code"><pre>  final String diTitle;</pre></td></tr>
+<tr class=""><td class="ln">313</td><td class="hits"></td><td class="code"><pre>  final String diSubtitle;</pre></td></tr>
+<tr class=""><td class="ln">314</td><td class="hits"></td><td class="code"><pre>  final String diFeatureTitle;</pre></td></tr>
+<tr class=""><td class="ln">315</td><td class="hits"></td><td class="code"><pre>  final String diFeatureDesc;</pre></td></tr>
+<tr class=""><td class="ln">316</td><td class="hits"></td><td class="code"><pre>  final String diActiveInstance;</pre></td></tr>
+<tr class=""><td class="ln">317</td><td class="hits"></td><td class="code"><pre>  final String diSessionAccesses;</pre></td></tr>
+<tr class=""><td class="ln">318</td><td class="hits"></td><td class="code"><pre>  final String diReuseSingletonBtn;</pre></td></tr>
+<tr class=""><td class="ln">319</td><td class="hits"></td><td class="code"><pre>  final String diFactoryTitle;</pre></td></tr>
+<tr class=""><td class="ln">320</td><td class="hits"></td><td class="code"><pre>  final String diFactoryDesc;</pre></td></tr>
+<tr class=""><td class="ln">321</td><td class="hits"></td><td class="code"><pre>  final String diLatestTokens;</pre></td></tr>
+<tr class=""><td class="ln">322</td><td class="hits"></td><td class="code"><pre>  final String diResolveFactoryBtn;</pre></td></tr>
+<tr class=""><td class="ln">323</td><td class="hits"></td><td class="code"><pre>  final String diCoreTitle;</pre></td></tr>
+<tr class=""><td class="ln">324</td><td class="hits"></td><td class="code"><pre>  final String diCoreDesc;</pre></td></tr>
+<tr class=""><td class="ln">325</td><td class="hits"></td><td class="code"><pre>  final String diItemsLoaded;</pre></td></tr>
+<tr class=""><td class="ln">326</td><td class="hits"></td><td class="code"><pre>  final String diPermanentHash;</pre></td></tr>
+<tr class=""><td class="ln">327</td><td class="hits"></td><td class="code"><pre>  final String diExitTestDisposeBtn;</pre></td></tr>
+<tr class=""><td class="ln">328</td><td class="hits"></td><td class="code"><pre>  final String diHistoryTitle;</pre></td></tr>
+<tr class=""><td class="ln">329</td><td class="hits"></td><td class="code"><pre>  final String diEventsCountSuffix;</pre></td></tr>
+<tr class=""><td class="ln">330</td><td class="hits"></td><td class="code"><pre>  final String diNoEventsYet;</pre></td></tr>
+<tr class=""><td class="ln">331</td><td class="hits"></td><td class="code"><pre>  final String diSnippet;</pre></td></tr>
+<tr class=""><td class="ln">332</td><td class="hits"></td><td class="code"><pre>  final String stateTitle;</pre></td></tr>
+<tr class=""><td class="ln">333</td><td class="hits"></td><td class="code"><pre>  final String stateSubtitle;</pre></td></tr>
+<tr class=""><td class="ln">334</td><td class="hits"></td><td class="code"><pre>  final String stateIncrementBtn;</pre></td></tr>
+<tr class=""><td class="ln">335</td><td class="hits"></td><td class="code"><pre>  final String stateToggleNoteBtn;</pre></td></tr>
+<tr class=""><td class="ln">336</td><td class="hits"></td><td class="code"><pre>  final String stateResetBtn;</pre></td></tr>
+<tr class=""><td class="ln">337</td><td class="hits"></td><td class="code"><pre>  final String stateStreamCardTitle;</pre></td></tr>
+<tr class=""><td class="ln">338</td><td class="hits"></td><td class="code"><pre>  final String stateStreamCardSubtitle;</pre></td></tr>
+<tr class=""><td class="ln">339</td><td class="hits"></td><td class="code"><pre>  final String stateWatchDesc;</pre></td></tr>
+<tr class=""><td class="ln">340</td><td class="hits"></td><td class="code"><pre>  final String stateSelectDesc;</pre></td></tr>
+<tr class=""><td class="ln">341</td><td class="hits"></td><td class="code"><pre>  final String stateNoteField;</pre></td></tr>
+<tr class=""><td class="ln">342</td><td class="hits"></td><td class="code"><pre>  final String stateSnippetTitle;</pre></td></tr>
+<tr class=""><td class="ln">343</td><td class="hits"></td><td class="code"><pre>  final String stateSnippet;</pre></td></tr>
+<tr class=""><td class="ln">344</td><td class="hits"></td><td class="code"><pre>  final String navPageTitle;</pre></td></tr>
+<tr class=""><td class="ln">345</td><td class="hits"></td><td class="code"><pre>  final String navPageSubtitle;</pre></td></tr>
+<tr class=""><td class="ln">346</td><td class="hits"></td><td class="code"><pre>  final String navSection1Title;</pre></td></tr>
+<tr class=""><td class="ln">347</td><td class="hits"></td><td class="code"><pre>  final String navSection1Subtitle;</pre></td></tr>
+<tr class=""><td class="ln">348</td><td class="hits"></td><td class="code"><pre>  final String navRequestedVia;</pre></td></tr>
+<tr class=""><td class="ln">349</td><td class="hits"></td><td class="code"><pre>  final String navPushResultPrefix;</pre></td></tr>
+<tr class=""><td class="ln">350</td><td class="hits"></td><td class="code"><pre>  final String navSection2Title;</pre></td></tr>
+<tr class=""><td class="ln">351</td><td class="hits"></td><td class="code"><pre>  final String navSection2Subtitle;</pre></td></tr>
+<tr class=""><td class="ln">352</td><td class="hits"></td><td class="code"><pre>  final String navCatalog2Btn;</pre></td></tr>
+<tr class=""><td class="ln">353</td><td class="hits"></td><td class="code"><pre>  final String navCatalog3Btn;</pre></td></tr>
+<tr class=""><td class="ln">354</td><td class="hits"></td><td class="code"><pre>  final String navGoGuardsBtn;</pre></td></tr>
+<tr class=""><td class="ln">355</td><td class="hits"></td><td class="code"><pre>  final String navSnippetTitle;</pre></td></tr>
+<tr class=""><td class="ln">356</td><td class="hits"></td><td class="code"><pre>  final String navSnippet;</pre></td></tr>
+<tr class=""><td class="ln">357</td><td class="hits"></td><td class="code"><pre>  final String pickerAppBarTitle;</pre></td></tr>
+<tr class=""><td class="ln">358</td><td class="hits"></td><td class="code"><pre>  final String pickerBackTooltip;</pre></td></tr>
+<tr class=""><td class="ln">359</td><td class="hits"></td><td class="code"><pre>  final String pickerDefaultOrigin;</pre></td></tr>
+<tr class=""><td class="ln">360</td><td class="hits"></td><td class="code"><pre>  final String pickerHeading;</pre></td></tr>
+<tr class=""><td class="ln">361</td><td class="hits"></td><td class="code"><pre>  final String pickerReceivedArgPrefix;</pre></td></tr>
+<tr class=""><td class="ln">362</td><td class="hits"></td><td class="code"><pre>  final String pickerCancelBtn;</pre></td></tr>
+<tr class=""><td class="ln">363</td><td class="hits"></td><td class="code"><pre>  final List&lt;String&gt; pickerOptions;</pre></td></tr>
+<tr class=""><td class="ln">364</td><td class="hits"></td><td class="code"><pre>  final String catalogTitle;</pre></td></tr>
+<tr class=""><td class="ln">365</td><td class="hits"></td><td class="code"><pre>  final String catalogSubtitle;</pre></td></tr>
+<tr class=""><td class="ln">366</td><td class="hits"></td><td class="code"><pre>  final String catalogProductPrefix;</pre></td></tr>
+<tr class=""><td class="ln">367</td><td class="hits"></td><td class="code"><pre>  final String catalogToggleCurrency;</pre></td></tr>
+<tr class=""><td class="ln">368</td><td class="hits"></td><td class="code"><pre>  final String catalogCloseDetailsBtn;</pre></td></tr>
+<tr class=""><td class="ln">369</td><td class="hits"></td><td class="code"><pre>  final String catalogOpenDetailsBtn;</pre></td></tr>
+<tr class=""><td class="ln">370</td><td class="hits"></td><td class="code"><pre>  final String catalogMockBadge;</pre></td></tr>
+<tr class=""><td class="ln">371</td><td class="hits"></td><td class="code"><pre>  final String catalogNotFoundBefore;</pre></td></tr>
+<tr class=""><td class="ln">372</td><td class="hits"></td><td class="code"><pre>  final String catalogNotFoundAfter;</pre></td></tr>
+<tr class=""><td class="ln">373</td><td class="hits"></td><td class="code"><pre>  final String catalogSnapshotTitle;</pre></td></tr>
+<tr class=""><td class="ln">374</td><td class="hits"></td><td class="code"><pre>  final String catalogDetailsBadge;</pre></td></tr>
+<tr class=""><td class="ln">375</td><td class="hits"></td><td class="code"><pre>  final String catalogDetailsTitlePrefix;</pre></td></tr>
+<tr class=""><td class="ln">376</td><td class="hits"></td><td class="code"><pre>  final String catalogDetailsSpecsWord;</pre></td></tr>
+<tr class=""><td class="ln">377</td><td class="hits"></td><td class="code"><pre>  final String catalogDetailsNotFoundPrefix;</pre></td></tr>
+<tr class=""><td class="ln">378</td><td class="hits"></td><td class="code"><pre>  final String catalogDetailsNotFoundSuffix;</pre></td></tr>
+<tr class=""><td class="ln">379</td><td class="hits"></td><td class="code"><pre>  final Map&lt;String, CatalogItemCopy&gt; catalogItems;</pre></td></tr>
+<tr class=""><td class="ln">380</td><td class="hits"></td><td class="code"><pre>  final String guardsTitle;</pre></td></tr>
+<tr class=""><td class="ln">381</td><td class="hits"></td><td class="code"><pre>  final String guardsSubtitle;</pre></td></tr>
+<tr class=""><td class="ln">382</td><td class="hits"></td><td class="code"><pre>  final String guardsBlockedRole;</pre></td></tr>
+<tr class=""><td class="ln">383</td><td class="hits"></td><td class="code"><pre>  final String guardsBlockedAuth;</pre></td></tr>
+<tr class=""><td class="ln">384</td><td class="hits"></td><td class="code"><pre>  final String guardsControlsTitle;</pre></td></tr>
+<tr class=""><td class="ln">385</td><td class="hits"></td><td class="code"><pre>  final String guardsAccessAllowed;</pre></td></tr>
+<tr class=""><td class="ln">386</td><td class="hits"></td><td class="code"><pre>  final String guardsAccessBlocked;</pre></td></tr>
+<tr class=""><td class="ln">387</td><td class="hits"></td><td class="code"><pre>  final String guardsAuthSwitchTitle;</pre></td></tr>
+<tr class=""><td class="ln">388</td><td class="hits"></td><td class="code"><pre>  final String guardsAuthTrueSubtitle;</pre></td></tr>
+<tr class=""><td class="ln">389</td><td class="hits"></td><td class="code"><pre>  final String guardsAuthFalseSubtitle;</pre></td></tr>
+<tr class=""><td class="ln">390</td><td class="hits"></td><td class="code"><pre>  final String guardsActiveRoleLabel;</pre></td></tr>
+<tr class=""><td class="ln">391</td><td class="hits"></td><td class="code"><pre>  final String guardsTestVaultBtn;</pre></td></tr>
+<tr class=""><td class="ln">392</td><td class="hits"></td><td class="code"><pre>  final String guardsSnippet;</pre></td></tr>
+<tr class=""><td class="ln">393</td><td class="hits"></td><td class="code"><pre>  final String vaultAppBarTitle;</pre></td></tr>
+<tr class=""><td class="ln">394</td><td class="hits"></td><td class="code"><pre>  final String vaultBackTooltip;</pre></td></tr>
+<tr class=""><td class="ln">395</td><td class="hits"></td><td class="code"><pre>  final String vaultApprovedBadge;</pre></td></tr>
+<tr class=""><td class="ln">396</td><td class="hits"></td><td class="code"><pre>  final String vaultHeadline;</pre></td></tr>
+<tr class=""><td class="ln">397</td><td class="hits"></td><td class="code"><pre>  final String vaultBodyPrefix;</pre></td></tr>
+<tr class=""><td class="ln">398</td><td class="hits"></td><td class="code"><pre>  final String vaultBodyMiddle;</pre></td></tr>
+<tr class=""><td class="ln">399</td><td class="hits"></td><td class="code"><pre>  final String vaultBodySuffix;</pre></td></tr>
+<tr class=""><td class="ln">400</td><td class="hits"></td><td class="code"><pre>  final String vaultBackBtn;</pre></td></tr>
+<tr class=""><td class="ln">401</td><td class="hits"></td><td class="code"><pre>  final String vaultRevokeBtn;</pre></td></tr>
+<tr class=""><td class="ln">402</td><td class="hits"></td><td class="code"><pre>  final String notFoundBadge;</pre></td></tr>
+<tr class=""><td class="ln">403</td><td class="hits"></td><td class="code"><pre>  final String notFoundHeadline;</pre></td></tr>
+<tr class=""><td class="ln">404</td><td class="hits"></td><td class="code"><pre>  final String notFoundBody;</pre></td></tr>
+<tr class=""><td class="ln">405</td><td class="hits"></td><td class="code"><pre>  final String notFoundBackBtn;</pre></td></tr>
+<tr class=""><td class="ln">406</td><td class="hits"></td><td class="code"><pre></pre></td></tr>
+<tr class="hit"><td class="ln">407</td><td class="hits">1</td><td class="code"><pre>  static AppStrings of(BuildContext context) {</pre></td></tr>
+<tr class="hit"><td class="ln">408</td><td class="hits">2</td><td class="code"><pre>    return AppI18nScope.maybeOf(context)?.strings ?? AppStrings.pt;</pre></td></tr>
+<tr class=""><td class="ln">409</td><td class="hits"></td><td class="code"><pre>  }</pre></td></tr>
+<tr class=""><td class="ln">410</td><td class="hits"></td><td class="code"><pre></pre></td></tr>
+<tr class=""><td class="ln">411</td><td class="hits"></td><td class="code"><pre>  static const AppStrings pt = AppStrings(</pre></td></tr>
+<tr class=""><td class="ln">412</td><td class="hits"></td><td class="code"><pre>    lang: AppLang.pt,</pre></td></tr>
+<tr class=""><td class="ln">413</td><td class="hits"></td><td class="code"><pre>    langToggleTooltip: &#39;Switch to English&#39;,</pre></td></tr>
+<tr class=""><td class="ln">414</td><td class="hits"></td><td class="code"><pre>    shellSubtitle: &#39;Guia Interativo v7&#39;,</pre></td></tr>
+<tr class=""><td class="ln">415</td><td class="hits"></td><td class="code"><pre>    shellModulesHeading: &#39;MÓDULOS DO GUIA&#39;,</pre></td></tr>
+<tr class=""><td class="ln">416</td><td class="hits"></td><td class="code"><pre>    shellSidebarNote:</pre></td></tr>
+<tr class=""><td class="ln">417</td><td class="hits"></td><td class="code"><pre>        &#39;flutter_modular 7.1 + AutoInjector 2.2 com dispose automático.&#39;,</pre></td></tr>
+<tr class=""><td class="ln">418</td><td class="hits"></td><td class="code"><pre>    shellOpenMenuTooltip: &#39;Abrir menu&#39;,</pre></td></tr>
+<tr class=""><td class="ln">419</td><td class="hits"></td><td class="code"><pre>    shellInspectorLabel: &#39;Inspetor&#39;,</pre></td></tr>
+<tr class=""><td class="ln">420</td><td class="hits"></td><td class="code"><pre>    shellInspectorTooltipPrefix: &#39;Abrir Inspetor Modular&#39;,</pre></td></tr>
+<tr class=""><td class="ln">421</td><td class="hits"></td><td class="code"><pre>    shellEventsWord: &#39;eventos&#39;,</pre></td></tr>
+<tr class=""><td class="ln">422</td><td class="hits"></td><td class="code"><pre>    shellThemeToLight: &#39;Alternar para tema claro&#39;,</pre></td></tr>
+<tr class=""><td class="ln">423</td><td class="hits"></td><td class="code"><pre>    shellThemeToDark: &#39;Alternar para tema escuro&#39;,</pre></td></tr>
+<tr class=""><td class="ln">424</td><td class="hits"></td><td class="code"><pre>    shellFooterCopy: &#39;© 2026 Rodrigo S. Santos • Imbé, RS • Licença MIT • RSS Flutter Modular&#39;,</pre></td></tr>
+<tr class=""><td class="ln">425</td><td class="hits"></td><td class="code"><pre>    shellDocsLink: &#39;Docs Modular&#39;,</pre></td></tr>
+<tr class=""><td class="ln">426</td><td class="hits"></td><td class="code"><pre>    navOverview: &#39;Visão Geral&#39;,</pre></td></tr>
+<tr class=""><td class="ln">427</td><td class="hits"></td><td class="code"><pre>    navDi: &#39;DI &amp; Ciclo de Vida&#39;,</pre></td></tr>
+<tr class=""><td class="ln">428</td><td class="hits"></td><td class="code"><pre>    navState: &#39;Estado por Rota&#39;,</pre></td></tr>
+<tr class=""><td class="ln">429</td><td class="hits"></td><td class="code"><pre>    navNavigation: &#39;Navegação &amp; Transições&#39;,</pre></td></tr>
+<tr class=""><td class="ln">430</td><td class="hits"></td><td class="code"><pre>    navCatalog: &#39;Parâmetros &amp; Outlet&#39;,</pre></td></tr>
+<tr class=""><td class="ln">431</td><td class="hits"></td><td class="code"><pre>    navGuards: &#39;Route Guards&#39;,</pre></td></tr>
+<tr class=""><td class="ln">432</td><td class="hits"></td><td class="code"><pre>    navNotFound: &#39;Testar Rota 404&#39;,</pre></td></tr>
+<tr class=""><td class="ln">433</td><td class="hits"></td><td class="code"><pre>    copyBtn: &#39;Copiar&#39;,</pre></td></tr>
+<tr class=""><td class="ln">434</td><td class="hits"></td><td class="code"><pre>    copiedBtn: &#39;Copiado!&#39;,</pre></td></tr>
+<tr class=""><td class="ln">435</td><td class="hits"></td><td class="code"><pre>    drawerTitle: &#39;Inspetor Modular ao Vivo&#39;,</pre></td></tr>
+<tr class=""><td class="ln">436</td><td class="hits"></td><td class="code"><pre>    drawerSubtitle: &#39;Rotas, Guards e ciclo de vida de DI&#39;,</pre></td></tr>
+<tr class=""><td class="ln">437</td><td class="hits"></td><td class="code"><pre>    drawerCloseTooltip: &#39;Fechar inspetor&#39;,</pre></td></tr>
+<tr class=""><td class="ln">438</td><td class="hits"></td><td class="code"><pre>    drawerCurrentRouteState: &#39;RouteState atual&#39;,</pre></td></tr>
+<tr class=""><td class="ln">439</td><td class="hits"></td><td class="code"><pre>    drawerRecordedEvents: &#39;Eventos registrados&#39;,</pre></td></tr>
+<tr class=""><td class="ln">440</td><td class="hits"></td><td class="code"><pre>    drawerClear: &#39;Limpar&#39;,</pre></td></tr>
+<tr class=""><td class="ln">441</td><td class="hits"></td><td class="code"><pre>    drawerEmpty: &#39;Navegue entre os módulos ou altere guards para acompanhar binds, disposes e redirecionamentos em tempo real.&#39;,</pre></td></tr>
+<tr class=""><td class="ln">442</td><td class="hits"></td><td class="code"><pre>    overviewTitle: &#39;Guia Interativo Avançado de Flutter Modular v7&#39;,</pre></td></tr>
+<tr class=""><td class="ln">443</td><td class="hits"></td><td class="code"><pre>    overviewSubtitle: &#39;Explore na prática a arquitetura modular do Flutter Modular 7.1: módulos funcionais, resolução upward com AutoInjector 2.2, auto-dispose de dependências, estado page-scoped, RouterOutlet e Route Guards.&#39;,</pre></td></tr>
+<tr class=""><td class="ln">444</td><td class="hits"></td><td class="code"><pre>    overviewBadgeFunctional: &#39;Módulos Funcionais&#39;,</pre></td></tr>
+<tr class=""><td class="ln">445</td><td class="hits"></td><td class="code"><pre>    overviewTipTitle:</pre></td></tr>
+<tr class=""><td class="ln">446</td><td class="hits"></td><td class="code"><pre>        &#39;Dica: abra o &quot;Inspetor&quot; no canto superior direito a qualquer momento&#39;,</pre></td></tr>
+<tr class=""><td class="ln">447</td><td class="hits"></td><td class="code"><pre>    overviewTipBody: &#39;Ele acompanha em tempo real cada RouteState, criação e descarte (dispose) de dependências de feature e redirecionamentos de guards.&#39;,</pre></td></tr>
+<tr class=""><td class="ln">448</td><td class="hits"></td><td class="code"><pre>    overviewStartBtn: &#39;Começar por DI &amp; Lifecycle&#39;,</pre></td></tr>
+<tr class=""><td class="ln">449</td><td class="hits"></td><td class="code"><pre>    overviewOpenInspectorBtn: &#39;Abrir Inspetor&#39;,</pre></td></tr>
+<tr class=""><td class="ln">450</td><td class="hits"></td><td class="code"><pre>    overviewExploreLab: &#39;Explorar laboratório&#39;,</pre></td></tr>
+<tr class=""><td class="ln">451</td><td class="hits"></td><td class="code"><pre>    overviewAnatomyTitle: &#39;Anatomia do AppModule no Flutter Modular v7&#39;,</pre></td></tr>
+<tr class=""><td class="ln">452</td><td class="hits"></td><td class="code"><pre>    overviewAnatomySubtitle: &#39;Módulos sem path registram dependências compartilhadas na raiz; módulos com path criam escopos isolados que são descartados automaticamente quando sua última rota sai da pilha.&#39;,</pre></td></tr>
+<tr class=""><td class="ln">453</td><td class="hits"></td><td class="code"><pre>    overviewBootstrapSnippet: &#39;&#39;&#39;</pre></td></tr>
+<tr class=""><td class="ln">454</td><td class="hits"></td><td class="code"><pre>final appModule = createModule(</pre></td></tr>
+<tr class=""><td class="ln">455</td><td class="hits"></td><td class="code"><pre>  register: (c) {</pre></td></tr>
+<tr class=""><td class="ln">456</td><td class="hits"></td><td class="code"><pre>    c</pre></td></tr>
+<tr class=""><td class="ln">457</td><td class="hits"></td><td class="code"><pre>      ..module(coreModule) &#47;&#47; path-less: binds raiz (nunca descartados)</pre></td></tr>
+<tr class=""><td class="ln">458</td><td class="hits"></td><td class="code"><pre>      ..route(</pre></td></tr>
+<tr class=""><td class="ln">459</td><td class="hits"></td><td class="code"><pre>        &#39;&#47;guide&#39;,</pre></td></tr>
+<tr class=""><td class="ln">460</td><td class="hits"></td><td class="code"><pre>        child: (ctx, state) =&gt; const AppShell(),</pre></td></tr>
+<tr class=""><td class="ln">461</td><td class="hits"></td><td class="code"><pre>        children: (c) {</pre></td></tr>
+<tr class=""><td class="ln">462</td><td class="hits"></td><td class="code"><pre>          c</pre></td></tr>
+<tr class=""><td class="ln">463</td><td class="hits"></td><td class="code"><pre>            ..route(&#39;&#47;overview&#39;, child: (ctx, s) =&gt; const OverviewPage())</pre></td></tr>
+<tr class=""><td class="ln">464</td><td class="hits"></td><td class="code"><pre>            ..module(diLifecycleModule) &#47;&#47; path: &#39;&#47;di&#39; -&gt; auto-dispose ao sair!</pre></td></tr>
+<tr class=""><td class="ln">465</td><td class="hits"></td><td class="code"><pre>            ..module(catalogModule);    &#47;&#47; path: &#39;&#47;catalog&#39; -&gt; :id + &#47;details</pre></td></tr>
+<tr class=""><td class="ln">466</td><td class="hits"></td><td class="code"><pre>        },</pre></td></tr>
+<tr class=""><td class="ln">467</td><td class="hits"></td><td class="code"><pre>      )</pre></td></tr>
+<tr class=""><td class="ln">468</td><td class="hits"></td><td class="code"><pre>      ..route(&#39;&#47;vault&#39;, guards: [vaultAccessGuard], child: (_, _) =&gt; const VaultPage());</pre></td></tr>
+<tr class=""><td class="ln">469</td><td class="hits"></td><td class="code"><pre>  },</pre></td></tr>
+<tr class=""><td class="ln">470</td><td class="hits"></td><td class="code"><pre>);&#39;&#39;&#39;,</pre></td></tr>
+<tr class=""><td class="ln">471</td><td class="hits"></td><td class="code"><pre>    topicDiTitle: &#39;DI Modular &amp; Auto-Dispose&#39;,</pre></td></tr>
+<tr class=""><td class="ln">472</td><td class="hits"></td><td class="code"><pre>    topicDiDesc: &#39;Compare Singletons raiz (CoreModule), Singletons de Feature descartados ao sair da rota e Factories efêmeras.&#39;,</pre></td></tr>
+<tr class=""><td class="ln">473</td><td class="hits"></td><td class="code"><pre>    topicStateTitle: &#39;Estado por Rota (Scoped)&#39;,</pre></td></tr>
+<tr class=""><td class="ln">474</td><td class="hits"></td><td class="code"><pre>    topicStateDesc: &#39;Use addChangeNotifier, addStream e Disposable com context.watch vs context.select para rebuilds granulares.&#39;,</pre></td></tr>
+<tr class=""><td class="ln">475</td><td class="hits"></td><td class="code"><pre>    topicNavTitle: &#39;Navegação &amp; Transições&#39;,</pre></td></tr>
+<tr class=""><td class="ln">476</td><td class="hits"></td><td class="code"><pre>    topicNavDesc: &#39;Teste navigate(), pushNamed&lt;T&gt;() com arguments&#47;pop(result), replace() e presets CustomTransition ao vivo.&#39;,</pre></td></tr>
+<tr class=""><td class="ln">477</td><td class="hits"></td><td class="code"><pre>    topicCatalogTitle: &#39;Parâmetros &amp; RouterOutlet&#39;,</pre></td></tr>
+<tr class=""><td class="ln">478</td><td class="hits"></td><td class="code"><pre>    topicCatalogDesc: &#39;Capture path params, query strings e rotas filhas aninhadas sem recriar o layout principal.&#39;,</pre></td></tr>
+<tr class=""><td class="ln">479</td><td class="hits"></td><td class="code"><pre>    topicGuardsTitle: &#39;Route Guards &amp; RBAC&#39;,</pre></td></tr>
+<tr class=""><td class="ln">480</td><td class="hits"></td><td class="code"><pre>    topicGuardsDesc: &#39;Bloqueie ou libere a rota &#47;vault usando inject&lt;SandboxSessionService&gt;() com redirecionamento automático.&#39;,</pre></td></tr>
+<tr class=""><td class="ln">481</td><td class="hits"></td><td class="code"><pre>    topicNotFoundTitle: &#39;Fallback 404 Customizado&#39;,</pre></td></tr>
+<tr class=""><td class="ln">482</td><td class="hits"></td><td class="code"><pre>    topicNotFoundDesc: &#39;Navegue para uma URL inexistente e veja como tratar rotas desconhecidas preservando a experiência do usuário.&#39;,</pre></td></tr>
+<tr class=""><td class="ln">483</td><td class="hits"></td><td class="code"><pre>    diTitle: &#39;Injeção de Dependência &amp; Ciclo de Vida de Módulos&#39;,</pre></td></tr>
+<tr class=""><td class="ln">484</td><td class="hits"></td><td class="code"><pre>    diSubtitle: &#39;Veja na prática a diferença entre Singletons globais (CoreModule sem path), Singletons de Feature (auto-dispose ao sair do módulo) e Factories (nova instância por resolução).&#39;,</pre></td></tr>
+<tr class=""><td class="ln">485</td><td class="hits"></td><td class="code"><pre>    diFeatureTitle: &#39;Feature Singleton (Auto-Dispose)&#39;,</pre></td></tr>
+<tr class=""><td class="ln">486</td><td class="hits"></td><td class="code"><pre>    diFeatureDesc: &#39;Mantém a mesma instância enquanto você está em &#47;guide&#47;di. Saia para outra rota e volte para ver um novo ID nascer após o dispose automático.&#39;,</pre></td></tr>
+<tr class=""><td class="ln">487</td><td class="hits"></td><td class="code"><pre>    diActiveInstance: &#39;Instância ativa&#39;,</pre></td></tr>
+<tr class=""><td class="ln">488</td><td class="hits"></td><td class="code"><pre>    diSessionAccesses: &#39;Acessos nesta sessão&#39;,</pre></td></tr>
+<tr class=""><td class="ln">489</td><td class="hits"></td><td class="code"><pre>    diReuseSingletonBtn: &#39;Reutilizar Singleton&#39;,</pre></td></tr>
+<tr class=""><td class="ln">490</td><td class="hits"></td><td class="code"><pre>    diFactoryTitle: &#39;Factory Efêmera&#39;,</pre></td></tr>
+<tr class=""><td class="ln">491</td><td class="hits"></td><td class="code"><pre>    diFactoryDesc: &#39;Cada chamada a inject&lt;EphemeralToken&gt;() fabrica uma instância inédita — ideal para casos de uso e objetos sem estado compartilhado.&#39;,</pre></td></tr>
+<tr class=""><td class="ln">492</td><td class="hits"></td><td class="code"><pre>    diLatestTokens: &#39;Últimos tokens&#39;,</pre></td></tr>
+<tr class=""><td class="ln">493</td><td class="hits"></td><td class="code"><pre>    diResolveFactoryBtn: &#39;Resolver Nova Factory&#39;,</pre></td></tr>
+<tr class=""><td class="ln">494</td><td class="hits"></td><td class="code"><pre>    diCoreTitle: &#39;Core Singleton (Raiz &#47; Upward)&#39;,</pre></td></tr>
+<tr class=""><td class="ln">495</td><td class="hits"></td><td class="code"><pre>    diCoreDesc: &#39;Registrado sem path no coreModule. Sobrevive a qualquer troca de rota e é injetado automaticamente via construtor nos módulos filhos.&#39;,</pre></td></tr>
+<tr class=""><td class="ln">496</td><td class="hits"></td><td class="code"><pre>    diItemsLoaded: &#39;itens carregados&#39;,</pre></td></tr>
+<tr class=""><td class="ln">497</td><td class="hits"></td><td class="code"><pre>    diPermanentHash: &#39;Hash permanente&#39;,</pre></td></tr>
+<tr class=""><td class="ln">498</td><td class="hits"></td><td class="code"><pre>    diExitTestDisposeBtn: &#39;Sair e testar Auto-Dispose&#39;,</pre></td></tr>
+<tr class=""><td class="ln">499</td><td class="hits"></td><td class="code"><pre>    diHistoryTitle: &#39;Histórico em Tempo Real (Bind &#47; Dispose)&#39;,</pre></td></tr>
+<tr class=""><td class="ln">500</td><td class="hits"></td><td class="code"><pre>    diEventsCountSuffix: &#39;evento(s) DI&#39;,</pre></td></tr>
+<tr class=""><td class="ln">501</td><td class="hits"></td><td class="code"><pre>    diNoEventsYet: &#39;Nenhum evento DI registrado ainda.&#39;,</pre></td></tr>
+<tr class=""><td class="ln">502</td><td class="hits"></td><td class="code"><pre>    diSnippet: &#39;&#39;&#39;</pre></td></tr>
+<tr class=""><td class="ln">503</td><td class="hits"></td><td class="code"><pre>&#47;&#47; 1. Módulo raiz compartilhado (sem path -&gt; nunca descartado)</pre></td></tr>
+<tr class=""><td class="ln">504</td><td class="hits"></td><td class="code"><pre>final coreModule = createModule(</pre></td></tr>
+<tr class=""><td class="ln">505</td><td class="hits"></td><td class="code"><pre>  register: (c) =&gt; c</pre></td></tr>
+<tr class=""><td class="ln">506</td><td class="hits"></td><td class="code"><pre>    ..addSingleton&lt;SandboxSessionService&gt;(SandboxSessionService.new)</pre></td></tr>
+<tr class=""><td class="ln">507</td><td class="hits"></td><td class="code"><pre>    ..addLazySingleton&lt;CatalogService&gt;(CatalogService.new),</pre></td></tr>
+<tr class=""><td class="ln">508</td><td class="hits"></td><td class="code"><pre>);</pre></td></tr>
+<tr class=""><td class="ln">509</td><td class="hits"></td><td class="code"><pre></pre></td></tr>
+<tr class=""><td class="ln">510</td><td class="hits"></td><td class="code"><pre>&#47;&#47; 2. Módulo de feature (com path -&gt; binds descartados ao sair da rota)</pre></td></tr>
+<tr class=""><td class="ln">511</td><td class="hits"></td><td class="code"><pre>final diLifecycleModule = createModule(</pre></td></tr>
+<tr class=""><td class="ln">512</td><td class="hits"></td><td class="code"><pre>  path: &#39;&#47;di&#39;,</pre></td></tr>
+<tr class=""><td class="ln">513</td><td class="hits"></td><td class="code"><pre>  register: (c) =&gt; c</pre></td></tr>
+<tr class=""><td class="ln">514</td><td class="hits"></td><td class="code"><pre>    ..addSingleton&lt;FeatureSessionTracker&gt;(FeatureSessionTracker.new)</pre></td></tr>
+<tr class=""><td class="ln">515</td><td class="hits"></td><td class="code"><pre>    ..add&lt;EphemeralToken&gt;(EphemeralToken.new) &#47;&#47; Factory (nova instância)</pre></td></tr>
+<tr class=""><td class="ln">516</td><td class="hits"></td><td class="code"><pre>    ..route(&#39;&#47;&#39;, child: (ctx, state) =&gt; const DiLifecyclePage()),</pre></td></tr>
+<tr class=""><td class="ln">517</td><td class="hits"></td><td class="code"><pre>);&#39;&#39;&#39;,</pre></td></tr>
+<tr class=""><td class="ln">518</td><td class="hits"></td><td class="code"><pre>    stateTitle: &#39;Estado por Rota (Page-Scoped State)&#39;,</pre></td></tr>
+<tr class=""><td class="ln">519</td><td class="hits"></td><td class="code"><pre>    stateSubtitle: &#39;No Flutter Modular v7, ViewModels vivem 1:1 com a rota via provide(). Ao sair da página, ChangeNotifiers, Streams e recursos Disposable são descartados automaticamente.&#39;,</pre></td></tr>
+<tr class=""><td class="ln">520</td><td class="hits"></td><td class="code"><pre>    stateIncrementBtn: &#39;Incrementar count&#39;,</pre></td></tr>
+<tr class=""><td class="ln">521</td><td class="hits"></td><td class="code"><pre>    stateToggleNoteBtn: &#39;Alterar apenas nota&#39;,</pre></td></tr>
+<tr class=""><td class="ln">522</td><td class="hits"></td><td class="code"><pre>    stateResetBtn: &#39;Resetar&#39;,</pre></td></tr>
+<tr class=""><td class="ln">523</td><td class="hits"></td><td class="code"><pre>    stateStreamCardTitle: &#39;Stream + Recurso Disposable vinculados à rota&#39;,</pre></td></tr>
+<tr class=""><td class="ln">524</td><td class="hits"></td><td class="code"><pre>    stateStreamCardSubtitle: &#39;A Stream é cancelada e o PageResource recebe dispose() assim que você sai de &#47;guide&#47;state.&#39;,</pre></td></tr>
+<tr class=""><td class="ln">525</td><td class="hits"></td><td class="code"><pre>    stateWatchDesc: &#39;Reconstroi em TODA notificação do ViewModel (tanto ao mudar count quanto ao mudar a nota).&#39;,</pre></td></tr>
+<tr class=""><td class="ln">526</td><td class="hits"></td><td class="code"><pre>    stateSelectDesc: &#39;Clique em &quot;Alterar apenas nota&quot; e observe: este card NÃO reconstroi porque vm.count não mudou!&#39;,</pre></td></tr>
+<tr class=""><td class="ln">527</td><td class="hits"></td><td class="code"><pre>    stateNoteField: &#39;nota &#39;,</pre></td></tr>
+<tr class=""><td class="ln">528</td><td class="hits"></td><td class="code"><pre>    stateSnippetTitle: &#39;Page-Scoped provide() com watch e select&#39;,</pre></td></tr>
+<tr class=""><td class="ln">529</td><td class="hits"></td><td class="code"><pre>    stateSnippet: &#39;&#39;&#39;</pre></td></tr>
+<tr class=""><td class="ln">530</td><td class="hits"></td><td class="code"><pre>c.route(</pre></td></tr>
+<tr class=""><td class="ln">531</td><td class="hits"></td><td class="code"><pre>  &#39;&#47;state&#39;,</pre></td></tr>
+<tr class=""><td class="ln">532</td><td class="hits"></td><td class="code"><pre>  provide: (s) =&gt; s</pre></td></tr>
+<tr class=""><td class="ln">533</td><td class="hits"></td><td class="code"><pre>    ..addChangeNotifier&lt;ScopedCounterViewModel&gt;(ScopedCounterViewModel.new)</pre></td></tr>
+<tr class=""><td class="ln">534</td><td class="hits"></td><td class="code"><pre>    ..addStream&lt;int&gt;(() =&gt; Stream.periodic(const Duration(seconds: 1), (i) =&gt; i + 1))</pre></td></tr>
+<tr class=""><td class="ln">535</td><td class="hits"></td><td class="code"><pre>    ..add&lt;PageResource&gt;(PageResource.new), &#47;&#47; Disposable sem reatividade</pre></td></tr>
+<tr class=""><td class="ln">536</td><td class="hits"></td><td class="code"><pre>  child: (ctx, state) =&gt; const ScopedStatePage(),</pre></td></tr>
+<tr class=""><td class="ln">537</td><td class="hits"></td><td class="code"><pre>);</pre></td></tr>
+<tr class=""><td class="ln">538</td><td class="hits"></td><td class="code"><pre></pre></td></tr>
+<tr class=""><td class="ln">539</td><td class="hits"></td><td class="code"><pre>&#47;&#47; Rebuilds em qualquer notifyListeners():</pre></td></tr>
+<tr class=""><td class="ln">540</td><td class="hits"></td><td class="code"><pre>final vm = context.watch&lt;ScopedCounterViewModel&gt;();</pre></td></tr>
+<tr class=""><td class="ln">541</td><td class="hits"></td><td class="code"><pre></pre></td></tr>
+<tr class=""><td class="ln">542</td><td class="hits"></td><td class="code"><pre>&#47;&#47; Rebuild GRANULAR apenas quando vm.count muda:</pre></td></tr>
+<tr class=""><td class="ln">543</td><td class="hits"></td><td class="code"><pre>final count = context.select&lt;ScopedCounterViewModel, int&gt;((vm) =&gt; vm.count);&#39;&#39;&#39;,</pre></td></tr>
+<tr class=""><td class="ln">544</td><td class="hits"></td><td class="code"><pre>    navPageTitle: &#39;Navegação Declarativa, Arguments &amp; Transições&#39;,</pre></td></tr>
+<tr class=""><td class="ln">545</td><td class="hits"></td><td class="code"><pre>    navPageSubtitle: &#39;No Flutter Modular v7, navigate() substitui o histórico e assume a URL do navegador, enquanto pushNamed&lt;T&gt;() empilha telas modais com arguments e retorno tipado via Future.&#39;,</pre></td></tr>
+<tr class=""><td class="ln">546</td><td class="hits"></td><td class="code"><pre>    navSection1Title:</pre></td></tr>
+<tr class=""><td class="ln">547</td><td class="hits"></td><td class="code"><pre>        &#39;1. pushNamed&lt;String&gt;() com arguments + pop(result) + Transições&#39;,</pre></td></tr>
+<tr class=""><td class="ln">548</td><td class="hits"></td><td class="code"><pre>    navSection1Subtitle: &#39;Abra a mesma página seletora usando diferentes PageTransitions registradas no AppModule e veja o valor retornado pelo context.pop(result):&#39;,</pre></td></tr>
+<tr class=""><td class="ln">549</td><td class="hits"></td><td class="code"><pre>    navRequestedVia: &#39;Solicitado via&#39;,</pre></td></tr>
+<tr class=""><td class="ln">550</td><td class="hits"></td><td class="code"><pre>    navPushResultPrefix: &#39;Resultado devolvido pelo Future de pushNamed:&#39;,</pre></td></tr>
+<tr class=""><td class="ln">551</td><td class="hits"></td><td class="code"><pre>    navSection2Title:</pre></td></tr>
+<tr class=""><td class="ln">552</td><td class="hits"></td><td class="code"><pre>        &#39;2. navigate() dentro do RouterOutlet (URL + Query Params)&#39;,</pre></td></tr>
+<tr class=""><td class="ln">553</td><td class="hits"></td><td class="code"><pre>    navSection2Subtitle: &#39;Estes atalhos trocam o conteúdo do RouterOutlet preservando o AppShell e refletindo a rota diretamente na barra de URL:&#39;,</pre></td></tr>
+<tr class=""><td class="ln">554</td><td class="hits"></td><td class="code"><pre>    navCatalog2Btn: &#39;Catálogo #2 (USD + Highlight)&#39;,</pre></td></tr>
+<tr class=""><td class="ln">555</td><td class="hits"></td><td class="code"><pre>    navCatalog3Btn: &#39;Catálogo #3 (&#47;details)&#39;,</pre></td></tr>
+<tr class=""><td class="ln">556</td><td class="hits"></td><td class="code"><pre>    navGoGuardsBtn: &#39;Ir para Route Guards&#39;,</pre></td></tr>
+<tr class=""><td class="ln">557</td><td class="hits"></td><td class="code"><pre>    navSnippetTitle: &#39;Navegação tipada com arguments e pop(result)&#39;,</pre></td></tr>
+<tr class=""><td class="ln">558</td><td class="hits"></td><td class="code"><pre>    navSnippet: &#39;&#39;&#39;</pre></td></tr>
+<tr class=""><td class="ln">559</td><td class="hits"></td><td class="code"><pre>&#47;&#47; 1. Substitui a pilha e atualiza a URL do navegador</pre></td></tr>
+<tr class=""><td class="ln">560</td><td class="hits"></td><td class="code"><pre>context.navigate(&#39;&#47;guide&#47;catalog&#47;2?currency=USD&#39;);</pre></td></tr>
+<tr class=""><td class="ln">561</td><td class="hits"></td><td class="code"><pre></pre></td></tr>
+<tr class=""><td class="ln">562</td><td class="hits"></td><td class="code"><pre>&#47;&#47; 2. Empilha uma rota modal passando arguments e aguardando retorno tipado</pre></td></tr>
+<tr class=""><td class="ln">563</td><td class="hits"></td><td class="code"><pre>final picked = await context.pushNamed&lt;String&gt;(</pre></td></tr>
+<tr class=""><td class="ln">564</td><td class="hits"></td><td class="code"><pre>  &#39;&#47;picker&#39;,</pre></td></tr>
+<tr class=""><td class="ln">565</td><td class="hits"></td><td class="code"><pre>  arguments: &#39;Origem: NavigationPage&#39;,</pre></td></tr>
+<tr class=""><td class="ln">566</td><td class="hits"></td><td class="code"><pre>);</pre></td></tr>
+<tr class=""><td class="ln">567</td><td class="hits"></td><td class="code"><pre></pre></td></tr>
+<tr class=""><td class="ln">568</td><td class="hits"></td><td class="code"><pre>&#47;&#47; 3. Na rota empilhada, devolve o resultado para quem chamou:</pre></td></tr>
+<tr class=""><td class="ln">569</td><td class="hits"></td><td class="code"><pre>context.pop(&#39;TransitionType.fade&#39;);&#39;&#39;&#39;,</pre></td></tr>
+<tr class=""><td class="ln">570</td><td class="hits"></td><td class="code"><pre>    pickerAppBarTitle: &#39;Seletor Empilhado (pushNamed)&#39;,</pre></td></tr>
+<tr class=""><td class="ln">571</td><td class="hits"></td><td class="code"><pre>    pickerBackTooltip: &#39;Voltar sem selecionar&#39;,</pre></td></tr>
+<tr class=""><td class="ln">572</td><td class="hits"></td><td class="code"><pre>    pickerDefaultOrigin: &#39;Acesso direto (sem arguments na URL)&#39;,</pre></td></tr>
+<tr class=""><td class="ln">573</td><td class="hits"></td><td class="code"><pre>    pickerHeading: &#39;Escolha um valor para devolver à rota anterior&#39;,</pre></td></tr>
+<tr class=""><td class="ln">574</td><td class="hits"></td><td class="code"><pre>    pickerReceivedArgPrefix: &#39;Argumento recebido:&#39;,</pre></td></tr>
+<tr class=""><td class="ln">575</td><td class="hits"></td><td class="code"><pre>    pickerCancelBtn: &#39;Cancelar (pop null)&#39;,</pre></td></tr>
+<tr class=""><td class="ln">576</td><td class="hits"></td><td class="code"><pre>    pickerOptions: [</pre></td></tr>
+<tr class=""><td class="ln">577</td><td class="hits"></td><td class="code"><pre>      &#39;Arquitetura Feature-First&#39;,</pre></td></tr>
+<tr class=""><td class="ln">578</td><td class="hits"></td><td class="code"><pre>      &#39;AutoInjector + Upward Resolution&#39;,</pre></td></tr>
+<tr class=""><td class="ln">579</td><td class="hits"></td><td class="code"><pre>      &#39;Page-Scoped State (provide)&#39;,</pre></td></tr>
+<tr class=""><td class="ln">580</td><td class="hits"></td><td class="code"><pre>      &#39;Navigator 2.0 + RouterOutlet&#39;,</pre></td></tr>
+<tr class=""><td class="ln">581</td><td class="hits"></td><td class="code"><pre>    ],</pre></td></tr>
+<tr class=""><td class="ln">582</td><td class="hits"></td><td class="code"><pre>    catalogTitle: &#39;Parâmetros Dinâmicos (:id), Query Params &amp; RouterOutlet&#39;,</pre></td></tr>
+<tr class=""><td class="ln">583</td><td class="hits"></td><td class="code"><pre>    catalogSubtitle: &#39;Altere o parâmetro :id, a moeda (?currency=BRL|USD), o destaque (?highlight=true) e abra a rota filha &#47;details dentro do RouterOutlet aninhado.&#39;,</pre></td></tr>
+<tr class=""><td class="ln">584</td><td class="hits"></td><td class="code"><pre>    catalogProductPrefix: &#39;Produto&#39;,</pre></td></tr>
+<tr class=""><td class="ln">585</td><td class="hits"></td><td class="code"><pre>    catalogToggleCurrency: &#39;Alternar Moeda&#39;,</pre></td></tr>
+<tr class=""><td class="ln">586</td><td class="hits"></td><td class="code"><pre>    catalogCloseDetailsBtn: &#39;Fechar Rota Filha &#47;details&#39;,</pre></td></tr>
+<tr class=""><td class="ln">587</td><td class="hits"></td><td class="code"><pre>    catalogOpenDetailsBtn: &#39;Abrir Rota Filha &#47;details&#39;,</pre></td></tr>
+<tr class=""><td class="ln">588</td><td class="hits"></td><td class="code"><pre>    catalogMockBadge: &#39;Dados Fictícios de Exemplo&#39;,</pre></td></tr>
+<tr class=""><td class="ln">589</td><td class="hits"></td><td class="code"><pre>    catalogNotFoundBefore: &#39;Nenhum item fictício encontrado para :id = &quot;&#39;,</pre></td></tr>
+<tr class=""><td class="ln">590</td><td class="hits"></td><td class="code"><pre>    catalogNotFoundAfter: &#39;&quot;. Selecione um dos produtos acima.&#39;,</pre></td></tr>
+<tr class=""><td class="ln">591</td><td class="hits"></td><td class="code"><pre>    catalogSnapshotTitle: &#39;Snapshot atual de RouteState&#39;,</pre></td></tr>
+<tr class=""><td class="ln">592</td><td class="hits"></td><td class="code"><pre>    catalogDetailsBadge: &#39;Rota Filha Aninhada (Inner RouterOutlet)&#39;,</pre></td></tr>
+<tr class=""><td class="ln">593</td><td class="hits"></td><td class="code"><pre>    catalogDetailsTitlePrefix: &#39;Detalhes herdados de&#39;,</pre></td></tr>
+<tr class=""><td class="ln">594</td><td class="hits"></td><td class="code"><pre>    catalogDetailsSpecsWord: &#39;especificações&#39;,</pre></td></tr>
+<tr class=""><td class="ln">595</td><td class="hits"></td><td class="code"><pre>    catalogDetailsNotFoundPrefix: &#39;Item #&#39;,</pre></td></tr>
+<tr class=""><td class="ln">596</td><td class="hits"></td><td class="code"><pre>    catalogDetailsNotFoundSuffix: &#39; não localizado no catálogo fictício.&#39;,</pre></td></tr>
+<tr class=""><td class="ln">597</td><td class="hits"></td><td class="code"><pre>    catalogItems: {</pre></td></tr>
+<tr class=""><td class="ln">598</td><td class="hits"></td><td class="code"><pre>      &#39;1&#39;: CatalogItemCopy(</pre></td></tr>
+<tr class=""><td class="ln">599</td><td class="hits"></td><td class="code"><pre>        name: &#39;Notebook Dev Pro 16&#39;,</pre></td></tr>
+<tr class=""><td class="ln">600</td><td class="hits"></td><td class="code"><pre>        category: &#39;Computadores&#39;,</pre></td></tr>
+<tr class=""><td class="ln">601</td><td class="hits"></td><td class="code"><pre>        summary: &#39;Item fictício de catálogo usado para demonstrar path params (:id), query params (?currency) e RouterOutlet aninhado.&#39;,</pre></td></tr>
+<tr class=""><td class="ln">602</td><td class="hits"></td><td class="code"><pre>        specs: [</pre></td></tr>
+<tr class=""><td class="ln">603</td><td class="hits"></td><td class="code"><pre>          &#39;32 GB RAM&#39;,</pre></td></tr>
+<tr class=""><td class="ln">604</td><td class="hits"></td><td class="code"><pre>          &#39;SSD NVMe 1 TB&#39;,</pre></td></tr>
+<tr class=""><td class="ln">605</td><td class="hits"></td><td class="code"><pre>          &#39;Tela 16 pol. QHD&#39;,</pre></td></tr>
+<tr class=""><td class="ln">606</td><td class="hits"></td><td class="code"><pre>          &#39;Teclado Retroiluminado&#39;,</pre></td></tr>
+<tr class=""><td class="ln">607</td><td class="hits"></td><td class="code"><pre>        ],</pre></td></tr>
+<tr class=""><td class="ln">608</td><td class="hits"></td><td class="code"><pre>      ),</pre></td></tr>
+<tr class=""><td class="ln">609</td><td class="hits"></td><td class="code"><pre>      &#39;2&#39;: CatalogItemCopy(</pre></td></tr>
+<tr class=""><td class="ln">610</td><td class="hits"></td><td class="code"><pre>        name: &#39;Monitor Ultrawide 34 QHD&#39;,</pre></td></tr>
+<tr class=""><td class="ln">611</td><td class="hits"></td><td class="code"><pre>        category: &#39;Monitores&#39;,</pre></td></tr>
+<tr class=""><td class="ln">612</td><td class="hits"></td><td class="code"><pre>        summary: &#39;Item fictício de catálogo usado para demonstrar troca de parâmetros sem desmontar o shell.&#39;,</pre></td></tr>
+<tr class=""><td class="ln">613</td><td class="hits"></td><td class="code"><pre>        specs: [</pre></td></tr>
+<tr class=""><td class="ln">614</td><td class="hits"></td><td class="code"><pre>          &#39;3440 × 1440 px&#39;,</pre></td></tr>
+<tr class=""><td class="ln">615</td><td class="hits"></td><td class="code"><pre>          &#39;144 Hz IPS&#39;,</pre></td></tr>
+<tr class=""><td class="ln">616</td><td class="hits"></td><td class="code"><pre>          &#39;USB-C 90 W&#39;,</pre></td></tr>
+<tr class=""><td class="ln">617</td><td class="hits"></td><td class="code"><pre>          &#39;Suporte Ergonômico&#39;,</pre></td></tr>
+<tr class=""><td class="ln">618</td><td class="hits"></td><td class="code"><pre>        ],</pre></td></tr>
+<tr class=""><td class="ln">619</td><td class="hits"></td><td class="code"><pre>      ),</pre></td></tr>
+<tr class=""><td class="ln">620</td><td class="hits"></td><td class="code"><pre>      &#39;3&#39;: CatalogItemCopy(</pre></td></tr>
+<tr class=""><td class="ln">621</td><td class="hits"></td><td class="code"><pre>        name: &#39;Teclado Mecânico Low-Profile&#39;,</pre></td></tr>
+<tr class=""><td class="ln">622</td><td class="hits"></td><td class="code"><pre>        category: &#39;Periféricos&#39;,</pre></td></tr>
+<tr class=""><td class="ln">623</td><td class="hits"></td><td class="code"><pre>        summary: &#39;Item fictício de catálogo usado para testar rotas filhas (&#47;details) e resolução upward do CoreModule.&#39;,</pre></td></tr>
+<tr class=""><td class="ln">624</td><td class="hits"></td><td class="code"><pre>        specs: [</pre></td></tr>
+<tr class=""><td class="ln">625</td><td class="hits"></td><td class="code"><pre>          &#39;Switches Táteis&#39;,</pre></td></tr>
+<tr class=""><td class="ln">626</td><td class="hits"></td><td class="code"><pre>          &#39;Layout ABNT2&#39;,</pre></td></tr>
+<tr class=""><td class="ln">627</td><td class="hits"></td><td class="code"><pre>          &#39;Bluetooth + USB-C&#39;,</pre></td></tr>
+<tr class=""><td class="ln">628</td><td class="hits"></td><td class="code"><pre>          &#39;Chassi em Alumínio&#39;,</pre></td></tr>
+<tr class=""><td class="ln">629</td><td class="hits"></td><td class="code"><pre>        ],</pre></td></tr>
+<tr class=""><td class="ln">630</td><td class="hits"></td><td class="code"><pre>      ),</pre></td></tr>
+<tr class=""><td class="ln">631</td><td class="hits"></td><td class="code"><pre>    },</pre></td></tr>
+<tr class=""><td class="ln">632</td><td class="hits"></td><td class="code"><pre>    guardsTitle: &#39;Route Guards Funcionais &amp; RBAC&#39;,</pre></td></tr>
+<tr class=""><td class="ln">633</td><td class="hits"></td><td class="code"><pre>    guardsSubtitle: &#39;Guards no Flutter Modular v7 são funções puras `String? Function(RouteState)`. Retorne null para permitir a navegação ou uma URL de redirecionamento para bloquear.&#39;,</pre></td></tr>
+<tr class=""><td class="ln">634</td><td class="hits"></td><td class="code"><pre>    guardsBlockedRole: &#39;Acesso negado pelo vaultAccessGuard (RBAC): altere a role para &quot;admin&quot; para desbloquear &#47;vault.&#39;,</pre></td></tr>
+<tr class=""><td class="ln">635</td><td class="hits"></td><td class="code"><pre>    guardsBlockedAuth: &#39;Acesso negado pelo vaultAccessGuard: habilite a sessão simulada e a role &quot;admin&quot; para acessar &#47;vault.&#39;,</pre></td></tr>
+<tr class=""><td class="ln">636</td><td class="hits"></td><td class="code"><pre>    guardsControlsTitle: &#39;Controles de Sessão &amp; Role (SandboxSessionService)&#39;,</pre></td></tr>
+<tr class=""><td class="ln">637</td><td class="hits"></td><td class="code"><pre>    guardsAccessAllowed: &#39;Acesso &#47;vault Liberado&#39;,</pre></td></tr>
+<tr class=""><td class="ln">638</td><td class="hits"></td><td class="code"><pre>    guardsAccessBlocked: &#39;Acesso &#47;vault Bloqueado&#39;,</pre></td></tr>
+<tr class=""><td class="ln">639</td><td class="hits"></td><td class="code"><pre>    guardsAuthSwitchTitle: &#39;Sessão autenticada&#39;,</pre></td></tr>
+<tr class=""><td class="ln">640</td><td class="hits"></td><td class="code"><pre>    guardsAuthTrueSubtitle:</pre></td></tr>
+<tr class=""><td class="ln">641</td><td class="hits"></td><td class="code"><pre>        &#39;hasVaultAccess = true (passa na checagem de autenticação)&#39;,</pre></td></tr>
+<tr class=""><td class="ln">642</td><td class="hits"></td><td class="code"><pre>    guardsAuthFalseSubtitle:</pre></td></tr>
+<tr class=""><td class="ln">643</td><td class="hits"></td><td class="code"><pre>        &#39;hasVaultAccess = false (redireciona com ?reason=auth)&#39;,</pre></td></tr>
+<tr class=""><td class="ln">644</td><td class="hits"></td><td class="code"><pre>    guardsActiveRoleLabel: &#39;Role ativa:&#39;,</pre></td></tr>
+<tr class=""><td class="ln">645</td><td class="hits"></td><td class="code"><pre>    guardsTestVaultBtn: &#39;Testar Navegação para &#47;vault (Guard)&#39;,</pre></td></tr>
+<tr class=""><td class="ln">646</td><td class="hits"></td><td class="code"><pre>    guardsSnippet: &#39;&#39;&#39;</pre></td></tr>
+<tr class=""><td class="ln">647</td><td class="hits"></td><td class="code"><pre>String? vaultAccessGuard(RouteState state) {</pre></td></tr>
+<tr class=""><td class="ln">648</td><td class="hits"></td><td class="code"><pre>  final session = inject&lt;SandboxSessionService&gt;();</pre></td></tr>
+<tr class=""><td class="ln">649</td><td class="hits"></td><td class="code"><pre>  if (!session.hasVaultAccess) {</pre></td></tr>
+<tr class=""><td class="ln">650</td><td class="hits"></td><td class="code"><pre>    return &#39;&#47;guide&#47;guards?blocked=true&amp;reason=auth&#39;;</pre></td></tr>
+<tr class=""><td class="ln">651</td><td class="hits"></td><td class="code"><pre>  }</pre></td></tr>
+<tr class=""><td class="ln">652</td><td class="hits"></td><td class="code"><pre>  if (!session.isAdmin) {</pre></td></tr>
+<tr class=""><td class="ln">653</td><td class="hits"></td><td class="code"><pre>    return &#39;&#47;guide&#47;guards?blocked=true&amp;reason=role&#39;;</pre></td></tr>
+<tr class=""><td class="ln">654</td><td class="hits"></td><td class="code"><pre>  }</pre></td></tr>
+<tr class=""><td class="ln">655</td><td class="hits"></td><td class="code"><pre>  return null; &#47;&#47; acesso liberado!</pre></td></tr>
+<tr class=""><td class="ln">656</td><td class="hits"></td><td class="code"><pre>}</pre></td></tr>
+<tr class=""><td class="ln">657</td><td class="hits"></td><td class="code"><pre></pre></td></tr>
+<tr class=""><td class="ln">658</td><td class="hits"></td><td class="code"><pre>&#47;&#47; Registro no AppModule:</pre></td></tr>
+<tr class=""><td class="ln">659</td><td class="hits"></td><td class="code"><pre>c.route(</pre></td></tr>
+<tr class=""><td class="ln">660</td><td class="hits"></td><td class="code"><pre>  &#39;&#47;vault&#39;,</pre></td></tr>
+<tr class=""><td class="ln">661</td><td class="hits"></td><td class="code"><pre>  guards: [vaultAccessGuard],</pre></td></tr>
+<tr class=""><td class="ln">662</td><td class="hits"></td><td class="code"><pre>  transition: ModularTransitions.scaleFade,</pre></td></tr>
+<tr class=""><td class="ln">663</td><td class="hits"></td><td class="code"><pre>  child: (ctx, state) =&gt; const ProtectedVaultPage(),</pre></td></tr>
+<tr class=""><td class="ln">664</td><td class="hits"></td><td class="code"><pre>);&#39;&#39;&#39;,</pre></td></tr>
+<tr class=""><td class="ln">665</td><td class="hits"></td><td class="code"><pre>    vaultAppBarTitle: &#39;Área Protegida (&#47;vault)&#39;,</pre></td></tr>
+<tr class=""><td class="ln">666</td><td class="hits"></td><td class="code"><pre>    vaultBackTooltip: &#39;Voltar ao Guia de Guards&#39;,</pre></td></tr>
+<tr class=""><td class="ln">667</td><td class="hits"></td><td class="code"><pre>    vaultApprovedBadge: &#39;Guard Aprovado&#39;,</pre></td></tr>
+<tr class=""><td class="ln">668</td><td class="hits"></td><td class="code"><pre>    vaultHeadline: &#39;Acesso autorizado à rota &#47;vault!&#39;,</pre></td></tr>
+<tr class=""><td class="ln">669</td><td class="hits"></td><td class="code"><pre>    vaultBodyPrefix: &#39;O vaultAccessGuard validou hasVaultAccess=&#39;,</pre></td></tr>
+<tr class=""><td class="ln">670</td><td class="hits"></td><td class="code"><pre>    vaultBodyMiddle: &#39; e activeRole=&quot;&#39;,</pre></td></tr>
+<tr class=""><td class="ln">671</td><td class="hits"></td><td class="code"><pre>    vaultBodySuffix:</pre></td></tr>
+<tr class=""><td class="ln">672</td><td class="hits"></td><td class="code"><pre>        &#39;&quot; via inject&lt;SandboxSessionService&gt;() antes de construir esta página.&#39;,</pre></td></tr>
+<tr class=""><td class="ln">673</td><td class="hits"></td><td class="code"><pre>    vaultBackBtn: &#39;Voltar para Route Guards&#39;,</pre></td></tr>
+<tr class=""><td class="ln">674</td><td class="hits"></td><td class="code"><pre>    vaultRevokeBtn: &#39;Revogar acesso e retestar Guard&#39;,</pre></td></tr>
+<tr class=""><td class="ln">675</td><td class="hits"></td><td class="code"><pre>    notFoundBadge: &#39;HTTP 404 • Rota não encontrada&#39;,</pre></td></tr>
+<tr class=""><td class="ln">676</td><td class="hits"></td><td class="code"><pre>    notFoundHeadline: &#39;Nenhuma rota corresponde a este endereço&#39;,</pre></td></tr>
+<tr class=""><td class="ln">677</td><td class="hits"></td><td class="code"><pre>    notFoundBody: &#39;A rota fallback &#47;:unknown capturou a navegação dentro do shell sem perder a barra lateral nem o cabeçalho.&#39;,</pre></td></tr>
+<tr class=""><td class="ln">678</td><td class="hits"></td><td class="code"><pre>    notFoundBackBtn: &#39;Voltar para Visão Geral&#39;,</pre></td></tr>
+<tr class=""><td class="ln">679</td><td class="hits"></td><td class="code"><pre>  );</pre></td></tr>
+<tr class=""><td class="ln">680</td><td class="hits"></td><td class="code"><pre></pre></td></tr>
+<tr class=""><td class="ln">681</td><td class="hits"></td><td class="code"><pre>  static const AppStrings en = AppStrings(</pre></td></tr>
+<tr class=""><td class="ln">682</td><td class="hits"></td><td class="code"><pre>    lang: AppLang.en,</pre></td></tr>
+<tr class=""><td class="ln">683</td><td class="hits"></td><td class="code"><pre>    langToggleTooltip: &#39;Mudar para Português&#39;,</pre></td></tr>
+<tr class=""><td class="ln">684</td><td class="hits"></td><td class="code"><pre>    shellSubtitle: &#39;Interactive Guide v7&#39;,</pre></td></tr>
+<tr class=""><td class="ln">685</td><td class="hits"></td><td class="code"><pre>    shellModulesHeading: &#39;GUIDE MODULES&#39;,</pre></td></tr>
+<tr class=""><td class="ln">686</td><td class="hits"></td><td class="code"><pre>    shellSidebarNote:</pre></td></tr>
+<tr class=""><td class="ln">687</td><td class="hits"></td><td class="code"><pre>        &#39;flutter_modular 7.1 + AutoInjector 2.2 with automatic dispose.&#39;,</pre></td></tr>
+<tr class=""><td class="ln">688</td><td class="hits"></td><td class="code"><pre>    shellOpenMenuTooltip: &#39;Open menu&#39;,</pre></td></tr>
+<tr class=""><td class="ln">689</td><td class="hits"></td><td class="code"><pre>    shellInspectorLabel: &#39;Inspector&#39;,</pre></td></tr>
+<tr class=""><td class="ln">690</td><td class="hits"></td><td class="code"><pre>    shellInspectorTooltipPrefix: &#39;Open Modular Inspector&#39;,</pre></td></tr>
+<tr class=""><td class="ln">691</td><td class="hits"></td><td class="code"><pre>    shellEventsWord: &#39;events&#39;,</pre></td></tr>
+<tr class=""><td class="ln">692</td><td class="hits"></td><td class="code"><pre>    shellThemeToLight: &#39;Switch to light theme&#39;,</pre></td></tr>
+<tr class=""><td class="ln">693</td><td class="hits"></td><td class="code"><pre>    shellThemeToDark: &#39;Switch to dark theme&#39;,</pre></td></tr>
+<tr class=""><td class="ln">694</td><td class="hits"></td><td class="code"><pre>    shellFooterCopy: &#39;© 2026 Rodrigo S. Santos • Imbé, RS • MIT License • RSS Flutter Modular&#39;,</pre></td></tr>
+<tr class=""><td class="ln">695</td><td class="hits"></td><td class="code"><pre>    shellDocsLink: &#39;Modular Docs&#39;,</pre></td></tr>
+<tr class=""><td class="ln">696</td><td class="hits"></td><td class="code"><pre>    navOverview: &#39;Overview&#39;,</pre></td></tr>
+<tr class=""><td class="ln">697</td><td class="hits"></td><td class="code"><pre>    navDi: &#39;DI &amp; Lifecycle&#39;,</pre></td></tr>
+<tr class=""><td class="ln">698</td><td class="hits"></td><td class="code"><pre>    navState: &#39;Scoped State&#39;,</pre></td></tr>
+<tr class=""><td class="ln">699</td><td class="hits"></td><td class="code"><pre>    navNavigation: &#39;Navigation &amp; Transitions&#39;,</pre></td></tr>
+<tr class=""><td class="ln">700</td><td class="hits"></td><td class="code"><pre>    navCatalog: &#39;Params &amp; Outlet&#39;,</pre></td></tr>
+<tr class=""><td class="ln">701</td><td class="hits"></td><td class="code"><pre>    navGuards: &#39;Route Guards&#39;,</pre></td></tr>
+<tr class=""><td class="ln">702</td><td class="hits"></td><td class="code"><pre>    navNotFound: &#39;Test 404 Route&#39;,</pre></td></tr>
+<tr class=""><td class="ln">703</td><td class="hits"></td><td class="code"><pre>    copyBtn: &#39;Copy&#39;,</pre></td></tr>
+<tr class=""><td class="ln">704</td><td class="hits"></td><td class="code"><pre>    copiedBtn: &#39;Copied!&#39;,</pre></td></tr>
+<tr class=""><td class="ln">705</td><td class="hits"></td><td class="code"><pre>    drawerTitle: &#39;Live Modular Inspector&#39;,</pre></td></tr>
+<tr class=""><td class="ln">706</td><td class="hits"></td><td class="code"><pre>    drawerSubtitle: &#39;Routes, Guards &amp; DI lifecycle&#39;,</pre></td></tr>
+<tr class=""><td class="ln">707</td><td class="hits"></td><td class="code"><pre>    drawerCloseTooltip: &#39;Close inspector&#39;,</pre></td></tr>
+<tr class=""><td class="ln">708</td><td class="hits"></td><td class="code"><pre>    drawerCurrentRouteState: &#39;Current RouteState&#39;,</pre></td></tr>
+<tr class=""><td class="ln">709</td><td class="hits"></td><td class="code"><pre>    drawerRecordedEvents: &#39;Recorded events&#39;,</pre></td></tr>
+<tr class=""><td class="ln">710</td><td class="hits"></td><td class="code"><pre>    drawerClear: &#39;Clear&#39;,</pre></td></tr>
+<tr class=""><td class="ln">711</td><td class="hits"></td><td class="code"><pre>    drawerEmpty: &#39;Navigate between modules or toggle guards to track binds, disposes, and redirects in real time.&#39;,</pre></td></tr>
+<tr class=""><td class="ln">712</td><td class="hits"></td><td class="code"><pre>    overviewTitle: &#39;Advanced Interactive Flutter Modular v7 Guide&#39;,</pre></td></tr>
+<tr class=""><td class="ln">713</td><td class="hits"></td><td class="code"><pre>    overviewSubtitle: &#39;Explore modern Flutter Modular 7.1 architecture hands-on: functional modules, AutoInjector 2.2 upward resolution, automatic dependency disposal, page-scoped state, RouterOutlet, and Route Guards.&#39;,</pre></td></tr>
+<tr class=""><td class="ln">714</td><td class="hits"></td><td class="code"><pre>    overviewBadgeFunctional: &#39;Functional Modules&#39;,</pre></td></tr>
+<tr class=""><td class="ln">715</td><td class="hits"></td><td class="code"><pre>    overviewTipTitle:</pre></td></tr>
+<tr class=""><td class="ln">716</td><td class="hits"></td><td class="code"><pre>        &#39;Tip: open the &quot;Inspector&quot; in the top-right corner at any time&#39;,</pre></td></tr>
+<tr class=""><td class="ln">717</td><td class="hits"></td><td class="code"><pre>    overviewTipBody: &#39;It tracks every RouteState, feature dependency creation&#47;disposal, and guard redirect in real time.&#39;,</pre></td></tr>
+<tr class=""><td class="ln">718</td><td class="hits"></td><td class="code"><pre>    overviewStartBtn: &#39;Start with DI &amp; Lifecycle&#39;,</pre></td></tr>
+<tr class=""><td class="ln">719</td><td class="hits"></td><td class="code"><pre>    overviewOpenInspectorBtn: &#39;Open Inspector&#39;,</pre></td></tr>
+<tr class=""><td class="ln">720</td><td class="hits"></td><td class="code"><pre>    overviewExploreLab: &#39;Explore lab&#39;,</pre></td></tr>
+<tr class=""><td class="ln">721</td><td class="hits"></td><td class="code"><pre>    overviewAnatomyTitle: &#39;AppModule Anatomy in Flutter Modular v7&#39;,</pre></td></tr>
+<tr class=""><td class="ln">722</td><td class="hits"></td><td class="code"><pre>    overviewAnatomySubtitle: &#39;Path-less modules register shared root dependencies; pathed modules create isolated scopes that automatically dispose once their last route leaves the stack.&#39;,</pre></td></tr>
+<tr class=""><td class="ln">723</td><td class="hits"></td><td class="code"><pre>    overviewBootstrapSnippet: &#39;&#39;&#39;</pre></td></tr>
+<tr class=""><td class="ln">724</td><td class="hits"></td><td class="code"><pre>final appModule = createModule(</pre></td></tr>
+<tr class=""><td class="ln">725</td><td class="hits"></td><td class="code"><pre>  register: (c) {</pre></td></tr>
+<tr class=""><td class="ln">726</td><td class="hits"></td><td class="code"><pre>    c</pre></td></tr>
+<tr class=""><td class="ln">727</td><td class="hits"></td><td class="code"><pre>      ..module(coreModule) &#47;&#47; path-less: root binds (never disposed)</pre></td></tr>
+<tr class=""><td class="ln">728</td><td class="hits"></td><td class="code"><pre>      ..route(</pre></td></tr>
+<tr class=""><td class="ln">729</td><td class="hits"></td><td class="code"><pre>        &#39;&#47;guide&#39;,</pre></td></tr>
+<tr class=""><td class="ln">730</td><td class="hits"></td><td class="code"><pre>        child: (ctx, state) =&gt; const AppShell(),</pre></td></tr>
+<tr class=""><td class="ln">731</td><td class="hits"></td><td class="code"><pre>        children: (c) {</pre></td></tr>
+<tr class=""><td class="ln">732</td><td class="hits"></td><td class="code"><pre>          c</pre></td></tr>
+<tr class=""><td class="ln">733</td><td class="hits"></td><td class="code"><pre>            ..route(&#39;&#47;overview&#39;, child: (ctx, s) =&gt; const OverviewPage())</pre></td></tr>
+<tr class=""><td class="ln">734</td><td class="hits"></td><td class="code"><pre>            ..module(diLifecycleModule) &#47;&#47; path: &#39;&#47;di&#39; -&gt; auto-dispose on exit!</pre></td></tr>
+<tr class=""><td class="ln">735</td><td class="hits"></td><td class="code"><pre>            ..module(catalogModule);    &#47;&#47; path: &#39;&#47;catalog&#39; -&gt; :id + &#47;details</pre></td></tr>
+<tr class=""><td class="ln">736</td><td class="hits"></td><td class="code"><pre>        },</pre></td></tr>
+<tr class=""><td class="ln">737</td><td class="hits"></td><td class="code"><pre>      )</pre></td></tr>
+<tr class=""><td class="ln">738</td><td class="hits"></td><td class="code"><pre>      ..route(&#39;&#47;vault&#39;, guards: [vaultAccessGuard], child: (_, _) =&gt; const VaultPage());</pre></td></tr>
+<tr class=""><td class="ln">739</td><td class="hits"></td><td class="code"><pre>  },</pre></td></tr>
+<tr class=""><td class="ln">740</td><td class="hits"></td><td class="code"><pre>);&#39;&#39;&#39;,</pre></td></tr>
+<tr class=""><td class="ln">741</td><td class="hits"></td><td class="code"><pre>    topicDiTitle: &#39;Modular DI &amp; Auto-Dispose&#39;,</pre></td></tr>
+<tr class=""><td class="ln">742</td><td class="hits"></td><td class="code"><pre>    topicDiDesc: &#39;Compare root Singletons (CoreModule), feature Singletons disposed on route exit, and ephemeral Factories.&#39;,</pre></td></tr>
+<tr class=""><td class="ln">743</td><td class="hits"></td><td class="code"><pre>    topicStateTitle: &#39;Page-Scoped State&#39;,</pre></td></tr>
+<tr class=""><td class="ln">744</td><td class="hits"></td><td class="code"><pre>    topicStateDesc: &#39;Use addChangeNotifier, addStream, and Disposable with context.watch vs context.select for granular rebuilds.&#39;,</pre></td></tr>
+<tr class=""><td class="ln">745</td><td class="hits"></td><td class="code"><pre>    topicNavTitle: &#39;Navigation &amp; Transitions&#39;,</pre></td></tr>
+<tr class=""><td class="ln">746</td><td class="hits"></td><td class="code"><pre>    topicNavDesc: &#39;Test navigate(), pushNamed&lt;T&gt;() with arguments&#47;pop(result), replace(), and CustomTransition presets live.&#39;,</pre></td></tr>
+<tr class=""><td class="ln">747</td><td class="hits"></td><td class="code"><pre>    topicCatalogTitle: &#39;Params &amp; RouterOutlet&#39;,</pre></td></tr>
+<tr class=""><td class="ln">748</td><td class="hits"></td><td class="code"><pre>    topicCatalogDesc: &#39;Read path params, query strings, and nested child routes without rebuilding the main shell.&#39;,</pre></td></tr>
+<tr class=""><td class="ln">749</td><td class="hits"></td><td class="code"><pre>    topicGuardsTitle: &#39;Route Guards &amp; RBAC&#39;,</pre></td></tr>
+<tr class=""><td class="ln">750</td><td class="hits"></td><td class="code"><pre>    topicGuardsDesc: &#39;Block or unlock &#47;vault using inject&lt;SandboxSessionService&gt;() with automatic redirects.&#39;,</pre></td></tr>
+<tr class=""><td class="ln">751</td><td class="hits"></td><td class="code"><pre>    topicNotFoundTitle: &#39;Custom 404 Fallback&#39;,</pre></td></tr>
+<tr class=""><td class="ln">752</td><td class="hits"></td><td class="code"><pre>    topicNotFoundDesc: &#39;Navigate to an unknown URL and see how unmatched routes are handled while preserving the shell.&#39;,</pre></td></tr>
+<tr class=""><td class="ln">753</td><td class="hits"></td><td class="code"><pre>    diTitle: &#39;Dependency Injection &amp; Module Lifecycle&#39;,</pre></td></tr>
+<tr class=""><td class="ln">754</td><td class="hits"></td><td class="code"><pre>    diSubtitle: &#39;See the live difference between global Singletons (path-less CoreModule), Feature Singletons (auto-disposed on module exit), and Factories (fresh instance per resolution).&#39;,</pre></td></tr>
+<tr class=""><td class="ln">755</td><td class="hits"></td><td class="code"><pre>    diFeatureTitle: &#39;Feature Singleton (Auto-Dispose)&#39;,</pre></td></tr>
+<tr class=""><td class="ln">756</td><td class="hits"></td><td class="code"><pre>    diFeatureDesc: &#39;Keeps the same instance while you stay on &#47;guide&#47;di. Leave to another route and come back to watch a brand-new ID spawn after automatic dispose.&#39;,</pre></td></tr>
+<tr class=""><td class="ln">757</td><td class="hits"></td><td class="code"><pre>    diActiveInstance: &#39;Active instance&#39;,</pre></td></tr>
+<tr class=""><td class="ln">758</td><td class="hits"></td><td class="code"><pre>    diSessionAccesses: &#39;Accesses in this session&#39;,</pre></td></tr>
+<tr class=""><td class="ln">759</td><td class="hits"></td><td class="code"><pre>    diReuseSingletonBtn: &#39;Reuse Singleton&#39;,</pre></td></tr>
+<tr class=""><td class="ln">760</td><td class="hits"></td><td class="code"><pre>    diFactoryTitle: &#39;Ephemeral Factory&#39;,</pre></td></tr>
+<tr class=""><td class="ln">761</td><td class="hits"></td><td class="code"><pre>    diFactoryDesc: &#39;Every call to inject&lt;EphemeralToken&gt;() constructs a fresh instance — ideal for use cases and stateless objects.&#39;,</pre></td></tr>
+<tr class=""><td class="ln">762</td><td class="hits"></td><td class="code"><pre>    diLatestTokens: &#39;Latest tokens&#39;,</pre></td></tr>
+<tr class=""><td class="ln">763</td><td class="hits"></td><td class="code"><pre>    diResolveFactoryBtn: &#39;Resolve New Factory&#39;,</pre></td></tr>
+<tr class=""><td class="ln">764</td><td class="hits"></td><td class="code"><pre>    diCoreTitle: &#39;Core Singleton (Root &#47; Upward)&#39;,</pre></td></tr>
+<tr class=""><td class="ln">765</td><td class="hits"></td><td class="code"><pre>    diCoreDesc: &#39;Registered path-less in coreModule. Survives every route transition and is automatically constructor-injected into child modules.&#39;,</pre></td></tr>
+<tr class=""><td class="ln">766</td><td class="hits"></td><td class="code"><pre>    diItemsLoaded: &#39;items loaded&#39;,</pre></td></tr>
+<tr class=""><td class="ln">767</td><td class="hits"></td><td class="code"><pre>    diPermanentHash: &#39;Permanent hash&#39;,</pre></td></tr>
+<tr class=""><td class="ln">768</td><td class="hits"></td><td class="code"><pre>    diExitTestDisposeBtn: &#39;Leave &amp; Test Auto-Dispose&#39;,</pre></td></tr>
+<tr class=""><td class="ln">769</td><td class="hits"></td><td class="code"><pre>    diHistoryTitle: &#39;Real-Time History (Bind &#47; Dispose)&#39;,</pre></td></tr>
+<tr class=""><td class="ln">770</td><td class="hits"></td><td class="code"><pre>    diEventsCountSuffix: &#39;DI event(s)&#39;,</pre></td></tr>
+<tr class=""><td class="ln">771</td><td class="hits"></td><td class="code"><pre>    diNoEventsYet: &#39;No DI events recorded yet.&#39;,</pre></td></tr>
+<tr class=""><td class="ln">772</td><td class="hits"></td><td class="code"><pre>    diSnippet: &#39;&#39;&#39;</pre></td></tr>
+<tr class=""><td class="ln">773</td><td class="hits"></td><td class="code"><pre>&#47;&#47; 1. Shared root module (path-less -&gt; never disposed)</pre></td></tr>
+<tr class=""><td class="ln">774</td><td class="hits"></td><td class="code"><pre>final coreModule = createModule(</pre></td></tr>
+<tr class=""><td class="ln">775</td><td class="hits"></td><td class="code"><pre>  register: (c) =&gt; c</pre></td></tr>
+<tr class=""><td class="ln">776</td><td class="hits"></td><td class="code"><pre>    ..addSingleton&lt;SandboxSessionService&gt;(SandboxSessionService.new)</pre></td></tr>
+<tr class=""><td class="ln">777</td><td class="hits"></td><td class="code"><pre>    ..addLazySingleton&lt;CatalogService&gt;(CatalogService.new),</pre></td></tr>
+<tr class=""><td class="ln">778</td><td class="hits"></td><td class="code"><pre>);</pre></td></tr>
+<tr class=""><td class="ln">779</td><td class="hits"></td><td class="code"><pre></pre></td></tr>
+<tr class=""><td class="ln">780</td><td class="hits"></td><td class="code"><pre>&#47;&#47; 2. Feature module (pathed -&gt; binds disposed on route exit)</pre></td></tr>
+<tr class=""><td class="ln">781</td><td class="hits"></td><td class="code"><pre>final diLifecycleModule = createModule(</pre></td></tr>
+<tr class=""><td class="ln">782</td><td class="hits"></td><td class="code"><pre>  path: &#39;&#47;di&#39;,</pre></td></tr>
+<tr class=""><td class="ln">783</td><td class="hits"></td><td class="code"><pre>  register: (c) =&gt; c</pre></td></tr>
+<tr class=""><td class="ln">784</td><td class="hits"></td><td class="code"><pre>    ..addSingleton&lt;FeatureSessionTracker&gt;(FeatureSessionTracker.new)</pre></td></tr>
+<tr class=""><td class="ln">785</td><td class="hits"></td><td class="code"><pre>    ..add&lt;EphemeralToken&gt;(EphemeralToken.new) &#47;&#47; Factory (new instance)</pre></td></tr>
+<tr class=""><td class="ln">786</td><td class="hits"></td><td class="code"><pre>    ..route(&#39;&#47;&#39;, child: (ctx, state) =&gt; const DiLifecyclePage()),</pre></td></tr>
+<tr class=""><td class="ln">787</td><td class="hits"></td><td class="code"><pre>);&#39;&#39;&#39;,</pre></td></tr>
+<tr class=""><td class="ln">788</td><td class="hits"></td><td class="code"><pre>    stateTitle: &#39;Page-Scoped State&#39;,</pre></td></tr>
+<tr class=""><td class="ln">789</td><td class="hits"></td><td class="code"><pre>    stateSubtitle: &#39;In Flutter Modular v7, ViewModels live 1:1 with the route via provide(). On route exit, ChangeNotifiers, Streams, and Disposable resources are automatically disposed.&#39;,</pre></td></tr>
+<tr class=""><td class="ln">790</td><td class="hits"></td><td class="code"><pre>    stateIncrementBtn: &#39;Increment count&#39;,</pre></td></tr>
+<tr class=""><td class="ln">791</td><td class="hits"></td><td class="code"><pre>    stateToggleNoteBtn: &#39;Change note only&#39;,</pre></td></tr>
+<tr class=""><td class="ln">792</td><td class="hits"></td><td class="code"><pre>    stateResetBtn: &#39;Reset&#39;,</pre></td></tr>
+<tr class=""><td class="ln">793</td><td class="hits"></td><td class="code"><pre>    stateStreamCardTitle: &#39;Route-Bound Stream + Disposable Resource&#39;,</pre></td></tr>
+<tr class=""><td class="ln">794</td><td class="hits"></td><td class="code"><pre>    stateStreamCardSubtitle: &#39;The Stream is cancelled and PageResource receives dispose() the instant you leave &#47;guide&#47;state.&#39;,</pre></td></tr>
+<tr class=""><td class="ln">795</td><td class="hits"></td><td class="code"><pre>    stateWatchDesc: &#39;Rebuilds on EVERY ViewModel notification (both when count changes and when the note changes).&#39;,</pre></td></tr>
+<tr class=""><td class="ln">796</td><td class="hits"></td><td class="code"><pre>    stateSelectDesc: &#39;Click &quot;Change note only&quot; and notice: this card does NOT rebuild because vm.count did not change!&#39;,</pre></td></tr>
+<tr class=""><td class="ln">797</td><td class="hits"></td><td class="code"><pre>    stateNoteField: &#39;note &#39;,</pre></td></tr>
+<tr class=""><td class="ln">798</td><td class="hits"></td><td class="code"><pre>    stateSnippetTitle: &#39;Page-Scoped provide() with watch &amp; select&#39;,</pre></td></tr>
+<tr class=""><td class="ln">799</td><td class="hits"></td><td class="code"><pre>    stateSnippet: &#39;&#39;&#39;</pre></td></tr>
+<tr class=""><td class="ln">800</td><td class="hits"></td><td class="code"><pre>c.route(</pre></td></tr>
+<tr class=""><td class="ln">801</td><td class="hits"></td><td class="code"><pre>  &#39;&#47;state&#39;,</pre></td></tr>
+<tr class=""><td class="ln">802</td><td class="hits"></td><td class="code"><pre>  provide: (s) =&gt; s</pre></td></tr>
+<tr class=""><td class="ln">803</td><td class="hits"></td><td class="code"><pre>    ..addChangeNotifier&lt;ScopedCounterViewModel&gt;(ScopedCounterViewModel.new)</pre></td></tr>
+<tr class=""><td class="ln">804</td><td class="hits"></td><td class="code"><pre>    ..addStream&lt;int&gt;(() =&gt; Stream.periodic(const Duration(seconds: 1), (i) =&gt; i + 1))</pre></td></tr>
+<tr class=""><td class="ln">805</td><td class="hits"></td><td class="code"><pre>    ..add&lt;PageResource&gt;(PageResource.new), &#47;&#47; Non-reactive Disposable</pre></td></tr>
+<tr class=""><td class="ln">806</td><td class="hits"></td><td class="code"><pre>  child: (ctx, state) =&gt; const ScopedStatePage(),</pre></td></tr>
+<tr class=""><td class="ln">807</td><td class="hits"></td><td class="code"><pre>);</pre></td></tr>
+<tr class=""><td class="ln">808</td><td class="hits"></td><td class="code"><pre></pre></td></tr>
+<tr class=""><td class="ln">809</td><td class="hits"></td><td class="code"><pre>&#47;&#47; Rebuilds on any notifyListeners():</pre></td></tr>
+<tr class=""><td class="ln">810</td><td class="hits"></td><td class="code"><pre>final vm = context.watch&lt;ScopedCounterViewModel&gt;();</pre></td></tr>
+<tr class=""><td class="ln">811</td><td class="hits"></td><td class="code"><pre></pre></td></tr>
+<tr class=""><td class="ln">812</td><td class="hits"></td><td class="code"><pre>&#47;&#47; GRANULAR rebuild only when vm.count changes:</pre></td></tr>
+<tr class=""><td class="ln">813</td><td class="hits"></td><td class="code"><pre>final count = context.select&lt;ScopedCounterViewModel, int&gt;((vm) =&gt; vm.count);&#39;&#39;&#39;,</pre></td></tr>
+<tr class=""><td class="ln">814</td><td class="hits"></td><td class="code"><pre>    navPageTitle: &#39;Declarative Navigation, Arguments &amp; Transitions&#39;,</pre></td></tr>
+<tr class=""><td class="ln">815</td><td class="hits"></td><td class="code"><pre>    navPageSubtitle: &#39;In Flutter Modular v7, navigate() replaces history and owns the browser URL, while pushNamed&lt;T&gt;() stacks modal screens with arguments and typed Future return values.&#39;,</pre></td></tr>
+<tr class=""><td class="ln">816</td><td class="hits"></td><td class="code"><pre>    navSection1Title:</pre></td></tr>
+<tr class=""><td class="ln">817</td><td class="hits"></td><td class="code"><pre>        &#39;1. pushNamed&lt;String&gt;() with arguments + pop(result) + Transitions&#39;,</pre></td></tr>
+<tr class=""><td class="ln">818</td><td class="hits"></td><td class="code"><pre>    navSection1Subtitle: &#39;Open the same picker route using different PageTransitions registered in AppModule and inspect the value returned by context.pop(result):&#39;,</pre></td></tr>
+<tr class=""><td class="ln">819</td><td class="hits"></td><td class="code"><pre>    navRequestedVia: &#39;Requested via&#39;,</pre></td></tr>
+<tr class=""><td class="ln">820</td><td class="hits"></td><td class="code"><pre>    navPushResultPrefix: &#39;Result returned by pushNamed Future:&#39;,</pre></td></tr>
+<tr class=""><td class="ln">821</td><td class="hits"></td><td class="code"><pre>    navSection2Title: &#39;2. navigate() inside RouterOutlet (URL + Query Params)&#39;,</pre></td></tr>
+<tr class=""><td class="ln">822</td><td class="hits"></td><td class="code"><pre>    navSection2Subtitle: &#39;These shortcuts swap RouterOutlet content while keeping AppShell mounted and updating the browser URL bar:&#39;,</pre></td></tr>
+<tr class=""><td class="ln">823</td><td class="hits"></td><td class="code"><pre>    navCatalog2Btn: &#39;Catalog #2 (USD + Highlight)&#39;,</pre></td></tr>
+<tr class=""><td class="ln">824</td><td class="hits"></td><td class="code"><pre>    navCatalog3Btn: &#39;Catalog #3 (&#47;details)&#39;,</pre></td></tr>
+<tr class=""><td class="ln">825</td><td class="hits"></td><td class="code"><pre>    navGoGuardsBtn: &#39;Go to Route Guards&#39;,</pre></td></tr>
+<tr class=""><td class="ln">826</td><td class="hits"></td><td class="code"><pre>    navSnippetTitle: &#39;Typed navigation with arguments and pop(result)&#39;,</pre></td></tr>
+<tr class=""><td class="ln">827</td><td class="hits"></td><td class="code"><pre>    navSnippet: &#39;&#39;&#39;</pre></td></tr>
+<tr class=""><td class="ln">828</td><td class="hits"></td><td class="code"><pre>&#47;&#47; 1. Replaces stack and updates the browser URL</pre></td></tr>
+<tr class=""><td class="ln">829</td><td class="hits"></td><td class="code"><pre>context.navigate(&#39;&#47;guide&#47;catalog&#47;2?currency=USD&#39;);</pre></td></tr>
+<tr class=""><td class="ln">830</td><td class="hits"></td><td class="code"><pre></pre></td></tr>
+<tr class=""><td class="ln">831</td><td class="hits"></td><td class="code"><pre>&#47;&#47; 2. Pushes a modal route with arguments and awaits a typed return value</pre></td></tr>
+<tr class=""><td class="ln">832</td><td class="hits"></td><td class="code"><pre>final picked = await context.pushNamed&lt;String&gt;(</pre></td></tr>
+<tr class=""><td class="ln">833</td><td class="hits"></td><td class="code"><pre>  &#39;&#47;picker&#39;,</pre></td></tr>
+<tr class=""><td class="ln">834</td><td class="hits"></td><td class="code"><pre>  arguments: &#39;Origin: NavigationPage&#39;,</pre></td></tr>
+<tr class=""><td class="ln">835</td><td class="hits"></td><td class="code"><pre>);</pre></td></tr>
+<tr class=""><td class="ln">836</td><td class="hits"></td><td class="code"><pre></pre></td></tr>
+<tr class=""><td class="ln">837</td><td class="hits"></td><td class="code"><pre>&#47;&#47; 3. Inside the pushed route, return the result to the caller:</pre></td></tr>
+<tr class=""><td class="ln">838</td><td class="hits"></td><td class="code"><pre>context.pop(&#39;TransitionType.fade&#39;);&#39;&#39;&#39;,</pre></td></tr>
+<tr class=""><td class="ln">839</td><td class="hits"></td><td class="code"><pre>    pickerAppBarTitle: &#39;Stacked Picker (pushNamed)&#39;,</pre></td></tr>
+<tr class=""><td class="ln">840</td><td class="hits"></td><td class="code"><pre>    pickerBackTooltip: &#39;Go back without selecting&#39;,</pre></td></tr>
+<tr class=""><td class="ln">841</td><td class="hits"></td><td class="code"><pre>    pickerDefaultOrigin: &#39;Direct access (no URL arguments)&#39;,</pre></td></tr>
+<tr class=""><td class="ln">842</td><td class="hits"></td><td class="code"><pre>    pickerHeading: &#39;Pick a value to return to the previous route&#39;,</pre></td></tr>
+<tr class=""><td class="ln">843</td><td class="hits"></td><td class="code"><pre>    pickerReceivedArgPrefix: &#39;Received argument:&#39;,</pre></td></tr>
+<tr class=""><td class="ln">844</td><td class="hits"></td><td class="code"><pre>    pickerCancelBtn: &#39;Cancel (pop null)&#39;,</pre></td></tr>
+<tr class=""><td class="ln">845</td><td class="hits"></td><td class="code"><pre>    pickerOptions: [</pre></td></tr>
+<tr class=""><td class="ln">846</td><td class="hits"></td><td class="code"><pre>      &#39;Feature-First Architecture&#39;,</pre></td></tr>
+<tr class=""><td class="ln">847</td><td class="hits"></td><td class="code"><pre>      &#39;AutoInjector + Upward Resolution&#39;,</pre></td></tr>
+<tr class=""><td class="ln">848</td><td class="hits"></td><td class="code"><pre>      &#39;Page-Scoped State (provide)&#39;,</pre></td></tr>
+<tr class=""><td class="ln">849</td><td class="hits"></td><td class="code"><pre>      &#39;Navigator 2.0 + RouterOutlet&#39;,</pre></td></tr>
+<tr class=""><td class="ln">850</td><td class="hits"></td><td class="code"><pre>    ],</pre></td></tr>
+<tr class=""><td class="ln">851</td><td class="hits"></td><td class="code"><pre>    catalogTitle: &#39;Dynamic Params (:id), Query Params &amp; RouterOutlet&#39;,</pre></td></tr>
+<tr class=""><td class="ln">852</td><td class="hits"></td><td class="code"><pre>    catalogSubtitle: &#39;Switch the :id parameter, currency (?currency=BRL|USD), highlight (?highlight=true), and open the &#47;details child route inside the nested RouterOutlet.&#39;,</pre></td></tr>
+<tr class=""><td class="ln">853</td><td class="hits"></td><td class="code"><pre>    catalogProductPrefix: &#39;Product&#39;,</pre></td></tr>
+<tr class=""><td class="ln">854</td><td class="hits"></td><td class="code"><pre>    catalogToggleCurrency: &#39;Toggle Currency&#39;,</pre></td></tr>
+<tr class=""><td class="ln">855</td><td class="hits"></td><td class="code"><pre>    catalogCloseDetailsBtn: &#39;Close Child Route &#47;details&#39;,</pre></td></tr>
+<tr class=""><td class="ln">856</td><td class="hits"></td><td class="code"><pre>    catalogOpenDetailsBtn: &#39;Open Child Route &#47;details&#39;,</pre></td></tr>
+<tr class=""><td class="ln">857</td><td class="hits"></td><td class="code"><pre>    catalogMockBadge: &#39;Mock Sample Data&#39;,</pre></td></tr>
+<tr class=""><td class="ln">858</td><td class="hits"></td><td class="code"><pre>    catalogNotFoundBefore: &#39;No mock item found for :id = &quot;&#39;,</pre></td></tr>
+<tr class=""><td class="ln">859</td><td class="hits"></td><td class="code"><pre>    catalogNotFoundAfter: &#39;&quot;. Select one of the products above.&#39;,</pre></td></tr>
+<tr class=""><td class="ln">860</td><td class="hits"></td><td class="code"><pre>    catalogSnapshotTitle: &#39;Current RouteState Snapshot&#39;,</pre></td></tr>
+<tr class=""><td class="ln">861</td><td class="hits"></td><td class="code"><pre>    catalogDetailsBadge: &#39;Nested Child Route (Inner RouterOutlet)&#39;,</pre></td></tr>
+<tr class=""><td class="ln">862</td><td class="hits"></td><td class="code"><pre>    catalogDetailsTitlePrefix: &#39;Inherited details from&#39;,</pre></td></tr>
+<tr class=""><td class="ln">863</td><td class="hits"></td><td class="code"><pre>    catalogDetailsSpecsWord: &#39;specs&#39;,</pre></td></tr>
+<tr class=""><td class="ln">864</td><td class="hits"></td><td class="code"><pre>    catalogDetailsNotFoundPrefix: &#39;Item #&#39;,</pre></td></tr>
+<tr class=""><td class="ln">865</td><td class="hits"></td><td class="code"><pre>    catalogDetailsNotFoundSuffix: &#39; not found in mock catalog.&#39;,</pre></td></tr>
+<tr class=""><td class="ln">866</td><td class="hits"></td><td class="code"><pre>    catalogItems: {</pre></td></tr>
+<tr class=""><td class="ln">867</td><td class="hits"></td><td class="code"><pre>      &#39;1&#39;: CatalogItemCopy(</pre></td></tr>
+<tr class=""><td class="ln">868</td><td class="hits"></td><td class="code"><pre>        name: &#39;Notebook Dev Pro 16&#39;,</pre></td></tr>
+<tr class=""><td class="ln">869</td><td class="hits"></td><td class="code"><pre>        category: &#39;Computers&#39;,</pre></td></tr>
+<tr class=""><td class="ln">870</td><td class="hits"></td><td class="code"><pre>        summary: &#39;Mock catalog item used to demonstrate path params (:id), query params (?currency), and nested RouterOutlet.&#39;,</pre></td></tr>
+<tr class=""><td class="ln">871</td><td class="hits"></td><td class="code"><pre>        specs: [</pre></td></tr>
+<tr class=""><td class="ln">872</td><td class="hits"></td><td class="code"><pre>          &#39;32 GB RAM&#39;,</pre></td></tr>
+<tr class=""><td class="ln">873</td><td class="hits"></td><td class="code"><pre>          &#39;1 TB NVMe SSD&#39;,</pre></td></tr>
+<tr class=""><td class="ln">874</td><td class="hits"></td><td class="code"><pre>          &#39;16&quot; QHD Display&#39;,</pre></td></tr>
+<tr class=""><td class="ln">875</td><td class="hits"></td><td class="code"><pre>          &#39;Backlit Keyboard&#39;,</pre></td></tr>
+<tr class=""><td class="ln">876</td><td class="hits"></td><td class="code"><pre>        ],</pre></td></tr>
+<tr class=""><td class="ln">877</td><td class="hits"></td><td class="code"><pre>      ),</pre></td></tr>
+<tr class=""><td class="ln">878</td><td class="hits"></td><td class="code"><pre>      &#39;2&#39;: CatalogItemCopy(</pre></td></tr>
+<tr class=""><td class="ln">879</td><td class="hits"></td><td class="code"><pre>        name: &#39;Monitor Ultrawide 34 QHD&#39;,</pre></td></tr>
+<tr class=""><td class="ln">880</td><td class="hits"></td><td class="code"><pre>        category: &#39;Monitors&#39;,</pre></td></tr>
+<tr class=""><td class="ln">881</td><td class="hits"></td><td class="code"><pre>        summary: &#39;Mock catalog item used to demonstrate parameter updates without unmounting the shell.&#39;,</pre></td></tr>
+<tr class=""><td class="ln">882</td><td class="hits"></td><td class="code"><pre>        specs: [</pre></td></tr>
+<tr class=""><td class="ln">883</td><td class="hits"></td><td class="code"><pre>          &#39;3440 × 1440 px&#39;,</pre></td></tr>
+<tr class=""><td class="ln">884</td><td class="hits"></td><td class="code"><pre>          &#39;144 Hz IPS&#39;,</pre></td></tr>
+<tr class=""><td class="ln">885</td><td class="hits"></td><td class="code"><pre>          &#39;90 W USB-C&#39;,</pre></td></tr>
+<tr class=""><td class="ln">886</td><td class="hits"></td><td class="code"><pre>          &#39;Ergonomic Stand&#39;,</pre></td></tr>
+<tr class=""><td class="ln">887</td><td class="hits"></td><td class="code"><pre>        ],</pre></td></tr>
+<tr class=""><td class="ln">888</td><td class="hits"></td><td class="code"><pre>      ),</pre></td></tr>
+<tr class=""><td class="ln">889</td><td class="hits"></td><td class="code"><pre>      &#39;3&#39;: CatalogItemCopy(</pre></td></tr>
+<tr class=""><td class="ln">890</td><td class="hits"></td><td class="code"><pre>        name: &#39;Low-Profile Mechanical Keyboard&#39;,</pre></td></tr>
+<tr class=""><td class="ln">891</td><td class="hits"></td><td class="code"><pre>        category: &#39;Peripherals&#39;,</pre></td></tr>
+<tr class=""><td class="ln">892</td><td class="hits"></td><td class="code"><pre>        summary: &#39;Mock catalog item used to test child routes (&#47;details) and upward CoreModule resolution.&#39;,</pre></td></tr>
+<tr class=""><td class="ln">893</td><td class="hits"></td><td class="code"><pre>        specs: [</pre></td></tr>
+<tr class=""><td class="ln">894</td><td class="hits"></td><td class="code"><pre>          &#39;Tactile Switches&#39;,</pre></td></tr>
+<tr class=""><td class="ln">895</td><td class="hits"></td><td class="code"><pre>          &#39;ABNT2 Layout&#39;,</pre></td></tr>
+<tr class=""><td class="ln">896</td><td class="hits"></td><td class="code"><pre>          &#39;Bluetooth + USB-C&#39;,</pre></td></tr>
+<tr class=""><td class="ln">897</td><td class="hits"></td><td class="code"><pre>          &#39;Aluminum Chassis&#39;,</pre></td></tr>
+<tr class=""><td class="ln">898</td><td class="hits"></td><td class="code"><pre>        ],</pre></td></tr>
+<tr class=""><td class="ln">899</td><td class="hits"></td><td class="code"><pre>      ),</pre></td></tr>
+<tr class=""><td class="ln">900</td><td class="hits"></td><td class="code"><pre>    },</pre></td></tr>
+<tr class=""><td class="ln">901</td><td class="hits"></td><td class="code"><pre>    guardsTitle: &#39;Functional Route Guards &amp; RBAC&#39;,</pre></td></tr>
+<tr class=""><td class="ln">902</td><td class="hits"></td><td class="code"><pre>    guardsSubtitle: &#39;Guards in Flutter Modular v7 are pure `String? Function(RouteState)` functions. Return null to allow navigation or a redirect URL to block access.&#39;,</pre></td></tr>
+<tr class=""><td class="ln">903</td><td class="hits"></td><td class="code"><pre>    guardsBlockedRole: &#39;Access denied by vaultAccessGuard (RBAC): switch role to &quot;admin&quot; to unlock &#47;vault.&#39;,</pre></td></tr>
+<tr class=""><td class="ln">904</td><td class="hits"></td><td class="code"><pre>    guardsBlockedAuth: &#39;Access denied by vaultAccessGuard: enable the simulated session and &quot;admin&quot; role to access &#47;vault.&#39;,</pre></td></tr>
+<tr class=""><td class="ln">905</td><td class="hits"></td><td class="code"><pre>    guardsControlsTitle: &#39;Session &amp; Role Controls (SandboxSessionService)&#39;,</pre></td></tr>
+<tr class=""><td class="ln">906</td><td class="hits"></td><td class="code"><pre>    guardsAccessAllowed: &#39;&#47;vault Access Unlocked&#39;,</pre></td></tr>
+<tr class=""><td class="ln">907</td><td class="hits"></td><td class="code"><pre>    guardsAccessBlocked: &#39;&#47;vault Access Blocked&#39;,</pre></td></tr>
+<tr class=""><td class="ln">908</td><td class="hits"></td><td class="code"><pre>    guardsAuthSwitchTitle: &#39;Authenticated session&#39;,</pre></td></tr>
+<tr class=""><td class="ln">909</td><td class="hits"></td><td class="code"><pre>    guardsAuthTrueSubtitle:</pre></td></tr>
+<tr class=""><td class="ln">910</td><td class="hits"></td><td class="code"><pre>        &#39;hasVaultAccess = true (passes authentication check)&#39;,</pre></td></tr>
+<tr class=""><td class="ln">911</td><td class="hits"></td><td class="code"><pre>    guardsAuthFalseSubtitle:</pre></td></tr>
+<tr class=""><td class="ln">912</td><td class="hits"></td><td class="code"><pre>        &#39;hasVaultAccess = false (redirects with ?reason=auth)&#39;,</pre></td></tr>
+<tr class=""><td class="ln">913</td><td class="hits"></td><td class="code"><pre>    guardsActiveRoleLabel: &#39;Active role:&#39;,</pre></td></tr>
+<tr class=""><td class="ln">914</td><td class="hits"></td><td class="code"><pre>    guardsTestVaultBtn: &#39;Test Navigation to &#47;vault (Guard)&#39;,</pre></td></tr>
+<tr class=""><td class="ln">915</td><td class="hits"></td><td class="code"><pre>    guardsSnippet: &#39;&#39;&#39;</pre></td></tr>
+<tr class=""><td class="ln">916</td><td class="hits"></td><td class="code"><pre>String? vaultAccessGuard(RouteState state) {</pre></td></tr>
+<tr class=""><td class="ln">917</td><td class="hits"></td><td class="code"><pre>  final session = inject&lt;SandboxSessionService&gt;();</pre></td></tr>
+<tr class=""><td class="ln">918</td><td class="hits"></td><td class="code"><pre>  if (!session.hasVaultAccess) {</pre></td></tr>
+<tr class=""><td class="ln">919</td><td class="hits"></td><td class="code"><pre>    return &#39;&#47;guide&#47;guards?blocked=true&amp;reason=auth&#39;;</pre></td></tr>
+<tr class=""><td class="ln">920</td><td class="hits"></td><td class="code"><pre>  }</pre></td></tr>
+<tr class=""><td class="ln">921</td><td class="hits"></td><td class="code"><pre>  if (!session.isAdmin) {</pre></td></tr>
+<tr class=""><td class="ln">922</td><td class="hits"></td><td class="code"><pre>    return &#39;&#47;guide&#47;guards?blocked=true&amp;reason=role&#39;;</pre></td></tr>
+<tr class=""><td class="ln">923</td><td class="hits"></td><td class="code"><pre>  }</pre></td></tr>
+<tr class=""><td class="ln">924</td><td class="hits"></td><td class="code"><pre>  return null; &#47;&#47; access granted!</pre></td></tr>
+<tr class=""><td class="ln">925</td><td class="hits"></td><td class="code"><pre>}</pre></td></tr>
+<tr class=""><td class="ln">926</td><td class="hits"></td><td class="code"><pre></pre></td></tr>
+<tr class=""><td class="ln">927</td><td class="hits"></td><td class="code"><pre>&#47;&#47; Registration in AppModule:</pre></td></tr>
+<tr class=""><td class="ln">928</td><td class="hits"></td><td class="code"><pre>c.route(</pre></td></tr>
+<tr class=""><td class="ln">929</td><td class="hits"></td><td class="code"><pre>  &#39;&#47;vault&#39;,</pre></td></tr>
+<tr class=""><td class="ln">930</td><td class="hits"></td><td class="code"><pre>  guards: [vaultAccessGuard],</pre></td></tr>
+<tr class=""><td class="ln">931</td><td class="hits"></td><td class="code"><pre>  transition: ModularTransitions.scaleFade,</pre></td></tr>
+<tr class=""><td class="ln">932</td><td class="hits"></td><td class="code"><pre>  child: (ctx, state) =&gt; const ProtectedVaultPage(),</pre></td></tr>
+<tr class=""><td class="ln">933</td><td class="hits"></td><td class="code"><pre>);&#39;&#39;&#39;,</pre></td></tr>
+<tr class=""><td class="ln">934</td><td class="hits"></td><td class="code"><pre>    vaultAppBarTitle: &#39;Protected Area (&#47;vault)&#39;,</pre></td></tr>
+<tr class=""><td class="ln">935</td><td class="hits"></td><td class="code"><pre>    vaultBackTooltip: &#39;Back to Guards Guide&#39;,</pre></td></tr>
+<tr class=""><td class="ln">936</td><td class="hits"></td><td class="code"><pre>    vaultApprovedBadge: &#39;Guard Approved&#39;,</pre></td></tr>
+<tr class=""><td class="ln">937</td><td class="hits"></td><td class="code"><pre>    vaultHeadline: &#39;Access granted to &#47;vault!&#39;,</pre></td></tr>
+<tr class=""><td class="ln">938</td><td class="hits"></td><td class="code"><pre>    vaultBodyPrefix: &#39;vaultAccessGuard verified hasVaultAccess=&#39;,</pre></td></tr>
+<tr class=""><td class="ln">939</td><td class="hits"></td><td class="code"><pre>    vaultBodyMiddle: &#39; and activeRole=&quot;&#39;,</pre></td></tr>
+<tr class=""><td class="ln">940</td><td class="hits"></td><td class="code"><pre>    vaultBodySuffix:</pre></td></tr>
+<tr class=""><td class="ln">941</td><td class="hits"></td><td class="code"><pre>        &#39;&quot; via inject&lt;SandboxSessionService&gt;() before building this page.&#39;,</pre></td></tr>
+<tr class=""><td class="ln">942</td><td class="hits"></td><td class="code"><pre>    vaultBackBtn: &#39;Back to Route Guards&#39;,</pre></td></tr>
+<tr class=""><td class="ln">943</td><td class="hits"></td><td class="code"><pre>    vaultRevokeBtn: &#39;Revoke access &amp; retest Guard&#39;,</pre></td></tr>
+<tr class=""><td class="ln">944</td><td class="hits"></td><td class="code"><pre>    notFoundBadge: &#39;HTTP 404 • Route not found&#39;,</pre></td></tr>
+<tr class=""><td class="ln">945</td><td class="hits"></td><td class="code"><pre>    notFoundHeadline: &#39;No route matches this address&#39;,</pre></td></tr>
+<tr class=""><td class="ln">946</td><td class="hits"></td><td class="code"><pre>    notFoundBody: &#39;The fallback &#47;:unknown route captured the navigation inside the shell without losing the sidebar or header.&#39;,</pre></td></tr>
+<tr class=""><td class="ln">947</td><td class="hits"></td><td class="code"><pre>    notFoundBackBtn: &#39;Back to Overview&#39;,</pre></td></tr>
+<tr class=""><td class="ln">948</td><td class="hits"></td><td class="code"><pre>  );</pre></td></tr>
+<tr class=""><td class="ln">949</td><td class="hits"></td><td class="code"><pre>}</pre></td></tr>
 </table>
 </body>
 </html>

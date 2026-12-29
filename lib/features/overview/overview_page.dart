@@ -1,6 +1,7 @@
 import 'package:flutter_modular/flutter_modular.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../core/i18n/app_i18n.dart';
 import '../../core/theme/app_theme.dart';
 import '../../shared/widgets/code_snippet_card.dart';
 import '../../shared/widgets/section_header.dart';
@@ -22,69 +23,50 @@ class _TopicCardData {
   final IconData icon;
 }
 
-const List<_TopicCardData> _topics = [
+List<_TopicCardData> _buildTopics(AppStrings s) => [
   _TopicCardData(
-    title: 'DI Modular & Auto-Dispose',
+    title: s.topicDiTitle,
     badge: 'createModule',
-    description: 'Compare Singletons raiz (CoreModule), Singletons de Feature descartados ao sair da rota e Factories efêmeras.',
+    description: s.topicDiDesc,
     path: '/guide/di',
     icon: Icons.memory_rounded,
   ),
   _TopicCardData(
-    title: 'Estado por Rota (Scoped)',
+    title: s.topicStateTitle,
     badge: 'provide()',
-    description: 'Use addChangeNotifier, addStream e Disposable com context.watch vs context.select para rebuilds granulares.',
+    description: s.topicStateDesc,
     path: '/guide/state',
     icon: Icons.bolt_rounded,
   ),
   _TopicCardData(
-    title: 'Navegação & Transições',
+    title: s.topicNavTitle,
     badge: 'Navigator 2.0',
-    description: 'Teste navigate(), pushNamed<T>() com arguments/pop(result), replace() e presets CustomTransition ao vivo.',
+    description: s.topicNavDesc,
     path: '/guide/navigation',
     icon: Icons.alt_route_rounded,
   ),
   _TopicCardData(
-    title: 'Parâmetros & RouterOutlet',
+    title: s.topicCatalogTitle,
     badge: ':id + ?query',
-    description: 'Capture path params, query strings e rotas filhas aninhadas sem recriar o layout principal.',
+    description: s.topicCatalogDesc,
     path: '/guide/catalog/1',
     icon: Icons.view_quilt_rounded,
   ),
   _TopicCardData(
-    title: 'Route Guards & RBAC',
+    title: s.topicGuardsTitle,
     badge: 'ModularGuard',
-    description: 'Bloqueie ou libere a rota /vault usando inject<SandboxSessionService>() com redirecionamento automático.',
+    description: s.topicGuardsDesc,
     path: '/guide/guards',
     icon: Icons.shield_rounded,
   ),
   _TopicCardData(
-    title: 'Fallback 404 Customizado',
+    title: s.topicNotFoundTitle,
     badge: 'Error Route',
-    description: 'Navegue para uma URL inexistente e veja como tratar rotas desconhecidas preservando a experiência do usuário.',
+    description: s.topicNotFoundDesc,
     path: '/guide/rota-inexistente',
     icon: Icons.error_outline_rounded,
   ),
 ];
-
-const String _bootstrapSnippet = '''
-final appModule = createModule(
-  register: (c) {
-    c
-      ..module(coreModule) // path-less: binds raiz (nunca descartados)
-      ..route(
-        '/guide',
-        child: (ctx, state) => const AppShell(),
-        children: (c) {
-          c
-            ..route('/overview', child: (ctx, s) => const OverviewPage())
-            ..module(diLifecycleModule) // path: '/di' -> auto-dispose ao sair!
-            ..module(catalogModule);    // path: '/catalog' -> :id + /details
-        },
-      )
-      ..route('/vault', guards: [vaultAccessGuard], child: (_, _) => const VaultPage());
-  },
-);''';
 
 class OverviewPage extends StatelessWidget {
   const OverviewPage({super.key});
@@ -92,6 +74,8 @@ class OverviewPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final scheme = Theme.of(context).colorScheme;
+    final s = AppStrings.of(context);
+    final topics = _buildTopics(s);
     return SingleChildScrollView(
       padding: const EdgeInsets.all(24),
       child: Center(
@@ -100,9 +84,9 @@ class OverviewPage extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              const SectionHeader(
-                title: 'Guia Interativo Avançado de Flutter Modular v7',
-                subtitle: 'Explore na prática a arquitetura modular do Flutter Modular 7.1: módulos funcionais, resolução upward com AutoInjector 2.2, auto-dispose de dependências, estado page-scoped, RouterOutlet e Route Guards.',
+              SectionHeader(
+                title: s.overviewTitle,
+                subtitle: s.overviewSubtitle,
                 badgeLabel: 'Flutter 3.50 • Modular 7.1',
                 badgeTone: BadgeTone.success,
               ),
@@ -121,19 +105,19 @@ class OverviewPage extends StatelessWidget {
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
-                            const Wrap(
+                            Wrap(
                               spacing: 8,
                               runSpacing: 8,
                               children: [
                                 StatusBadge(
-                                  label: 'Módulos Funcionais',
+                                  label: s.overviewBadgeFunctional,
                                   tone: BadgeTone.info,
                                 ),
-                                StatusBadge(
+                                const StatusBadge(
                                   label: 'DI + Auto-Dispose',
                                   tone: BadgeTone.success,
                                 ),
-                                StatusBadge(
+                                const StatusBadge(
                                   label: 'Navigator 2.0',
                                   tone: BadgeTone.warning,
                                 ),
@@ -141,13 +125,13 @@ class OverviewPage extends StatelessWidget {
                             ),
                             const SizedBox(height: 12),
                             Text(
-                              'Dica: abra o "Inspetor" no canto superior direito a qualquer momento',
+                              s.overviewTipTitle,
                               style: Theme.of(context).textTheme.titleMedium
                                   ?.copyWith(fontWeight: FontWeight.w700),
                             ),
                             const SizedBox(height: 4),
                             Text(
-                              'Ele acompanha em tempo real cada RouteState, criação e descarte (dispose) de dependências de feature e redirecionamentos de guards.',
+                              s.overviewTipBody,
                               style: Theme.of(context).textTheme.bodyMedium
                                   ?.copyWith(
                                     color: scheme.onSurface.withValues(
@@ -165,13 +149,13 @@ class OverviewPage extends StatelessWidget {
                           FilledButton.icon(
                             onPressed: () => context.navigate('/guide/di'),
                             icon: const Icon(Icons.play_arrow_rounded),
-                            label: const Text('Começar por DI & Lifecycle'),
+                            label: Text(s.overviewStartBtn),
                           ),
                           OutlinedButton.icon(
                             onPressed: () =>
                                 Scaffold.of(context).openEndDrawer(),
                             icon: const Icon(Icons.monitor_heart_outlined),
-                            label: const Text('Abrir Inspetor'),
+                            label: Text(s.overviewOpenInspectorBtn),
                           ),
                         ],
                       ),
@@ -195,7 +179,7 @@ class OverviewPage extends StatelessWidget {
                     spacing: spacing,
                     runSpacing: spacing,
                     children: [
-                      for (final topic in _topics)
+                      for (final topic in topics)
                         SizedBox(
                           width: tileWidth,
                           child: _TopicCard(topic: topic),
@@ -212,21 +196,21 @@ class OverviewPage extends StatelessWidget {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        'Anatomia do AppModule no Flutter Modular v7',
+                        s.overviewAnatomyTitle,
                         style: Theme.of(context).textTheme.titleMedium
                             ?.copyWith(fontWeight: FontWeight.w700),
                       ),
                       const SizedBox(height: 4),
                       Text(
-                        'Módulos sem path registram dependências compartilhadas na raiz; módulos com path criam escopos isolados que são descartados automaticamente quando sua última rota sai da pilha.',
+                        s.overviewAnatomySubtitle,
                         style: Theme.of(context).textTheme.bodySmall?.copyWith(
                           color: scheme.onSurface.withValues(alpha: 0.74),
                         ),
                       ),
                       const SizedBox(height: 14),
-                      const CodeSnippetCard(
+                      CodeSnippetCard(
                         title: 'lib/app_module.dart',
-                        code: _bootstrapSnippet,
+                        code: s.overviewBootstrapSnippet,
                       ),
                     ],
                   ),
@@ -248,6 +232,7 @@ class _TopicCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final scheme = Theme.of(context).colorScheme;
+    final s = AppStrings.of(context);
     return Card(
       clipBehavior: Clip.antiAlias,
       child: InkWell(
@@ -290,7 +275,7 @@ class _TopicCard extends StatelessWidget {
               Row(
                 children: [
                   Text(
-                    'Explorar laboratório',
+                    s.overviewExploreLab,
                     style: TextStyle(
                       fontSize: 12.5,
                       fontWeight: FontWeight.w700,
